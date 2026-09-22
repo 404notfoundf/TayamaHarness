@@ -93,7 +93,7 @@ disable-model-invocation: true
 | `go.mod` + `trpc-agent` 依赖 | tRPC-Agent-Go | go mod | 读取 Go 版本 |
 | `go.mod` + `genkit` 依赖 | Firebase Genkit | go mod | 读取 Go 版本 |
 | `go.mod` + `anyi` 依赖 | Anyi | go mod | 读取 Go 版本 |
-| `go.mod`（通用，未匹配以上） | 询问用户 | go mod | 读取 Go 版本 |
+| `go.mod`（通用，未匹配以上） | 框架未定，继续 apply（见「框架未定时」） | go mod | 读取 Go 版本 |
 
 #### Frontend 检测
 
@@ -141,7 +141,21 @@ disable-model-invocation: true
 
 #### 无法识别
 
-未匹配任何检测特征：询问用户手动指定语言、框架和构建工具。
+未匹配任何**语言**特征：询问用户指定语言（及若已知的框架、构建工具）。  
+语言已识别、框架未识别：**不阻塞 apply**（见下）。
+
+#### 框架未定时（apply 仍要做完拷贝）
+
+`/apply-harness` 的职责是把 Harness **整包拷进** `.harness/`（规则全文、技能、wiki 模板）。**允许此时尚未决定** Gin / go-zero / Kratos。
+
+- **不要**为选框架卡住整次 apply；**不要**按某一附录裁掉 `工程结构.md`。
+- owner / 技能占位符：用该语言「通用 Web」参数块（Go 用 Gin 块作渲染默认，仅填命令与 `{{ARCH_LAYER}}`，不代表已锁定 Gin）。
+- `.apply-params.json` 可记 `FRAMEWORK: unset`（或省略）。
+- **落地目录与 goctl**：等到用户指定框架、或 `go.mod` 出现对应依赖、或存量已是 go-zero 树时，再按 `工程结构.md` 对应附录编码。
+
+#### 用户显式指定框架（晚于 apply 也可以）
+
+用户已说明目标框架（如「用 go-zero」）时，**以用户指定为准**（可覆盖先前的 unset 或扫描结果）。写入 `.apply-params.json`，按该框架参数表补渲染/对照附录。冲突时复述将采用的附录，用户否认再改。
 
 ---
 
@@ -193,6 +207,8 @@ disable-model-invocation: true
 ```
 
 > **注意**: 对于后端项目（Java/Python/Go/Rust），`运行时可靠性.md` 来自通用版；对于前端项目，`运行时可靠性.md` 来自 `harness-front`（前端特有版本，会覆盖通用版）。
+>
+> **工程结构.md**：整份拷贝（默认树 + 全部附录），**apply 时不要按框架裁文件**。编码时再选附录：Go go-zero→附录 A；Front Vue 默认 / React→附录 A / Next→附录 B；Python FastAPI 默认 / Django→附录 A / 训练→附录 B；Java 多模块默认 / 单模块→附录 A；Rust 单 crate 默认 / workspace→附录 A。框架未定只守铁律，不生造 goctl 或 `*-server`。用户指定优先于扫描。
 
 ### Step 5: 渲染技能模板 + 复制技能文件
 
