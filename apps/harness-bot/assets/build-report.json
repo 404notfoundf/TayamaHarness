@@ -1,15 +1,15 @@
 {
   "ok": true,
-  "generatedAt": "2026-12-23T07:33:52.600Z",
-  "sourceDigest": "sha256:6b93fc0ab846dfe84e61546f9ac3a9f0f3978b60bf62f8e7c502f3c955ce2a8f",
+  "generatedAt": "2026-12-23T09:49:54.613Z",
+  "sourceDigest": "sha256:d6dd20da03bd0f553cf283948a94df4745c2b6db6dca2d231724ae6cbe15dd2e",
   "stats": {
-    "total": 136,
-    "skills": 91,
+    "total": 139,
+    "skills": 94,
     "rules": 45,
-    "commonSkills": 37
+    "commonSkills": 39
   },
   "applyHarness": {
-    "sourceChars": 113956,
+    "sourceChars": 114181,
     "routerChars": 1506,
     "steps": 13,
     "frameworks": 87

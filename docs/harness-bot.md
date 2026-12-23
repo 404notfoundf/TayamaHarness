@@ -45,7 +45,7 @@ npm run test:mcp
 npm run check
 ```
 
-`build:assets` 从仓库根的 `skills/` 渲染 `assets/`。当前渲染结果是 91 个技能、45 份规则。
+`build:assets` 从仓库根的 `skills/` 渲染 `assets/`。当前渲染结果是 94 个技能、45 份规则。
 
 ---
 

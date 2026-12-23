@@ -115,7 +115,7 @@ hardcoded_secrets: 0       # 硬编码凭据命中数上限（必须为 0）
 | 机械化跑全量门禁 | `/unit-test-ci` |
 | 代码双轴评审（Spec/Standards） | `/expert-reviewer` |
 | 质量判定 + 报告 + 人签字 | **本技能**（`/harness-quality`） |
-| 测试地基（命令真跑验证） | `/harness-test-setup` 纪律（apply-harness 已内置） |
+| 测试地基（命令真跑验证） | `apply-harness` 已写入的门禁脚本与 `bootstrap-tools.sh` |
 
 ## 完成标志
 

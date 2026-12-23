@@ -145,7 +145,7 @@ export function defineTools(ctx) {
     }),
     defineTool({
       name: 'harness_change_set',
-      description: 'Move a change one stage forward or back, or record an approval. Stages: analyzing → coding → testing → reviewing → ci → verifying → done. Passing `user` records who approved a transition that needs sign-off (analyzing→coding, reviewing→ci, verifying→done). analyzing→coding also needs impact.md and a confirmed solution.md; reviewing→ci also needs a passing human-review.md. Do not use this to skip stages or to mark a gate passed — gates are only ever set by harness_gate_run.',
+      description: 'Move a change one stage forward or back, or record an approval. Stages: analyzing → coding → testing → reviewing → ci → verifying → done. Passing `user` records who approved a transition that needs sign-off (analyzing→coding, reviewing→ci, verifying→done). analyzing→coding also needs impact.md and a confirmed solution.md; reviewing→ci also needs a passing human-review.md; verifying→done also needs archive.md. Do not use this to skip stages or to mark a gate passed — gates are only ever set by harness_gate_run.',
       parameters: {
         change: { type: 'string', required: true, description: 'Change id, e.g. "C-013"' },
         status: { type: 'string', required: true, description: 'Target stage: analyzing|coding|testing|reviewing|ci|verifying|done' },

@@ -2,7 +2,7 @@
 
 > **流水线阶段**: ⑤ 第五步
 > **技能标识**: `unit-test-ci`
-> **输入**: 通过 ④ 评审的完整变更 + `.harness/changes/<id>/review.md`
+> **输入**: 通过 ④ 评审且人已确认放行的完整变更 + `review.md` + `human-review.md`
 > **出口门禁**: 所有 CI 阶段全绿；有 `.harness/scripts/harness-gate.sh` 时 6 项 gate 落盘 `gate-*.md`
 
 ## 它做什么？
@@ -27,8 +27,8 @@ stage-6  安全扫描
 
 ## 什么时候用？
 
-- 代码已通过专家评审，需要机器验证
-- 流水线第五步，在专家评审之后
+- `review.md` 已 0 个 🔴，且 `human-review.md` 判定为放行，需要机器验证
+- 流水线第五步，在 `human-review-guide` 之后
 
 ## 各阶段详解
 
@@ -60,6 +60,14 @@ stage-6  安全扫描
 ## 核心原则
 
 > **机械化执行：评审报告结构 → 编译 → 静态分析 → 竞态 → 架构约束 → 单元测试+覆盖率 → 安全扫描。任一检查失败即红灯，不放过。**
+
+## 前置检查
+
+- [ ] 目标 change 的 `status` 为 `ci`
+- [ ] `review.md` 已存在
+- [ ] `human-review.md` 已存在，人的判定为放行，且 🔴 为 0
+
+缺 `human-review.md` 或未放行 → 退回 `human-review-guide`，不跑 CI。
 
 ## 出口门禁
 

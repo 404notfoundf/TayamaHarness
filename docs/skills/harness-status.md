@@ -64,7 +64,7 @@
 
 ## 核心纪律
 
-- **只读**：状态迁移由流水线技能（coding-skill / unit-test-write / expert-reviewer / unit-test-ci / deploy-verify）负责
+- **只读**：状态迁移由流水线技能（harnessing / impact-analysis / tech-design / coding-skill / unit-test-write / expert-reviewer / human-review-guide / unit-test-ci / deploy-verify）负责
 - **异常不静默**：解析失败的 change.md 列入 ❌ 异常并输出文件路径与错误
 
 ## 输出

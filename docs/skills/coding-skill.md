@@ -1,8 +1,8 @@
 # ② 编码实现 — coding-skill
 
-> **流水线阶段**: ② 第二步
+> **流水线阶段**: ② 编码实现。进入前须已完成 `harnessing`、`impact-analysis`、`tech-design`
 > **技能标识**: `coding-skill`
-> **输入**: `status: coding` 的 `.harness/changes/<id>/change.md`（需求已在 ① 审批）
+> **输入**: `status: coding` 的 `.harness/changes/<id>/change.md`，以及已存在的 `impact.md` 与已确认的 `solution.md`
 > **出口门禁**: 核心 AC 失败测试已转绿 · 逐 AC 通过 V1~V5 · 收尾 V6 通过 · 独立复核通过 · D1~D10 按本阶段口径自查 · 符合编码规范
 
 ## 它做什么？
@@ -25,8 +25,8 @@ Refactor：在测试保护下重构
 
 ## 什么时候用？
 
-- 需求卡已审批，需要开始编码
-- 流水线第二步，在需求分析之后
+- `impact.md` 已存在，`solution.md` 已确认，需要开始编码
+- 编码前两步完成之后，进入 ②
 
 ## 核心规则
 
@@ -83,8 +83,8 @@ Refactor：在测试保护下重构
 
 1. 按 `变更定位规则.md` 定位 `status: coding` 的 change；多候选时列出清单请用户选择
 2. 已加载 `.harness/rules/工程结构.md` + `编码规范.md` + 相关 wiki/tech
-3. `impact.md` 必须已存在；`solution.md` 必须 `status: confirmed`。走 iterations 时，`test/design.md` 未确认同样禁止编码
-4. 缺前置 → 退回 `impact-analysis` / `tech-design`
+3. `impact.md` 必须已存在；`solution.md` 必须 `status: confirmed`。若 `test/design.md` 已存在但未确认，同样禁止编码
+4. 缺前置 → 规格未完成退回 `harnessing`；缺影响面或方案未确认退回 `impact-analysis` / `tech-design`
 
 ## 为什么重要？
 

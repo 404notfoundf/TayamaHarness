@@ -174,6 +174,10 @@ test('inferStage maps a user message to a pipeline stage', () => {
   assert.equal(inferStage('做一次意图级人工审查'), 'human-review')
   assert.equal(inferStage('跑一遍门禁和静态分析'), 'ci')
   assert.equal(inferStage('部署上线前做冒烟验证'), 'verifying')
+  assert.equal(inferStage('准备发布'), 'general')
+  assert.equal(inferStage('做个复盘'), 'general')
+  assert.equal(inferStage('升级技能'), 'general')
+  assert.equal(inferStage('帮我看看这个'), 'status')
 })
 
 test('skillsOf filters the registry to skill entries', () => {
@@ -188,6 +192,17 @@ test('routeSkills prefers language-matched skills and caps at three', () => {
   assert.equal(result.stage, 'coding')
   assert.ok(result.skills.length > 0)
   assert.ok(result.skills.length <= 3)
+})
+
+test('routeSkills sends unmatched and release queries away from coding', () => {
+  const fingerprint = { language: 'go', framework: 'gin', buildTool: 'go' }
+  const status = routeSkills('帮我看看这个', fingerprint)
+  assert.equal(status.stage, 'status')
+  assert.ok(status.skills.some(skill => skill.name === 'harness-status'))
+
+  const ship = routeSkills('准备发布', fingerprint)
+  assert.equal(ship.stage, 'general')
+  assert.ok(ship.skills.some(skill => skill.name === 'harness-ship'))
 })
 
 test('renderStatus reports a project with no .harness', () => {
@@ -255,5 +270,5 @@ test('handoffHint keeps the run going except at the two approval points', () => 
   assert.match(handoffHint('analyzing'), /impact-analysis/)
   assert.match(handoffHint('reviewing'), /human-review-guide/)
   assert.match(handoffHint('verifying'), /confirmation/)
-  assert.match(handoffHint('done'), /Archive/)
+  assert.match(handoffHint('done'), /archive\.md/)
 })

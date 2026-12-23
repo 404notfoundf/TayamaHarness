@@ -53,19 +53,20 @@ priority: 85
 | Redis / 缓存客户端调用 | `redis-cache-wrapper` | 4~6 |
 | 迁移脚本（`migrations/`、`V*__*.sql`、语言包迁移目录） | `database-migration-toolkit` | 4~6 |
 | 库表/SQL/实体持久化字段（`ALTER`、Mapper、`@Table` 等） | 对照规则 `数据库命名规范.md` + wiki `数据模型.md`（及 `ORM与库表映射.md` 若有） | 4 |
-| 消息队列生产/消费 | `kafka-toolkit` / `rocketmq-toolkit`（按依赖出现的那个） | 4~6 |
+| 消息队列生产/消费 | `kafka-toolkit` / `rocketmq-toolkit` / `rabbitmq-toolkit`（按依赖出现的那个） | 4~6 |
 | K8s/Helm 清单（`k8s/`、`charts/`、`kind: Deployment` 等），**不是**任意 `*.yaml` | `k8s-release-toolkit` | 4~6 |
 | diff 中出现 dump / 火焰图 / GC 日志，或用户明确要求看性能 | `performance-toolkit` | 5 |
 | 密钥、注入、鉴权、未校验外部输入 | `security-toolkit` | 6 |
 | 敏感字段加密、密文列、`AES_ENCRYPT` / 视图触发器加密 | `db-encrypt-toolkit` | 4~6 |
 | 出站 HTTP 客户端 | `http-client-toolkit` | 4~6 |
+| gRPC / `.proto` | `grpc-toolkit` | 4~6 |
 | 日志配置或日志调用 | `logging-toolkit` | 5~6 |
 | 定时任务 / cron | `scheduler-toolkit` | 4~6 |
 | 对象存储客户端（S3/OSS/MinIO/COS 等） | `oss-toolkit` | 4~6 |
 | Excel 导入导出 | `excel-toolkit` | 4~6 |
 | 事件总线发布/订阅 | `eventbus-toolkit` | 4~6 |
 
-语言/框架专属技能（如 `java-code-review`、`mybatis-toolkit`，在 `harness-{lang}/skills/`）同样按检测条件注入，作为维度 4~6 的补充细则，**不替代**下面 10 维。
+语言/框架专属技能（如 `java-code-review`、`mybatis-toolkit`、`jpa-toolkit`，在 `harness-{lang}/skills/`）同样按检测条件注入，作为维度 4~6 的补充细则，**不替代**下面 10 维。
 
 `/skill-name` 直接调用是另一条路径（专项生成或排查），**不要**在 ④ 评审会话里改走代码生成。
 

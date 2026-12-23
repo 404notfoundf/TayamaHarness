@@ -163,7 +163,7 @@ cat .harness/changes/<id>/gate-coverage.md
 
 1. 阶段 ⑤ `unit-test-ci` 全绿（机器门禁唯一收口点：评审报告结构 / 静态分析 / 架构约束 / 覆盖率 / 全量测试 / 安全扫描，证据落盘 `.harness/changes/<id>/gate-*.md`）；
 2. Stop/SessionEnd 不再跑全量检测；
-3. `reviewing → ci → verifying → done` 推进完成。进入 `ci` 前必须已有放行的 `human-review.md`。
+3. `reviewing → ci → verifying → done` 推进完成。进入 `ci` 前必须已有人填写放行的 `human-review.md`。`done` 后写 `archive.md`。正式发布走 `/harness-ship` 前，若已跑 `/harness-quality`，须有人类放行签字。
 
 ### 3.2 证据留档
 

@@ -139,7 +139,7 @@ python $UP --yes
 | `--yes` / `-y` | 不询问，直接升级 |
 | `--project <dir>` | 目标项目根（默认当前目录） |
 | `--source <dir>` | 技能包位置：仓库根，或 `.agents/skills` |
-| `--lang java\|python\|golang\|rust\|front` | 多语言目录并存时必须指定 |
+| `--lang java\|python\|golang\|rust\|front` | 多语言目录并存时必须指定；也接受 `go` / `frontend`。Bot 接入写在 `.harness/skills/go` 或 `frontend` 时，升级会就地更新，不会另建 `golang` / `front` |
 | `--no-register` | 仍改 `.harness/` 与宿主 hooks，不拷技能到工具目录 |
 | `--all-tools` | 注册到检测到的全部工具（默认只装优先级最高的一个） |
 | `--with-rules` | 覆盖 `.harness/rules/`（会丢掉你改过的规范，先看 `git diff`） |
@@ -200,7 +200,7 @@ python <脚本路径> --source .claude/skills --yes    # Claude Code 项目级
 |------|------|
 | `npx skills update` 没事，斜杠命令还是旧的 | 没跑第 2 步脚本，或跑完没新开会话 |
 | 报未替换占位符 `{{BUILD_CMD}}` 等 | 在 `.harness/.apply-params.json` 补上缺的键再升；或保证已有渲染过的 `SKILL.md` / `owner.md` 能被收割 |
-| 报多种语言目录 | 加 `--lang golang`（或 `java` / `python` / `rust` / `front`） |
+| 报多种语言目录 | 加 `--lang golang`（或 `java` / `python` / `rust` / `front`；Bot 项目也可用 `go` / `frontend`） |
 | wiki / CONTEXT 被盖掉 | 这次用了全量 `/apply-harness` 覆盖，不是本脚本。从 git 或 `.upgrade-backups` 恢复 |
 | 自己加的技能目录没了 | 加了 `--prune`。从备份拷回 |
 | 改了 `.cursor/skills/coding-skill` 又没了 | 定制应改 `.harness/`，工具目录是副本，下次注册会覆盖 |

@@ -42,7 +42,7 @@
 - 从 `harness-core/skills/` 渲染 10 个流水线/辅助技能模板
 - 复制语言包专属技能（如 `java-code-review`、`spring-api-convention` 等）
 - 复制跨语言通用技能到 `.harness/skills/common/`
-- 业务项目落地后：非 Java 为 47 个技能，Java 为 51 个（多 4 个框架专属技能）
+- 业务项目落地后：非 Java 为 49 个技能，Java 为 54 个（多 5 个框架专属技能）
 
 ### Step 5.5: 检测当前 AI 工具并注册技能
 

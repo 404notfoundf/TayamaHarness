@@ -12,7 +12,7 @@ priority: 40
 
 读取 `.harness/changes/` 下所有变更卡，输出项目当前的开发进度总览：哪些 change 在进行中、哪些已完成、哪些异常、下一步该做什么。
 
-> **定位**: 这是**只读**的聚合总览技能，不修改任何 change 状态。状态迁移由流水线技能（coding-skill / unit-test-write / expert-reviewer / unit-test-ci / deploy-verify）负责。
+> **定位**: 这是**只读**的聚合总览技能，不修改任何 change 状态。状态迁移由流水线技能（harnessing / impact-analysis / tech-design / coding-skill / unit-test-write / expert-reviewer / human-review-guide / unit-test-ci / deploy-verify）负责。
 
 ---
 

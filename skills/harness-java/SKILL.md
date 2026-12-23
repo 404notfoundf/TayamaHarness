@@ -13,23 +13,26 @@ description: Java 语言规范包 — 编码规范、工程结构（SDD-TDD/开�
 - **代码规范**: 阿里巴巴 Java 开发手册 + Checkstyle + PMD + SpotBugs
 - **架构约束**: ArchUnit
 
-包含 rules（2 个语言特有 + 3 个通用来自 harness-core）和框架专属 skills（4 个）。流水线技能（10 个）由 `apply-harness` 从 `harness-core/skills/` 模板渲染，语言包不再维护副本。
+包含 rules（3 个语言特有：编码规范、工程结构、ORM与库表映射 + 6 个通用来自 harness-core：SDD-TDD、开发流程、变更定位、知识库治理、数据库命名、运行时可靠性）和框架专属 skills（5 个）。流水线技能（10 个）由 `apply-harness` 从 `harness-core/skills/` 模板渲染，语言包不再维护副本。编码前还要跑 `impact-analysis`、`tech-design`，评审后还要跑 `human-review-guide`。
 
 ### 流水线技能（由 apply-harness 渲染，语言包不维护副本）
 | 技能 | 阶段 | 说明 | 模板位置 |
 |------|------|------|---------|
 | `harnessing` | ① 需求打磨 | 需求拷问引擎，打磨方案 | `harness-core/skills/harnessing/` |
+| `impact-analysis` | 编码前 | 开工前影响面，写出 `impact.md` | `harness-core/skills/impact-analysis/` |
+| `tech-design` | 编码前 | 技术方案施工图，确认后才进入编码 | `harness-core/skills/tech-design/` |
 | `coding-skill` | ② 编码实现 | 按需求卡/规范实现可编译代码 | `harness-core/skills/coding-skill/` |
 | `unit-test-write` | ③ 单元测试 | 核心逻辑覆盖率 ≥80% | `harness-core/skills/unit-test-write/` |
 | `expert-reviewer` | ④ 专家评审 | 双轴审查，0 严重问题放行 | `harness-core/skills/expert-reviewer/` |
-| `unit-test-ci` | ⑤ CI 门禁 | 静态分析+竞态检测+全量测试 | `harness-core/skills/unit-test-ci/` |
+| `human-review-guide` | 评审后 | 意图级人工审查，放行后才进入 CI | `harness-core/skills/human-review-guide/` |
+| `unit-test-ci` | ⑤ CI 门禁 | 静态分析+竞态检测+全量测试；先核 `human-review.md` | `harness-core/skills/unit-test-ci/` |
 | `deploy-verify` | ⑥ 部署验证 | 冒烟/健康检查/关键链路验证 | `harness-core/skills/deploy-verify/` |
 | `arch-review` | 非流水线 | 架构体检，发现摩擦点 | `harness-core/skills/arch-review/` |
 | `diagnosing-bugs` | 辅助 | Bug 诊断，稳定复现后分析 | `harness-core/skills/diagnosing-bugs/` |
 | `handoff` | 辅助 | 上下文压缩，交接文档 | `harness-core/skills/handoff/` |
 | `harness-me` | 辅助（入口） | 灵魂拷问式需求打磨 | `harness-core/skills/harness-me/` |
 
-### 领域专家技能（4 个，由 expert-reviewer 混合加载，也支持独立 `/` 命令）
+### 领域专家技能（5 个，由 expert-reviewer 混合加载，也支持独立 `/` 命令）
 
 > 这些技能随语言包分发，`apply-harness` Step 5 会将其复制到 `.harness/skills/{lang}/`。
 | 技能 | 说明 |
@@ -37,6 +40,7 @@ description: Java 语言规范包 — 编码规范、工程结构（SDD-TDD/开�
 | `java-code-review` | Java 并发编程工具封装（线程池工厂/锁/重试/限流/异步） |
 | `spring-api-convention` | Spring API 规范封装（统一响应/异常处理/幂等/分页/traceId） |
 | `mybatis-toolkit` | MyBatis 工具封装（分页/乐观锁/逻辑删除/自动填充/数据权限/批量） |
+| `jpa-toolkit` | JPA 工具封装（分页/乐观锁/逻辑删除/审计填充/数据权限/批量） |
 | `openfeign-toolkit` | OpenFeign 工具封装（超时/错误解码器/重试/拦截器/traceId/熔断） |
 
 ### 跨语言技能（来自 harness-core，全语言共享）
@@ -49,6 +53,8 @@ description: Java 语言规范包 — 编码规范、工程结构（SDD-TDD/开�
 | `performance-toolkit` | 性能诊断工具封装（火焰图/GC/慢SQL/线程 dump） |
 | `security-toolkit` | 安全工具封装（脱敏/加密/输入校验/鉴权/日志脱敏） |
 | `rocketmq-toolkit` | RocketMQ 工具封装（事务消息/顺序消息/延迟消息/DLQ） |
+| `rabbitmq-toolkit` | RabbitMQ 工具封装（手动 ack/幂等/重试/DLQ/confirm） |
+| `grpc-toolkit` | gRPC 工具封装（拦截器/deadline/状态码/trace/幂等重试） |
 | `http-client-toolkit` | HTTP 客户端工具封装（连接池/超时/重试/熔断/traceId） |
 | `logging-toolkit` | 日志工具封装（traceId/MDC/脱敏/动态级别/文件策略） |
 | `scheduler-toolkit` | 分布式调度工具封装（分布式锁/幂等/重试/补偿/手动触发） |
@@ -57,7 +63,7 @@ description: Java 语言规范包 — 编码规范、工程结构（SDD-TDD/开�
 | `db-encrypt-toolkit` | 数据库敏感字段加密方案生成器（分诊 / 验证脚本 / 实施清单） |
 | `eventbus-toolkit` | 事件总线工具封装（同步/异步/事务事件/事件追踪） |
 
-> **辅助技能**: `/harness-me`（需求打磨）、`domain-modeling`（领域语言维护）、`research`（外部事实查证）、`resolving-merge-conflicts`（合并冲突解决）
+> **辅助技能**: `harness-me`（需求打磨）、`domain-modeling`（领域语言维护）、`research`（外部事实查证）、`resolving-merge-conflicts`（合并冲突解决）、`knowledge-aging`、`repo-discovery`、`onboard-newbie`
 ---
 
 

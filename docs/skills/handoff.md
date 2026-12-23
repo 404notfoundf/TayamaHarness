@@ -18,6 +18,7 @@
 ### Step 1: 整理上下文
 
 - 当前变更的状态（change.md 中的状态）
+- 若存在：`impact.md`、已确认的 `solution.md`、`human-review.md`
 - 已完成的工作
 - 待完成的工作
 - 关键决策和原因

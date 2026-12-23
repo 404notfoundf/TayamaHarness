@@ -49,7 +49,7 @@ Harness Java 语言规范包为 Java 项目提供完整的开发规范体系，�
 
 ## 技能
 
-10 个流水线/辅助技能由 `apply-harness` 从 `harness-core/skills/` 模板渲染（唯一事实源）；Java 语言包另保留 `java-code-review`、`spring-api-convention`、`mybatis-toolkit`、`openfeign-toolkit`。
+10 个流水线/辅助技能由 `apply-harness` 从 `harness-core/skills/` 模板渲染（唯一事实源）；Java 语言包另保留 `java-code-review`、`spring-api-convention`、`mybatis-toolkit`、`jpa-toolkit`、`openfeign-toolkit`。
 
 ## 适用项目
 

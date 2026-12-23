@@ -15,4 +15,4 @@
 
 ## 产物
 
-`.harness/changes/<id>/impact.md`，并回写 change.md 的「影响面」和「发现但不碰」。
+`.harness/changes/<id>/impact.md`，并回写 change.md 的「影响面」和「发现但不碰」。完成后进入 `tech-design`；`solution.md` 确认前不要编码。

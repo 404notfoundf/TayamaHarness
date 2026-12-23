@@ -8,7 +8,7 @@ description: 部署后冒烟、健康检查、关键链路验证，确保变更�
 
 > **流水线阶段**: ⑥ 第六步 · 收口
 > **输入**: 通过 ⑤ CI 的构建
-> **产出**: `.harness/changes/<id>/verify.md`
+> **产出**: `.harness/changes/<id>/verify.md`；验证通过后另写 `.harness/changes/<id>/archive.md`
 > **出口门禁**: 冒烟 + 健康检查通过，有回滚预案
 
 ### 核心规则（一句话摘要）
@@ -120,8 +120,8 @@ curl {{METRICS_ENDPOINT}}  # 指标可读
 
 1. ✅ 将完整报告写入 `.harness/changes/<id>/verify.md`
 2. 然后根据检查结果执行分支：
-   - **验证通过** → 更新 `change.md` 状态 `verifying → done`，变更交付完成，同步相关 `.harness/wiki/`（业务规则）与 `.harness/tech/`（技术链路）文档
-   - **验证失败** → 退回 ⑤ unit-test-ci（verify.md 作为排查参考依据）
+   - **验证通过** → 更新 `change.md` 状态 `verifying → done`，同步相关 `.harness/wiki/`（业务规则）与 `.harness/tech/`（技术链路）文档，并按 `.harness/changes/_TEMPLATE/archive.md` 写入 `.harness/changes/<id>/archive.md`（知识回流清单；`harness-retro` / `knowledge-health` 读这份归档）
+   - **验证失败** → 退回 ⑤ unit-test-ci（verify.md 作为排查参考依据）；不写 archive.md
 ---
 
 

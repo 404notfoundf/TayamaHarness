@@ -23,6 +23,7 @@ Harness Go 语言规范包为 Go 项目提供完整的开发规范体系，基�
 |------|------|
 | 编码规范 | `harness-golang/rules/`（语言特有） |
 | 工程结构 | `harness-golang/rules/`（语言特有） |
+| ORM 与库表映射 | `harness-golang/rules/`（语言特有；sqlx / GORM） |
 | SDD-TDD 模式 | `harness-core/rules/`（跨语言通用） |
 | 开发流程规范 | `harness-core/rules/`（跨语言通用） |
 | 运行时可靠性 | `harness-core/rules/`（跨语言通用） |

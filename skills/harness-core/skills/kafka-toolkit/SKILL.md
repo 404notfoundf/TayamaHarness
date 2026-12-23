@@ -15,7 +15,7 @@ description: Kafka 工具封装——消费者封装（幂等消费/重试/DLQ�
 | 方式 | 说明 |
 |------|------|
 | 独立命令 | `/kafka-toolkit [consumer\|producer\|dlq\|monitor\|all]` |
-| 自动加载 | coding-skill 阶段检测到 `Kafka` / `Consumer` / `Producer` / `@KafkaListener` 时 |
+| 自动加载 | coding-skill 阶段检测到 `Kafka` / `@KafkaListener` / `kafkaTemplate` 时。泛化的 `Consumer` / `Producer` 不单独触发 |
 
 ## 3. 前置条件
 

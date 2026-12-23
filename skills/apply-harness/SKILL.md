@@ -213,7 +213,7 @@ disable-model-invocation: true
 ### Step 5: 渲染技能模板 + 复制技能文件
 
 1. **渲染模板化技能**：从 `harness-core/skills/` 读取 10 个流水线技能模板 SKILL.md，替换其中的 `{{PLACEHOLDER}}` 为语言参数表中对应框架参数块的值，写入 `.harness/skills/{lang}/`（唯一事实源，清单见下方「模板化技能清单」）
-2. **复制语言包专属技能**：若 `harness-{lang}/skills/` 下存在**专属技能**（语言/框架特有、core 无模板，如 java 的 `java-code-review`、`spring-api-convention`、`mybatis-toolkit`、`openfeign-toolkit`），将其目录复制到 `.harness/skills/{lang}/`，并替换其中的 `{{PLACEHOLDER}}`（流水线技能一律以 core 模板渲染为准，语言包不再提供同名覆写）
+2. **复制语言包专属技能**：若 `harness-{lang}/skills/` 下存在**专属技能**（语言/框架特有、core 无模板，如 java 的 `java-code-review`、`spring-api-convention`、`mybatis-toolkit`、`jpa-toolkit`、`openfeign-toolkit`），将其目录复制到 `.harness/skills/{lang}/`，并替换其中的 `{{PLACEHOLDER}}`（流水线技能一律以 core 模板渲染为准，语言包不再提供同名覆写）
 3. **复制跨语言通用技能**：从 `harness-core/skills/` 复制以下技能到 `.harness/skills/common/`（纯通用，无需渲染）：
     - `domain-modeling` — 领域语言维护
     - `research` — 外部事实查证
@@ -225,6 +225,8 @@ disable-model-invocation: true
     - `performance-toolkit` — 性能诊断工具
     - `security-toolkit` — 安全工具封装
     - `rocketmq-toolkit` — RocketMQ 工具封装
+    - `rabbitmq-toolkit` — RabbitMQ 工具封装
+    - `grpc-toolkit` — gRPC 工具封装
     - `http-client-toolkit` — HTTP 客户端工具封装
     - `logging-toolkit` — 日志工具封装
     - `scheduler-toolkit` — 分布式调度工具封装
@@ -332,6 +334,8 @@ disable-model-invocation: true
     ├── performance-toolkit/       # 性能诊断工具封装（火焰图/GC/慢SQL/线程 dump）
     └── security-toolkit/          # 安全工具封装（脱敏/加密/输入校验/鉴权/日志脱敏）
     ├── rocketmq-toolkit/          # RocketMQ 工具封装（事务消息/顺序消息/DLQ）
+    ├── rabbitmq-toolkit/          # RabbitMQ 工具封装（手动 ack/幂等/DLQ）
+    ├── grpc-toolkit/              # gRPC 工具封装（拦截器/deadline/trace）
     ├── http-client-toolkit/       # HTTP 客户端工具封装（连接池/超时/重试/熔断）
     ├── logging-toolkit/           # 日志工具封装（traceId/MDC/脱敏/动态级别）
     ├── scheduler-toolkit/         # 分布式调度工具封装（分布式锁/幂等/补偿）

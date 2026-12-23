@@ -217,12 +217,13 @@ export function detectProject(harnessRoot, assetsDir = join(PLUGIN_ROOT, 'assets
 // Pick the stage skill for an intent. `stage` comes from the change's status when a
 // change is active, otherwise from keyword inference on the user's message.
 const STAGE_KEYWORDS = [
-  { stage: 'status', patterns: [/状态|进度|做到哪|卡着|总览|还剩/, /status/i] },
+  { stage: 'status', patterns: [/状态|进度|做到哪|卡着|总览|还剩|帮我看看/, /status/i] },
   { stage: 'handoff', patterns: [/交接|换个对话|上下文压缩|handoff/i] },
   { stage: 'arch-review', patterns: [/架构(体检|审查|评审)|分层检查|依赖方向/] },
   { stage: 'diagnosing', patterns: [/bug|报错|异常|崩溃|排查|定位问题/i] },
   { stage: 'human-review', patterns: [/人工审查|意图级|human-review/i] },
   { stage: 'reviewing', patterns: [/评审|审查|review|严重问题|双轴/i] },
+  { stage: 'general', patterns: [/准备发布|正式发布|harness-ship|打\s*tag|变更日志|changelog|复盘|retro|升级技能|upgrade-harness|改规范|harness-standard|质量达标|能不能放行|harness-quality|新人上手|onboard|知识老化|仓库发现/i] },
   { stage: 'verifying', patterns: [/部署|上线|冒烟|回滚|健康检查|验证环境/] },
   { stage: 'ci', patterns: [/门禁|静态分析|覆盖率检查|ci\b|质量闸门/i] },
   { stage: 'testing', patterns: [/单测|单元测试|测试用例|覆盖率|test/i] },
@@ -237,7 +238,7 @@ export function inferStage(query) {
   for (const rule of STAGE_KEYWORDS) {
     if (rule.patterns.some(pattern => pattern.test(query))) return rule.stage
   }
-  return 'coding'
+  return 'status'
 }
 
 export function routeSkills(query, fingerprint, stage) {
@@ -251,8 +252,27 @@ export function routeSkills(query, fingerprint, stage) {
     if (!language) return true
     return entry.language === language || entry.language === 'common'
   })
-  const ranked = candidates.sort((a, b) => score(b, language, framework) - score(a, language, framework))
+  const ranked = candidates.sort((a, b) => {
+    const byQuery = queryScore(b, query) - queryScore(a, query)
+    if (byQuery) return byQuery
+    return score(b, language, framework) - score(a, language, framework)
+  })
   return { stage: wanted, skills: ranked.slice(0, 3) }
+}
+
+function queryScore(entry, query) {
+  const q = String(query ?? '').toLowerCase()
+  let value = 0
+  const name = String(entry.name ?? '').toLowerCase()
+  if (name && q.includes(name)) value += 50
+  for (const tag of entry.tags ?? []) {
+    if (tag && q.includes(String(tag).toLowerCase())) value += 8
+  }
+  const desc = String(entry.description ?? '').toLowerCase()
+  for (const token of ['发布', '复盘', '升级', '规范', '质量', 'changelog', 'ship', 'retro', 'status']) {
+    if (q.includes(token) && (name.includes(token) || desc.includes(token))) value += 12
+  }
+  return value
 }
 
 function score(entry, language, framework) {
@@ -270,7 +290,7 @@ function nextStageHint(status) {
   const at = order.indexOf(status)
   if (status === 'analyzing') return 'Stay in analyzing: run harnessing, then impact-analysis, then tech-design. Needs impact.md, a confirmed solution.md, and the user\'s approval before coding.'
   if (status === 'reviewing') return 'After expert-reviewer has 0 🔴, run human-review-guide. Needs human-review.md pass and the user\'s confirmation before ci.'
-  if (status === 'done') return 'Done. Archive it when the wiki/ADR backflow is written.'
+  if (status === 'done') return 'Done. Write archive.md and backflow wiki/ADR if that is still missing.'
   if (status === 'verifying') return 'Next stage: done (needs the user\'s confirmation).'
   const next = order[at + 1]
   return next ? `Next stage: ${next}.` : ''
@@ -290,7 +310,7 @@ export const STAGE_RUN_MODE = [
 export function handoffHint(status) {
   if (status === 'analyzing') return 'Stay in analyzing: harnessing, then impact-analysis, then tech-design. Needs impact.md, a confirmed solution.md, and the user\'s approval before coding.'
   if (status === 'reviewing') return 'Continue into reviewing. After 0 🔴, run human-review-guide; moving to ci needs human-review.md pass and the user\'s confirmation.'
-  if (status === 'done') return 'Done. Archive it when the wiki/ADR backflow is written.'
+  if (status === 'done') return 'Done. Write archive.md and backflow wiki/ADR if that is still missing.'
   if (status === 'verifying') return 'Continue into verifying in this run; going live (`done`) needs the user\'s confirmation.'
   return `Continue into ${status} in this run until its exit gate is met.`
 }

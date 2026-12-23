@@ -51,9 +51,16 @@ export function nextStage(status) {
 // Templates use `{{PLACEHOLDER}}`. We substitute from the language `params` common
 // block plus anything the caller passes. Unknown placeholders are left intact rather
 // than blanked, so a missing value is visible instead of silently wrong.
+const TEXT_FILE_RE = /\.(md|json|ya?ml|txt|sh|mjs|ts|tpl)$/i
+
+function normalizeRenderedValue(value) {
+  const text = String(value ?? '').replace(/<br\s*\/?>/gi, '\n')
+  return ['（空）', '(空)', '空'].includes(text.trim()) ? '' : text
+}
+
 export function renderTemplate(text, values) {
   return String(text).replace(/\{\{([A-Z0-9_]+)\}\}/g, (match, key) =>
-    Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match)
+    Object.prototype.hasOwnProperty.call(values, key) ? normalizeRenderedValue(values[key]) : match)
 }
 
 // --- apply ----------------------------------------------------------------------
@@ -131,6 +138,15 @@ export function applyProject(cwd = process.cwd(), { language, framework, buildTo
   mkdirSync(join(harness, 'changes'), { recursive: true })
   mkdirSync(join(harness, 'wiki'), { recursive: true })
 
+  const paramsTo = join(harness, '.apply-params.json')
+  if (overwrite || !existsSync(paramsTo)) {
+    writeFileSync(paramsTo, `${JSON.stringify(values, null, 2)}\n`)
+  }
+  const gateCfg = join(harness, 'gate-config.json')
+  if (!existsSync(gateCfg)) {
+    writeFileSync(gateCfg, `${JSON.stringify({ coverage_threshold: 80 }, null, 2)}\n`)
+  }
+
   return {
     ok: true,
     alreadyApplied,
@@ -167,7 +183,7 @@ function copyOrRender(from, to, values) {
     }
     return
   }
-  if (values !== null && from.endsWith('.md')) {
+  if (values !== null && TEXT_FILE_RE.test(from)) {
     writeFileSync(to, renderTemplate(readFileSync(from, 'utf8'), values))
   } else {
     cpSync(from, to)
@@ -258,6 +274,10 @@ export function setChangeStatus(harnessRoot, changeId, to, { user = '', note = '
     const blocked = ciGate(harnessRoot, changeId)
     if (blocked) return { ok: false, reason: blocked }
   }
+  if (key === 'verifying->done') {
+    const blocked = doneGate(harnessRoot, changeId)
+    if (blocked) return { ok: false, reason: blocked }
+  }
 
   const updated = writeStatus(file, body, { from, to: target, user, note })
   return { ok: true, id: changeId, from, to: target, approvedBy: user || undefined, line: updated }
@@ -290,12 +310,20 @@ function ciGate(harnessRoot, changeId) {
   }
   const text = readFileSync(file, 'utf8')
   const verdict = /人的判定:\s*(.+)/.exec(text)?.[1] ?? ''
-  if (!/放行/.test(verdict) || /退回/.test(verdict)) {
+  if (/待人填写/.test(verdict) || !/放行/.test(verdict) || /退回/.test(verdict)) {
     return 'human-review.md is not a pass. The human must confirm 放行 before ci.'
   }
   const red = /🔴\s*(\d+)/.exec(text)
   if (red && Number(red[1]) > 0) {
     return 'human-review.md still has 🔴 findings. Bounce back instead of entering ci.'
+  }
+  return ''
+}
+
+function doneGate(harnessRoot, changeId) {
+  const archive = join(harnessRoot, '.harness', 'changes', changeId, 'archive.md')
+  if (!existsSync(archive)) {
+    return 'archive.md is missing. Write the knowledge backflow archive before done.'
   }
   return ''
 }

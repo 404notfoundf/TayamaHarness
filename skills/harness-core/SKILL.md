@@ -12,7 +12,7 @@ description: Harness 核心骨架模板 — 参数化模板化技能（被 apply
 - `templates/wiki/` — 领域知识文档模板（业务模型 / 接口协议 / 数据模型 / 架构决策 / ADR-FORMAT）
 - `templates/CONTEXT.md` + `CONTEXT-FORMAT.md` — 领域语言词典模板与编写规范
 - `skills/` — 技能模板与跨语言通用技能
-  - **模板化技能**（被 `apply-harness` 渲染到各语言包）：`harness-me` / `handoff` / `diagnosing-bugs` / `coding-skill` / `unit-test-write`，含 `{{LANG_TAG}}`、`{{BUILD_CMD}}` 等占位符
+  - **模板化技能**（被 `apply-harness` 渲染到各语言包，共 10 个）：`harnessing` / `coding-skill` / `unit-test-write` / `expert-reviewer` / `unit-test-ci` / `deploy-verify` / `arch-review` / `diagnosing-bugs` / `handoff` / `harness-me`，含 `{{LANG_TAG}}`、`{{BUILD_CMD}}` 等占位符。编码前的 `impact-analysis` / `tech-design` 与评审后的 `human-review-guide` 是跨语言通用技能，不走语言模板
   - **跨语言通用技能**（直接复制）：
     - `domain-modeling`（领域语言维护）/ `research`（外部事实查证）/ `resolving-merge-conflicts`（合并冲突解决）
     - **流水线机制**（harness-* 前缀）：
@@ -44,6 +44,8 @@ description: Harness 核心骨架模板 — 参数化模板化技能（被 apply
     - `performance-toolkit` — 性能诊断工具封装（诊断脚本/火焰图/GC/慢SQL/线程 dump）
     - `security-toolkit` — 安全工具封装（脱敏/加密/输入校验/鉴权/日志脱敏）
     - `rocketmq-toolkit` — RocketMQ 工具封装（事务消息/顺序消息/延迟消息/DLQ）
+    - `rabbitmq-toolkit` — RabbitMQ 工具封装（手动 ack/幂等/重试/DLQ/confirm）
+    - `grpc-toolkit` — gRPC 工具封装（拦截器/deadline/状态码/trace/幂等重试）
     - `http-client-toolkit` — HTTP 客户端工具封装（连接池/超时/重试/熔断/traceId）
     - `logging-toolkit` — 日志工具封装（traceId/MDC/脱敏/动态级别/文件策略）
     - `scheduler-toolkit` — 分布式调度工具封装（分布式锁/幂等/重试/补偿/手动触发）

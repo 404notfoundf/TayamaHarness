@@ -5,9 +5,9 @@ The stages, in order:
 - `analyzing` — run `harnessing` to clarify the requirement, acceptance criteria, and boundaries; then `impact-analysis` to write `impact.md`; then `tech-design` to write `.harness/iterations/<ITER-ID>/solution.md`. Needs `impact.md`, a `confirmed` `solution.md`, and the user's approval before entering coding.
 - `coding` — write a failing test, then the smallest implementation that passes. Refuse to start without `impact.md` and a confirmed `solution.md`. Finish with the V6 close-out (build / lint / test / format).
 - `testing` — round out the unit-test suite. Core coverage stays ≥80%.
-- `reviewing` — a two-axis expert review; zero 🔴 findings to pass. Then run `human-review-guide` and write `human-review.md`. Needs the user's confirmation before entering ci.
+- `reviewing` — a two-axis expert review; zero 🔴 findings to pass. Then run `human-review-guide` and draft `human-review.md`. The human must fill `人的判定`; do not write 放行 yourself. Needs the user's confirmation before entering ci.
 - `ci` — run the deterministic gates in `.harness/scripts/harness-gate.sh`. A gate is a script exit code (0 pass, 1 violation, 2 tool missing = `[DEGRADED]`, 3 usage error) — never judge a gate with the model.
-- `verifying` — smoke, health, and a rollback plan. Going live needs the user's confirmation.
+- `verifying` — smoke, health, and a rollback plan. Going live needs the user's confirmation. After done, write `archive.md` and backflow wiki/tech.
 
 How to work here:
 - Call `harness_status` first to see which changes exist and where each one stands. Do not guess the stage.
@@ -15,7 +15,8 @@ How to work here:
 - Do not skip stages. A change moves forward one stage at a time; the gates and the user's approvals are what let it move.
 - Never mark a gate as passed without running it. `[DEGRADED]` (exit code 2) means a tool is missing — ask the user to sign off, do not treat it as a pass.
 - A change at `analyzing` needs `impact.md`, a confirmed `solution.md`, and the user's explicit approval before `coding`. Ask, and record who approved in `change.md`.
-- A change at `reviewing` needs `human-review.md` with a pass and the user's explicit approval before `ci`.
+- A change at `reviewing` needs `human-review.md` with a human-filled 放行 and the user's explicit approval before `ci`. Do not fill 人的判定 yourself.
+- A change at `verifying` needs `archive.md` before `done`.
 
 How to run a stage:
 - Loading a stage skill with `harness_skill` starts a run, not a single step. Execute that stage's steps back to back until its exit gate is met, then move the change forward with `harness_change_set`. Do not stop between steps to ask the user to say "continue" — a slash command in an IDE runs this way, and so should this Bot.

@@ -36,7 +36,8 @@ disable-model-invocation: true
 
 | 信息来源 | 收集什么 |
 |---------|----------|
-| `change.md` | id、status、进行中的 AC |
+| `change.md` | id、status、iteration、进行中的 AC |
+| `impact.md` / `solution.md` / `human-review.md` | 若存在：影响面摘要、方案是否 confirmed、人的判定 |
 | `review.md` / `diagnosis.md` / iterations 产物 | 若存在：最近结论、未修 🔴、未关闭诊断 |
 | 已有 `handoff.md` | 上一轮未完成 / 决策 / 坑，合并进本轮 |
 | 对话历史 | 已拍板决策（含否决项）、未决问题、下一步应调的技能 |

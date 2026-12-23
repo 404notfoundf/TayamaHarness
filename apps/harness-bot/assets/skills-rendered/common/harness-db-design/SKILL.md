@@ -22,7 +22,7 @@ priority: 40
 - 涉及索引、唯一约束、外键、级联策略
 - 需要评估存量表迁移（加字段/改类型/拆表/归档）
 
-> **时机**：涉及库表/持久化的 change，宜在 **`coding` 之前**完成本技能；`status` 为 `analyzing` 时设计，`coding` 前须已定稿 wiki。
+> **时机**：涉及库表/持久化的 change，在 `tech-design` 写出并确认 `solution.md` 之前完成本技能；`status` 为 `analyzing` 时设计，`solution.md` 须引用已定稿的 wiki 数据模型。
 
 ## 2. 前置
 

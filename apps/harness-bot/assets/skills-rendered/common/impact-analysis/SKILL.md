@@ -68,3 +68,4 @@ priority: 40
 - `impact.md` 已落盘，两类清单都有（没有也要写「无」）
 - change.md「影响面」与 impact.md 一致
 - 未改任何范围外代码
+- 下一步是 `tech-design`；`solution.md` 确认前不要进入 `coding-skill`

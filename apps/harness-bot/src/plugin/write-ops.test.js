@@ -39,6 +39,11 @@ test('renderTemplate fills known placeholders and leaves unknown ones visible', 
   assert.match(out, /# demo on Spring Boot 3\.x \/ \{\{MISSING\}\}/)
 })
 
+test('renderTemplate expands <br> and treats （空） as empty', () => {
+  assert.equal(renderTemplate('A{{TOOLS}}B', { TOOLS: 'lint<br>vet' }), 'Alint\nvetB')
+  assert.equal(renderTemplate('{{EMPTY}}', { EMPTY: '（空）' }), '')
+})
+
 test('applyProject scaffolds .harness with owner, rules, skills and gate script', () => {
   const root = makeProject({ files: { 'pom.xml': '<dependency>spring-boot-starter-web</dependency>' } })
   const result = applyProject(root)
@@ -56,9 +61,33 @@ test('applyProject scaffolds .harness with owner, rules, skills and gate script'
   assert.ok(existsSync(join(harness, 'skills', 'common', 'impact-analysis', 'SKILL.md')))
   assert.ok(existsSync(join(harness, 'skills', 'common', 'tech-design', 'SKILL.md')))
   assert.ok(existsSync(join(harness, 'skills', 'common', 'human-review-guide', 'SKILL.md')))
+  assert.ok(existsSync(join(harness, 'skills', 'common', 'rabbitmq-toolkit', 'SKILL.md')))
+  assert.ok(existsSync(join(harness, 'skills', 'common', 'grpc-toolkit', 'SKILL.md')))
+  assert.ok(existsSync(join(harness, 'skills', 'java', 'jpa-toolkit', 'SKILL.md')))
   // Owner agent is rendered with the project language values, not left with {{...}}.
   const owner = readFileSync(join(harness, 'owner.md'), 'utf8')
   assert.doesNotMatch(owner, /\{\{PROJECT_NAME\}\}/)
+  const bootstrap = readFileSync(join(harness, 'scripts', 'bootstrap-tools.sh'), 'utf8')
+  assert.doesNotMatch(bootstrap, /\{\{DEP_RUNNERS\}\}/)
+  assert.match(bootstrap, /RUNNERS=\(mvn\)/)
+  const coverage = readFileSync(join(harness, 'scripts', 'coverage.sh'), 'utf8')
+  assert.doesNotMatch(coverage, /\{\{COV_CMD\}\}/)
+  assert.ok(existsSync(join(harness, '.apply-params.json')))
+  assert.ok(existsSync(join(harness, 'gate-config.json')))
+})
+
+test('applyProject renders Go gate scripts instead of leaving placeholders', () => {
+  const root = makeProject({ files: { 'go.mod': 'module example.com/x' } })
+  const result = applyProject(root)
+  assert.equal(result.ok, true)
+  const bootstrap = readFileSync(join(root, '.harness', 'scripts', 'bootstrap-tools.sh'), 'utf8')
+  assert.doesNotMatch(bootstrap, /\{\{DEP_RUNNERS\}\}/)
+  assert.match(bootstrap, /RUNNERS=\(go\)/)
+  const coverage = readFileSync(join(root, '.harness', 'scripts', 'coverage.sh'), 'utf8')
+  assert.doesNotMatch(coverage, /\{\{COV_CMD\}\}/)
+  assert.ok(existsSync(join(root, '.harness', 'skills', 'common', 'rabbitmq-toolkit', 'SKILL.md')))
+  assert.ok(existsSync(join(root, '.harness', 'skills', 'common', 'grpc-toolkit', 'SKILL.md')))
+  assert.equal(existsSync(join(root, '.harness', 'skills', 'java', 'jpa-toolkit', 'SKILL.md')), false)
 })
 
 test('applyProject is idempotent: re-run keeps existing files unless overwrite', () => {
@@ -181,10 +210,31 @@ test('reviewing to ci needs a passing human-review.md and an approval', () => {
   assert.equal(missing.ok, false)
   assert.match(missing.reason, /human-review\.md/)
 
+  writeFileSync(join(root, '.harness', 'changes', 'C-001', 'human-review.md'), '# 人工审查\n\n## 结论\n- 人的判定: 待人填写\n- 映射: 🔴 0 / 🟡 1 / 🔵 0\n')
+  const pending = setChangeStatus(root, 'C-001', 'ci', { user: 'alice' })
+  assert.equal(pending.ok, false)
+  assert.match(pending.reason, /not a pass/)
+
   writeFileSync(join(root, '.harness', 'changes', 'C-001', 'human-review.md'), '# 人工审查\n\n## 结论\n- 人的判定: 放行\n- 映射: 🔴 0 / 🟡 1 / 🔵 0\n')
   const ok = setChangeStatus(root, 'C-001', 'ci', { user: 'alice' })
   assert.equal(ok.ok, true)
   assert.equal(ok.to, 'ci')
+})
+
+test('verifying to done needs archive.md and an approval', () => {
+  const root = makeProject()
+  const file = join(root, '.harness', 'changes', 'C-001', 'change.md')
+  mkdirSync(join(root, '.harness', 'changes', 'C-001'), { recursive: true })
+  writeFileSync(file, '---\nid: C-001\nstatus: verifying\n---\n# C-001\n')
+
+  const missing = setChangeStatus(root, 'C-001', 'done', { user: 'alice' })
+  assert.equal(missing.ok, false)
+  assert.match(missing.reason, /archive\.md/)
+
+  writeFileSync(join(root, '.harness', 'changes', 'C-001', 'archive.md'), '# archive\n')
+  const ok = setChangeStatus(root, 'C-001', 'done', { user: 'alice' })
+  assert.equal(ok.ok, true)
+  assert.equal(ok.to, 'done')
 })
 
 test('runGate reports USAGE for an unknown gate and ERROR when no script', () => {

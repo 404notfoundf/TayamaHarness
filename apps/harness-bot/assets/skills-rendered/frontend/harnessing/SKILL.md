@@ -90,9 +90,9 @@ priority: 100
 
 将需求总结写入 `.harness/changes/` 中的变更卡，状态为 `analyzing`，建议用户创建正式变更进入流水线。
 
-> **迭代协议（可选）**：复杂需求可改用机器可读协议。先复制 `.harness/iterations/_TEMPLATE/` 为 `.harness/iterations/<ITER-ID>/`，再把 REQ/AC 落 `prd.md`，并在 `change.md` frontmatter 增加 `iteration: <ITER-ID>` 字段关联，供 ②~④ 对账（见 `开发流程规范.md §2.2`）。
+> **迭代协议**：每个进入流水线的 change 都要有 `.harness/iterations/<ITER-ID>/`。规格确认后，把 `.harness/iterations/_TEMPLATE/` 复制为该目录，把 REQ/AC 写入 `prd.md`，并在 `change.md` frontmatter 增加 `iteration: <ITER-ID>`。`solution.md` 由随后的 `tech-design` 产出；`test/design.md` 等其余文件仍是可选增强（见 `开发流程规范.md §2.2`）。
 
-> **流水线联动**：完成需求分析后，状态停在 `analyzing`。下一步是 `impact-analysis` 和 `tech-design`。`solution.md` 确认之前，不要进入 `coding-skill`。
+> **流水线联动**：完成需求分析后，状态停在 `analyzing`。下一步是 `impact-analysis` 和 `tech-design`。`impact.md` 存在且 `solution.md` 为 `confirmed` 之前，不要进入 `coding-skill`。
 ---
 
 

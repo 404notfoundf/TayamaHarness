@@ -112,3 +112,5 @@
 - [ ] ≥3 个边界情况
 - [ ] 测试策略清晰
 - [ ] 用户已确认
+- [ ] 已实例化 `.harness/iterations/<ITER-ID>/prd.md`，并在 change.md 写入 `iteration`
+- [ ] 下一步是 `impact-analysis` 与 `tech-design`；`solution.md` 确认前不进入编码

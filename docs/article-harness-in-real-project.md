@@ -74,7 +74,7 @@ ls .harness/
 
 ## 二、你的起点在哪？其实只有一条起手命令
 
-`/apply-harness` 之后，`.harness/skills/` 下铺开了当前语言的技能：非 Java 47 个，Java 51 个。第一次看着确实唬人。
+`/apply-harness` 之后，`.harness/skills/` 下铺开了当前语言的技能：非 Java 49 个，Java 54 个。第一次看着确实唬人。
 
 但**你只需要认一个**——挑哪个，取决于你手上是什么：
 
@@ -220,12 +220,12 @@ ls .harness/
 |---|---|---|
 | `.harness/agents/owner.md` | Owner Agent 定义："这个应用是谁、怎么工作、怎么决策" | ✅ **必须进** |
 | `.harness/rules/` | 通用规则 + 语言编码规范 / 工程结构（含数据库命名等） | ✅ **必须进** |
-| `.harness/skills/` | 当前语言技能定义：非 Java 47 个，Java 51 个 | ✅ **必须进** |
+| `.harness/skills/` | 当前语言技能定义：非 Java 49 个，Java 54 个 | ✅ **必须进** |
 | `.harness/scripts/`、`.harness/hooks/` | 确定性门禁脚本与宿主触发器 | ✅ **必须进** |
 | `.harness/CONTEXT.md` | 领域语言词典（AI 与人类之间的共享术语表） | ✅ **必须进** |
 | `.harness/wiki/` | 领域知识库（业务模型 / 接口协议 / 数据模型 / 架构决策 ADR） | ✅ **必须进** |
 | `.harness/changes/` | 变更追踪模板 | ⚠️ 看团队习惯 |
-| `.harness/iterations/` | 机器可读迭代协议（PRD / 方案 / 测试设计） | ⚠️ 看团队习惯 |
+| `.harness/iterations/` | 机器可读迭代协议（PRD / 已确认方案；测试设计可选） | ✅ **必须进** |
 
 **上表标了必须进的项都要进 git，别加进 `.gitignore`。**
 
@@ -278,7 +278,7 @@ ls .harness/
 
 **方法论层（跨语言通用）**：SDD-TDD、6 阶段、人机协同协议、上下文交接、变更状态机——落在 `harness-core/` 的 5 条通用规则和 10 个流水线技能模板里。
 
-**技术栈层（语言特有）**：`harness-java/`、`harness-golang/`、`harness-python/`、`harness-rust/`、`harness-front/` 各自有自己的规则（编码规范 / 工程结构）、专属技能（Java 的 `java-code-review`、`spring-api-convention`、`mybatis-toolkit`、`openfeign-toolkit`）和**框架参数表**——Spring Boot 的 `BUILD_CMD` 是 `mvn compile`，Gin 是 `go build ./...`，Vue 3 是 `npm run build`。
+**技术栈层（语言特有）**：`harness-java/`、`harness-golang/`、`harness-python/`、`harness-rust/`、`harness-front/` 各自有自己的规则（编码规范 / 工程结构）、专属技能（Java 的 `java-code-review`、`spring-api-convention`、`mybatis-toolkit`、`jpa-toolkit`、`openfeign-toolkit`）和**框架参数表**——Spring Boot 的 `BUILD_CMD` 是 `mvn compile`，Gin 是 `go build ./...`，Vue 3 是 `npm run build`。
 
 这意味着一个团队可以**用同一套工作语言**管理 Java、Go、前端所有项目——不是"每个项目套不同的流程"，而是"同一个流程、各自的语言细节"。
 
@@ -303,7 +303,7 @@ Owner Agent 是一段定义"这个应用是谁、怎么工作、怎么决策"的
 - **你的构建命令**：`go build ./...` / `go test ./...` / `go vet ./...`
 - **你的架构分层**：`handler → logic → rpc → 存储`，依赖单向
 - **你的规则**：`.harness/rules/` 下的全部规则
-- **你的技能**：`.harness/skills/` 下当前语言的技能（非 Java 47 个，Java 51 个）
+- **你的技能**：`.harness/skills/` 下当前语言的技能（非 Java 49 个，Java 54 个）
 - **你的开发协议**：SDD-TDD、垂直切片、战争迷雾、变更状态机
 
 以后每次在 AI 对话里敲一个斜杠命令，AI 都会先读 Owner Agent——"哦，我在 `tayama-go-im` 项目里，用 Go 1.25 + go-zero，架构是 api → rpc 微服务，lint 用 go vet"——然后按这个约束去工作。

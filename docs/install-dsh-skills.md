@@ -4,7 +4,7 @@
 >
 > npm 入口：`npm run install:dsh-skills` / `npm run uninstall:dsh-skills`
 >
-> 技能来源是 `apps/harness-bot/assets/skills-rendered/`，由 `build-assets` 从本仓库 `skills/` 渲染。当前共 **91** 个技能：common 37，java 14，python / go / rust / frontend 各 10。语言范围是 Java / Python / Go / Rust / Frontend。
+> 技能来源是 `apps/harness-bot/assets/skills-rendered/`，由 `build-assets` 从本仓库 `skills/` 渲染。当前共 **94** 个技能：common 39，java 15，python / go / rust / frontend 各 10。语言范围是 Java / Python / Go / Rust / Frontend。
 
 ---
 
@@ -12,7 +12,7 @@
 
 | | 说明 |
 |---|---|
-| **是什么** | 把 91 个渲染技能拍平安装到 DSH、Codex、Claude Code 的技能根，并按清单安全清理 |
+| **是什么** | 把 94 个渲染技能拍平安装到 DSH、Codex、Claude Code 的技能根，并按清单安全清理 |
 | **不是什么** | 不是技能渲染器（渲染由 `build-assets` 负责）；不是项目脚手架（那是 `apply-harness`）；不是把 `.harness/skills/` 注册进当前 IDE（那是 `install-skill`） |
 | **默认目标** | `~/.agents/skills`（DSH + Codex 共用）、`~/.claude/skills`（Claude Code） |
 | **清单** | 每个目标目录一份 `.harness-dsh-skills.json` |

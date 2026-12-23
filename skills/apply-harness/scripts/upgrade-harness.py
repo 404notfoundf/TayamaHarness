@@ -45,6 +45,8 @@ COMMON_SKILLS = [
     "performance-toolkit",
     "security-toolkit",
     "rocketmq-toolkit",
+    "rabbitmq-toolkit",
+    "grpc-toolkit",
     "http-client-toolkit",
     "logging-toolkit",
     "scheduler-toolkit",
@@ -66,6 +68,12 @@ COMMON_SKILLS = [
     "harness-standard",
     "legacy-bootstrap",
     "knowledge-health",
+    "knowledge-aging",
+    "impact-analysis",
+    "tech-design",
+    "human-review-guide",
+    "repo-discovery",
+    "onboard-newbie",
 ]
 
 LANG_DIRS = {
@@ -74,6 +82,19 @@ LANG_DIRS = {
     "golang": "harness-golang",
     "rust": "harness-rust",
     "front": "harness-front",
+}
+
+LANG_ALIASES = {
+    "go": "golang",
+    "frontend": "front",
+}
+
+SKILL_DIR_CANDIDATES = {
+    "java": ("java",),
+    "python": ("python",),
+    "golang": ("golang", "go"),
+    "rust": ("rust",),
+    "front": ("front", "frontend"),
 }
 
 OWNER_TABLE = {
@@ -118,7 +139,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     )
     p.add_argument("--project", default=str(Path.cwd()), help="目标项目根目录（默认 cwd）")
     p.add_argument("--source", default="", help="技能包位置：仓库根，或 npx 装好的 .agents/skills")
-    p.add_argument("--lang", default="", help="java | python | golang | rust | front")
+    p.add_argument("--lang", default="", help="java | python | golang | rust | front（也接受 go / frontend）")
     p.add_argument("--yes", "-y", action="store_true", help="不询问，直接写盘")
     p.add_argument("--dry-run", action="store_true", help="只打印计划")
     p.add_argument("--no-register", action="store_true", help="不复制到 AI 工具技能目录")
@@ -213,13 +234,30 @@ def rm_dir(dest: Path, ctx: Ctx) -> None:
     shutil.rmtree(dest, ignore_errors=True)
 
 
+def canonical_lang(name: str) -> str:
+    key = (name or "").strip().lower()
+    return LANG_ALIASES.get(key, key)
+
+
+def skill_dir_name(harness_dir: Path, lang: str) -> str:
+    skills = harness_dir / "skills"
+    for candidate in SKILL_DIR_CANDIDATES.get(lang, (lang,)):
+        if (skills / candidate).is_dir():
+            return candidate
+    return SKILL_DIR_CANDIDATES.get(lang, (lang,))[0]
+
+
 def detect_lang(harness_dir: Path, forced: str) -> str:
     if forced:
-        if forced not in LANG_DIRS:
-            raise SystemExit(f"--lang 必须是 {' | '.join(LANG_DIRS)}")
-        return forced
+        lang = canonical_lang(forced)
+        if lang not in LANG_DIRS:
+            raise SystemExit(f"--lang 必须是 {' | '.join(LANG_DIRS)}（也接受 go / frontend）")
+        return lang
     skills = harness_dir / "skills"
-    found = [k for k in LANG_DIRS if (skills / k).is_dir()]
+    found = []
+    for lang, candidates in SKILL_DIR_CANDIDATES.items():
+        if any((skills / name).is_dir() for name in candidates):
+            found.append(lang)
     if len(found) == 1:
         return found[0]
     if not found:
@@ -264,6 +302,33 @@ def harvest_from_owner(owner_text: str, params: dict[str, str]) -> None:
             params[key] = m.group(1).strip()
 
 
+def harvest_standalone_placeholder(template: str, rendered: str, template_line: str) -> str | None:
+    t_lines = template.splitlines()
+    r_lines = rendered.splitlines()
+    try:
+        at = t_lines.index(template_line)
+    except ValueError:
+        return None
+    prev = ""
+    for line in reversed(t_lines[:at]):
+        if line.strip():
+            prev = line.strip()
+            break
+    if not prev or "{{" in prev:
+        return None
+    for idx, rendered_line in enumerate(r_lines):
+        if rendered_line.strip() != prev:
+            continue
+        for nxt in r_lines[idx + 1 :]:
+            value = nxt.strip()
+            if not value:
+                continue
+            if "{{" in value:
+                return None
+            return value
+    return None
+
+
 def harvest_by_line_align(template: str, rendered: str, params: dict[str, str]) -> None:
     r_lines = rendered.splitlines()
     for line in template.splitlines():
@@ -274,6 +339,11 @@ def harvest_by_line_align(template: str, rendered: str, params: dict[str, str]) 
             continue
         literal = PLACEHOLDER_RE.sub("", line).strip()
         if not literal:
+            only = PLACEHOLDER_RE.fullmatch(line.strip())
+            if only and only.group(1) not in params:
+                harvested = harvest_standalone_placeholder(template, rendered, line)
+                if harvested is not None:
+                    params[only.group(1)] = harvested
             continue
         rx = "^"
         names: list[str] = []
@@ -413,10 +483,12 @@ def collect_params(harness_dir: Path, lang: str, pack_root: Path) -> dict[str, s
         params = {str(k): "" if v is None else str(v) for k, v in loaded.items()}
 
     owner_path = harness_dir / "agents" / "owner.md"
+    if not owner_path.is_file():
+        owner_path = harness_dir / "owner.md"
     if owner_path.is_file():
         harvest_from_owner(owner_path.read_text(encoding="utf-8"), params)
 
-    lang_dir = harness_dir / "skills" / lang
+    lang_dir = harness_dir / "skills" / skill_dir_name(harness_dir, lang)
     for skill in PIPELINE_SKILLS:
         rendered = lang_dir / skill / "SKILL.md"
         template = pack_root / "harness-core" / "skills" / skill / "SKILL.md"
@@ -483,6 +555,12 @@ def collect_params(harness_dir: Path, lang: str, pack_root: Path) -> dict[str, s
             "LANG_TAG": "-java",
             "SRC_EXT": "java",
             "FORMAT_CHECK_CMD": "mvn spotless:check",
+            "DEP_CMD": "mvn dependency:tree",
+            "BUILD_CMD": "mvn compile",
+            "TEST_CMD": "mvn test",
+            "LINT_CMD": "mvn checkstyle:check",
+            "COV_CMD": "mvn jacoco:report",
+            "INTEGRATION_CMD": "",
             "DEP_RUNNERS": "mvn",
             "DEP_TOOLS": "",
             "DEP_PROJECT": (
@@ -497,6 +575,13 @@ def collect_params(harness_dir: Path, lang: str, pack_root: Path) -> dict[str, s
             "LANG_TAG": "-python",
             "SRC_EXT": "py",
             "FORMAT_CHECK_CMD": "black --check .",
+            "DEP_CMD": "pip install",
+            "BUILD_CMD": "python -m compileall .",
+            "TEST_CMD": "python -m pytest",
+            "LINT_CMD": "flake8 .",
+            "COV_CMD": "pytest --cov",
+            "VET_CMD": "mypy .",
+            "INTEGRATION_CMD": "",
             "DEP_RUNNERS": "python pip",
             "DEP_TOOLS": (
                 "lint|flake8|pip install flake8\n"
@@ -511,6 +596,15 @@ def collect_params(harness_dir: Path, lang: str, pack_root: Path) -> dict[str, s
             "LANG_TAG": "-golang",
             "SRC_EXT": "go",
             "FORMAT_CHECK_CMD": "gofmt -l .",
+            "DEP_CMD": "go mod tidy",
+            "BUILD_CMD": "go build ./...",
+            "TEST_CMD": "go test ./...",
+            "LINT_CMD": "golangci-lint run",
+            "COV_CMD": "go test -cover ./...",
+            "VET_CMD": "go vet ./...",
+            "SECURITY_CMD": "gosec ./...",
+            "INTEGRATION_CMD": "go test -tags=integration ./...",
+            "RACE_DETECT_ARG": "-race",
             "DEP_RUNNERS": "go",
             "DEP_TOOLS": (
                 "lint|golangci-lint|go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest\n"
@@ -523,6 +617,14 @@ def collect_params(harness_dir: Path, lang: str, pack_root: Path) -> dict[str, s
             "LANG_TAG": "-rust",
             "SRC_EXT": "rs",
             "FORMAT_CHECK_CMD": "cargo fmt -- --check",
+            "DEP_CMD": "cargo fetch",
+            "BUILD_CMD": "cargo build",
+            "TEST_CMD": "cargo test",
+            "LINT_CMD": "cargo clippy -- -D warnings",
+            "COV_CMD": "cargo llvm-cov --summary-only",
+            "VET_CMD": "cargo check",
+            "SECURITY_CMD": "cargo audit",
+            "INTEGRATION_CMD": "cargo test --test integration",
             "DEP_RUNNERS": "cargo",
             "DEP_TOOLS": (
                 "lint|clippy|rustup component add clippy\n"
@@ -534,6 +636,15 @@ def collect_params(harness_dir: Path, lang: str, pack_root: Path) -> dict[str, s
             "LANGUAGE": "Frontend",
             "LANG_TAG": "-front",
             "SRC_EXT": "ts",
+            "DEP_CMD": "npm ci",
+            "BUILD_CMD": "npm run build",
+            "TEST_CMD": "npm test",
+            "LINT_CMD": "npm run lint",
+            "COV_CMD": "npm run test:coverage",
+            "VET_CMD": "npm run typecheck",
+            "ARCH_TEST_CMD": "npx depcruise src",
+            "SECURITY_CMD": "npm audit --omit=dev",
+            "INTEGRATION_CMD": "npm run test:e2e",
             "FORMAT_CHECK_CMD": "npx prettier --check .",
             "DEP_RUNNERS": "npm",
             "DEP_TOOLS": (
@@ -921,7 +1032,7 @@ def main(argv: list[str] | None = None) -> None:
         copy_dir(core / "rules", harness / "rules", ctx)
         copy_dir(pack_root / pack / "rules", harness / "rules", ctx)
 
-    lang_dest = harness / "skills" / lang
+    lang_dest = harness / "skills" / skill_dir_name(harness, lang)
     for skill in PIPELINE_SKILLS:
         src = core / "skills" / skill
         if src.exists():

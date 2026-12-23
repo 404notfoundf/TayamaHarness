@@ -44,7 +44,7 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 
 聊天宿主（Kettu / Cursor / OpenMausBot / DS Bot）走 **[Harness Bot](docs/harness-bot.md)**：MCP 为主入口，按同一套 `change.md` 状态机推进。真项目接入清单见 **[使用手册](docs/harness-usage.md)**。
 
-`/apply-harness` 之后，`.harness/skills/` 里是当前语言的技能：非 Java 47 个，Java 51 个。Step 5.5 会尝试注册到当前 AI 工具；斜杠命令弹不出来时再跑 `/install-skill`。Bot / DSH 全局安装看到的是 91 个渲染技能。流水线命令如下：
+`/apply-harness` 之后，`.harness/skills/` 里是当前语言的技能：非 Java 49 个，Java 54 个。Step 5.5 会尝试注册到当前 AI 工具；斜杠命令弹不出来时再跑 `/install-skill`。Bot / DSH 全局安装看到的是 94 个渲染技能。流水线命令如下：
 
 ```bash
 # ① 需求分析 — 打磨需求，生成规格说明书
@@ -78,7 +78,7 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 AI 自动检测项目语言与框架（Java / Python / Go / Rust / Frontend，支持 Spring Boot / Spring Cloud Alibaba / Dubbo / Quarkus / Django / FastAPI / TensorFlow / PyTorch / LangChain / Gin / Beego / GoFrame / Kitex / Axum / Actix Web / React / Vue / Angular / Next.js 等 80+ 主流框架和构建工具），生成 `.harness/` 目录：
 - **Owner Agent** — 应用负责人智能体（灵魂，定义你是谁、怎么工作）
 - **Rules** — 通用规则（SDD-TDD / 开发流程 / 变更定位 / 知识库治理 / 数据库命名 / 运行时可靠性）+ 语言 **编码规范** / **工程结构**
-- **Skills** — 业务项目内非 Java 47 个、Java 51 个（37 个跨语言通用 + 10 个语言模板；Java 另有 4 个框架专属）。Bot 渲染资产是 91 个技能
+- **Skills** — 业务项目内非 Java 49 个、Java 54 个（39 个跨语言通用 + 10 个语言模板；Java 另有 5 个框架专属）。Bot 渲染资产是 94 个技能
 - **Changes** — 变更追踪模板
 - **Wiki** — 领域知识库模板
 - **CONTEXT.md** — 共享语言机制（AI 与人类间的术语表）
@@ -119,7 +119,9 @@ AI 自动检测项目语言与框架（Java / Python / Go / Rust / Frontend，�
 | `repo-discovery` | 通用辅助 | 用仓库指纹判断需求该进哪个仓库 |
 | `onboard-newbie` | 通用辅助 | 用一条最小需求带新人走完流水线 |
 
-### 封装组件技能（18 个，即插即用）
+### 封装组件技能（21 个，即插即用）
+
+注册后可作为斜杠命令调用；流水线检测到对应技术栈时也会加载。`db-encrypt-toolkit` 按需单独调用。
 
 | 技能 | 领域 | 一句话摘要 |
 |------|------|------------|
@@ -130,6 +132,8 @@ AI 自动检测项目语言与框架（Java / Python / Go / Rust / Frontend，�
 | `/performance-toolkit` | 性能诊断 | 一键诊断脚本、火焰图采集、GC 分析、慢 SQL 分析、线程 dump |
 | `/security-toolkit` | 安全 | 脱敏/加密工具、输入校验、鉴权中间件、日志脱敏、安全配置 |
 | `/rocketmq-toolkit` | 消息中间件 | 事务消息（半消息+反查）、顺序消息、延迟消息、DLQ |
+| `/rabbitmq-toolkit` | 消息中间件 | 手动 ack、幂等、重试、DLQ、publisher confirm |
+| `/grpc-toolkit` | gRPC | 拦截器、deadline、状态码映射、trace 透传、幂等重试 |
 | `/http-client-toolkit` | HTTP 调用 | 连接池管理、超时三件套、重试/熔断/负载均衡、traceId 透传 |
 | `/logging-toolkit` | 日志 | MDC traceId 自动注入、日志脱敏、动态级别 API、文件策略 |
 | `/scheduler-toolkit` | 分布式调度 | 分布式锁调度、任务幂等、补偿机制、控制台 API |
@@ -140,6 +144,7 @@ AI 自动检测项目语言与框架（Java / Python / Go / Rust / Frontend，�
 | `/java-code-review` | Java 并发 | 线程池工厂、锁模板、重试模板、限流模板、异步模板 |
 | `/spring-api-convention` | Spring API | 统一响应体、全局异常处理、幂等注解、分页工具、traceId 链路 |
 | `/mybatis-toolkit` | MyBatis | 通用分页、乐观锁、逻辑删除、自动填充、数据权限、批量操作 |
+| `/jpa-toolkit` | JPA | 通用分页、乐观锁、逻辑删除、审计填充、数据权限、批量写入 |
 | `/openfeign-toolkit` | OpenFeign | 统一超时、错误解码器、重试、traceId/鉴权拦截器、熔断集成 |
 
 ## 核心设计理念
@@ -220,6 +225,8 @@ tayama-harness-skills/
 │   │       ├── performance-toolkit/       # 性能诊断工具
 │   │       ├── security-toolkit/          # 安全工具封装
 │   │       ├── rocketmq-toolkit/          # RocketMQ 工具封装
+│   │       ├── rabbitmq-toolkit/          # RabbitMQ 工具封装
+│   │       ├── grpc-toolkit/              # gRPC 工具封装
 │   │       ├── http-client-toolkit/       # HTTP 客户端工具
 │   │       ├── logging-toolkit/           # 日志工具
 │   │       ├── scheduler-toolkit/         # 分布式调度工具
@@ -229,7 +236,7 @@ tayama-harness-skills/
 │   │       └── eventbus-toolkit/          # 事件总线工具
 │   ├── harness-java/              # Java 语言规范包（流水线技能由 core 渲染，仅保留专属技能）
 │   │   ├── rules/                 # 通用 + 语言规则（含数据库命名规范）
-│   │   └── skills/                # 4 个框架专属技能（java-code-review、spring-api-convention、mybatis-toolkit、openfeign-toolkit）
+│   │   └── skills/                # 5 个框架专属技能（java-code-review、spring-api-convention、mybatis-toolkit、jpa-toolkit、openfeign-toolkit）
 │   ├── harness-python/            # Python 语言规范包（规则 + 参数，技能由 core 渲染）
 │   ├── harness-golang/            # Golang 语言规范包（同上）
 │   ├── harness-rust/              # Rust 语言规范包（同上）

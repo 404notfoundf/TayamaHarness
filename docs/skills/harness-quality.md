@@ -93,4 +93,4 @@ Step 5: 人签字放行（同意 / 拒绝并给理由）
 | 机械化跑全量门禁 | `/unit-test-ci` |
 | 代码双轴评审（Spec/Standards） | `/expert-reviewer` |
 | 质量判定 + 报告 + 人签字 | **本技能**（`/harness-quality`） |
-| 测试地基（命令真跑验证） | `harness-test-setup` 纪律（apply-harness 已内置） |
+| 测试地基（命令真跑验证） | `apply-harness` 已写入的门禁脚本与 `bootstrap-tools.sh` |

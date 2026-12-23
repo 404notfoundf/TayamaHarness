@@ -113,26 +113,35 @@ Harness 方法论与技术实践的深度拆解系列（共 51 篇，图文并�
 | `install-skill` | 注册技能到当前 AI 工具 | [文档](skills/install-skill.md) |
 | （脚本）升级 | 已有 `.harness/` 的保守升级，并新建或合并宿主 hooks | [操作手册](upgrade-harness.md) |
 
-## 工具包技能（自动注入）
+## 工具包技能
 
-| 技能 | 说明 |
-|------|------|
-| `database-migration-toolkit` | 数据库迁移模板与回滚 |
-| `eventbus-toolkit` | 事件总线封装 |
-| `db-encrypt-toolkit` | 数据库敏感字段加密方案（[文档](skills/db-encrypt-toolkit.md)） |
-| `excel-toolkit` | Excel 导入导出 |
-| `http-client-toolkit` | HTTP 客户端连接池与重试 |
-| `k8s-release-toolkit` | K8s 发布与灰度 |
-| `kafka-toolkit` | Kafka 生产消费封装 |
-| `logging-toolkit` | 日志脱敏与 MDC traceId |
-| `oss-toolkit` | 对象存储统一接口 |
-| `performance-toolkit` | 性能诊断工具 |
-| `redis-cache-wrapper` | 多级缓存防护 |
-| `rocketmq-toolkit` | RocketMQ 事务消息 |
-| `scheduler-toolkit` | 分布式调度 |
-| `security-toolkit` | 安全脱敏与鉴权 |
+注册后可作为斜杠命令调用；流水线检测到对应技术栈时也会加载。
 
-详见 [工具包技能总览](skills/toolkit-skills.md) | Java 框架专属技能（`java-code-review`、`spring-api-convention`、`mybatis-toolkit`、`openfeign-toolkit`）
+| 技能 | 说明 | 文档 |
+|------|------|------|
+| `database-migration-toolkit` | 数据库迁移模板与回滚 | [文档](skills/database-migration-toolkit.md) |
+| `eventbus-toolkit` | 事件总线封装 | [文档](skills/eventbus-toolkit.md) |
+| `db-encrypt-toolkit` | 数据库敏感字段加密方案 | [文档](skills/db-encrypt-toolkit.md) |
+| `excel-toolkit` | Excel 导入导出 | [文档](skills/excel-toolkit.md) |
+| `grpc-toolkit` | gRPC 拦截器与 deadline | [文档](skills/grpc-toolkit.md) |
+| `http-client-toolkit` | HTTP 客户端连接池与重试 | [文档](skills/http-client-toolkit.md) |
+| `k8s-release-toolkit` | K8s 发布与灰度 | [文档](skills/k8s-release-toolkit.md) |
+| `kafka-toolkit` | Kafka 生产消费封装 | [文档](skills/kafka-toolkit.md) |
+| `logging-toolkit` | 日志脱敏与 MDC traceId | [文档](skills/logging-toolkit.md) |
+| `oss-toolkit` | 对象存储统一接口 | [文档](skills/oss-toolkit.md) |
+| `performance-toolkit` | 性能诊断工具 | [文档](skills/performance-toolkit.md) |
+| `redis-cache-wrapper` | 多级缓存防护 | [文档](skills/redis-cache-wrapper.md) |
+| `rabbitmq-toolkit` | RabbitMQ 生产消费封装 | [文档](skills/rabbitmq-toolkit.md) |
+| `rocketmq-toolkit` | RocketMQ 事务消息 | [文档](skills/rocketmq-toolkit.md) |
+| `scheduler-toolkit` | 分布式调度 | [文档](skills/scheduler-toolkit.md) |
+| `security-toolkit` | 安全脱敏与鉴权 | [文档](skills/security-toolkit.md) |
+| `java-code-review` | Java 并发编程工具封装 | [文档](skills/java-code-review.md) |
+| `spring-api-convention` | Spring API 规范封装 | [文档](skills/spring-api-convention.md) |
+| `mybatis-toolkit` | MyBatis 工具封装 | [文档](skills/mybatis-toolkit.md) |
+| `jpa-toolkit` | JPA 工具封装 | [文档](skills/jpa-toolkit.md) |
+| `openfeign-toolkit` | OpenFeign 工具封装 | [文档](skills/openfeign-toolkit.md) |
+
+详见 [工具包技能总览](skills/toolkit-skills.md)。
 
 ## 语言规范
 

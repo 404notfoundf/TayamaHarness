@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **补齐 Go ORM 映射规则**：`harness-golang/rules/ORM与库表映射.md` 同时覆盖 sqlx 与 GORM（表名、字段 tag、时间戳）。软删除按表和 wiki 选用，不作为每张表的默认必选项。apply 仍整份拷贝该规则；已落地项目需 `--with-rules` 才会覆盖
+
+- **补齐 JPA / RabbitMQ / gRPC 封装**：Java 增加 `jpa-toolkit`，ORM 规则同时覆盖 MyBatis 与 JPA；跨语言增加 `rabbitmq-toolkit`、`grpc-toolkit`。业务项目技能数改为非 Java 49 / Java 54，Bot 渲染 94。`kafka-toolkit` 不再因泛化的 Consumer/Producer 自动加载
+
+- **补齐接入、升级与收口缺口**：Bot `harness_apply` 渲染 `.sh` / hooks 等文本模板，展开 `<br>`，并把「（空）」写成空值；同时写入 `.apply-params.json` 与 `gate-config.json`。`upgrade-harness.py` 补上 6 个 common 技能，并兼容 Bot 的 `skills/go` / `frontend` 目录；缺 `.apply-params.json` 时用语言默认命令补齐占位符。`deploy-verify` 在 `done` 后写 `archive.md`。编码前必须有已确认的 `solution.md`；`human-review-guide` 禁止 AI 代填放行。Bot 未匹配问句默认走状态总览，不再误判为 coding
+
+- **对齐技能门禁与语言包口径**：`unit-test-ci` 进入前核放行的 `human-review.md`；`coding-skill` 文首改为当前流水线；五个语言包补上 `impact-analysis` / `tech-design` / `human-review-guide` 与 rules 数量；封装组件改为可斜杠调用也可按栈加载；补 Java 专属技能与 toolkit 文档页
+
 - **对齐体验文章、注册口径、技能数量与脚本路径**：`article-harness-in-real-project.md` 补上当前流水线；`apply-harness` Step 5.5 先尝试注册，弹不出再跑 `install-skill`；业务项目技能数改为非 Java 47 / Java 51，Bot 渲染仍为 91；专栏辅助脚本迁到 `scripts/docs-tools/`；补 `review-check` 原理篇；不再跟踪 `prd-ingestion-front` 的 `*.tsbuildinfo`
 
 - **整理文档与门禁路径**：原理文档改指向业务项目内 `.harness/scripts/` 与模板源 `skills/harness-core/templates/`；OpenCode 落点统一为 `.opencode/plugins/harness-plugin.ts`；README / CONTEXT / 文档索引补上 `docs/`、使用手册、原理目录与参考实现路径

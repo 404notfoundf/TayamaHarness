@@ -12,7 +12,7 @@ priority: 80
 # CI 与质量门禁技能（unit-test-ci）— Frontend 版
 
 > **流水线阶段**: ⑤ 第五步
-> **输入**: 通过 ④ 评审的完整变更 + `.harness/changes/<id>/review.md`
+> **输入**: 通过 ④ 评审且人已确认放行的完整变更 + `.harness/changes/<id>/review.md` + `.harness/changes/<id>/human-review.md`
 > **出口门禁**: 所有 CI 阶段全绿；有脚本时 6 项 gate 均 PASS（或显式 `[DEGRADED]` 并人工签名），并落盘 `gate-*.md`
 
 ### 核心规则（一句话摘要）
@@ -27,11 +27,12 @@ priority: 80
    - 扫描 `.harness/changes/*/change.md`，过滤 `status: ci`
    - 用户已指定 `<id>` → 校验该 change 状态是否为 `ci`，否则报错
    - 恰好 1 个 → 自动选中
-   - 0 个 → 报错：无处于 `ci` 状态的 change，退回 ④ expert-reviewer
+   - 0 个 → 报错：无处于 `ci` 状态的 change。④ 未完成退回 `expert-reviewer`；`review.md` 已 0 个 🔴 但还没有放行的 `human-review.md`，先跑 `human-review-guide`
    - ≥ 2 个 → **列出候选清单（id + 标题 + 摘要），停下请用户选择**，不得擅自默认取第一个
 2. **迭代协议证据门禁（若走 iterations）**：`test/report.md` 必须有真实执行证据（覆盖率/通过数），无证据 → 退回 ③ unit-test-write 补齐
 3. **`review.md` 已存在**：④ 产出的 `.harness/changes/<id>/review.md` 必须存在
-4. 缺前置 → 退回 ④ expert-reviewer
+4. **`human-review.md` 已放行**：`.harness/changes/<id>/human-review.md` 必须存在；结论里「人的判定」须为放行，且 🔴 为 0。缺文件、判定为退回、或仍有 🔴 → 禁止跑 CI，退回 `human-review-guide`
+5. 缺前置 → 退回 `expert-reviewer` 或 `human-review-guide`
 
 ---
 
@@ -97,6 +98,7 @@ stage-8  集成测试（PR 时）
 
 | 检查项 | 通过标准 | 失败处理 |
 |--------|---------|---------|
+| human-review.md | 文件存在，人的判定为放行，🔴 为 0 | 退回 `human-review-guide` |
 | review-check（有脚本时） | review.md 双轴节头 + 审查范围 + 🔴 引用齐 | 退回 ④ 补报告 |
 | 编译 | 0 error | 退回 ② 编码 |
 | 静态分析 / check-style | 0 violation | 退回 ② 编码 |

@@ -11,8 +11,8 @@ priority: 95
 
 # 编码实现技能（coding-skill）— Python 版
 
-> **流水线阶段**: ② 第二步
-> **输入**: `status: coding` 的 `.harness/changes/<id>/change.md`（需求已在 ① 审批）
+> **流水线阶段**: ② 编码实现。进入本阶段前须已完成 `harnessing`、`impact-analysis`、`tech-design`
+> **输入**: `status: coding` 的 `.harness/changes/<id>/change.md`，以及已存在的 `impact.md` 与已确认的 `solution.md`
 > **出口门禁**: 核心 AC 失败测试已转绿 · 逐 AC 通过 V1~V5 · 收尾 V6 门禁通过 · 独立复核通过 · D1~D10 按本阶段口径自查 · 符合 `.harness/rules/编码规范.md`
 
 ### 核心规则（一句话摘要）
@@ -33,11 +33,11 @@ priority: 95
    - 扫描 `.harness/changes/*/change.md`，过滤 `status: coding`
    - 用户已指定 `<id>` → 校验该 change 状态是否为 `coding`，否则报错
    - 恰好 1 个 → 自动选中
-   - 0 个 → 报错：无处于 `coding` 状态的 change，退回 ① harnessing
+   - 0 个 → 报错：无处于 `coding` 状态的 change。若规格未完成退回 `harnessing`；若缺 `impact.md` 或未确认的 `solution.md`，退回 `impact-analysis` / `tech-design`
    - ≥ 2 个 → **列出候选清单（id + 标题 + 摘要），停下请用户选择**，不得擅自默认取第一个
 2. 加载上下文：`.harness/rules/变更定位规则.md` + `.harness/rules/工程结构.md` + `编码规范.md` + 相关 `.harness/wiki/*`（业务规则）+ 相关 `.harness/tech/*`（技术链路）
-3. **方案门禁**：`.harness/changes/<id>/impact.md` 必须已存在；change.md 的 `iteration` 必须指向 `.harness/iterations/<ITER-ID>/solution.md`，且该文件 `status: confirmed`，待确认问题池已关闭。任一不满足 → 禁止编码，退回 `impact-analysis` / `tech-design`。走 iterations 时，`test/design.md` 未确认同样禁止编码（见 `开发流程规范.md §2.2`）
-4. 缺前置 → 退回 ① harnessing 或 `tech-design`
+3. **方案门禁**：`.harness/changes/<id>/impact.md` 必须已存在；change.md 的 `iteration` 必须指向 `.harness/iterations/<ITER-ID>/solution.md`，且该文件 `status: confirmed`，待确认问题池已关闭。任一不满足 → 禁止编码，退回 `impact-analysis` / `tech-design`。若 `test/design.md` 已存在但未确认，同样禁止编码（见 `开发流程规范.md §2.2`）
+4. 缺前置 → 规格未完成退回 `harnessing`；缺影响面或方案未确认退回 `impact-analysis` / `tech-design`
 
 ---
 
@@ -96,11 +96,13 @@ priority: 95
 | Redis / 缓存客户端 | `redis-cache-wrapper` |
 | 迁移脚本 | `database-migration-toolkit` |
 | 库表/SQL/实体字段 | 对照 `数据库命名规范.md` + wiki `数据模型.md`（及 ORM 映射） |
-| 消息队列 | `kafka-toolkit` / `rocketmq-toolkit` |
+| 消息队列 | `kafka-toolkit` / `rocketmq-toolkit` / `rabbitmq-toolkit`（按实际依赖） |
 | K8s/Helm 清单（不是任意 yaml） | `k8s-release-toolkit` |
 | 密钥/注入/鉴权 | `security-toolkit` |
 | 敏感字段加密 | `db-encrypt-toolkit` |
 | HTTP 客户端 / 日志 / 定时任务 / OSS / Excel / 事件总线 | 对应 toolkit |
+| gRPC / `.proto` | `grpc-toolkit` |
+| Java JPA / Hibernate | `jpa-toolkit`（MyBatis 走 `mybatis-toolkit`） |
 
 ### Step 4.5: 逐 AC 交叉验证（防"自写测试 + 实现错在同一处"）
 
