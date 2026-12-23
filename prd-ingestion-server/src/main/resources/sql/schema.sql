@@ -800,3 +800,190 @@ CREATE TABLE IF NOT EXISTS prd_llm_result (
     created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     UNIQUE INDEX uk_llm_ingestion (ingestion_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =============================================================================
+-- 8.9 可行性评估（Feasibility Assessment）
+-- =============================================================================
+
+-- 8.9.1 评估维度配置（预置 7 维，权重可按运营数据校准）
+CREATE TABLE IF NOT EXISTS prd_feasibility_dimension (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键',
+    dim_key     VARCHAR(32)    NOT NULL COMMENT '维度标识（clarity/repo_match/scope/complexity/dependency/risk/delivery）',
+    name        VARCHAR(64)    NOT NULL COMMENT '维度名称',
+    description VARCHAR(512)   NULL COMMENT '维度说明',
+    weight      INT            NOT NULL DEFAULT 10 COMMENT '权重（默认 20/20/15/15/10/10/10）',
+    sort_order  INT            NOT NULL DEFAULT 0 COMMENT '排序序号',
+    enabled     TINYINT(1)     NOT NULL DEFAULT 1 COMMENT '是否启用',
+    created_at  DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+    updated_at  DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
+
+    UNIQUE INDEX uk_dim_key (dim_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='可行性评估维度配置表';
+
+INSERT INTO prd_feasibility_dimension (dim_key, name, description, weight, sort_order) VALUES
+('clarity', '需求清晰度', '需求描述完整性、验收标准/AC 是否明确、是否存在模糊词', 20, 1),
+('repo_match', '仓库匹配度', '需求与当前仓库语言/框架/能力边界清单的匹配程度', 20, 2),
+('scope', '改动范围', '涉及接口、数据实体、需求条目越多则改动范围越大', 15, 3),
+('complexity', '技术复杂度', '架构决策数、集成/分布式/并发等难点数量', 15, 4),
+('dependency', '外部依赖', '依赖外部系统/中间件（消息、缓存、搜索、三方服务）的数量', 10, 5),
+('risk', '风险等级', '资金/支付/安全/合规等敏感链路等级', 10, 6),
+('delivery', '交付形态', '交付形态与验收链路是否明确（迁移/灰度/上线/定时任务）', 10, 7)
+ON DUPLICATE KEY UPDATE name = VALUES(name);
+
+-- 8.9.2 可行性评估卡
+CREATE TABLE IF NOT EXISTS prd_feasibility_assessment (
+    id               BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键',
+    project_id       VARCHAR(64)    NOT NULL COMMENT '所属项目 ID',
+    assessment_id    VARCHAR(64)    NOT NULL COMMENT '业务唯一标识（fa-xxx）',
+    ingestion_id     VARCHAR(64)    NULL COMMENT '关联 PRD 导入 ID',
+    change_id        VARCHAR(64)    NULL COMMENT '关联 Change ID',
+    title            VARCHAR(256)   NOT NULL DEFAULT '' COMMENT '需求标题',
+    clarity_score    INT            NULL COMMENT '需求清晰度 0-100',
+    repo_match_score INT            NULL COMMENT '仓库匹配度 0-100',
+    scope_score      INT            NULL COMMENT '改动范围 0-100',
+    complexity_score INT            NULL COMMENT '技术复杂度 0-100',
+    dependency_score INT            NULL COMMENT '外部依赖 0-100',
+    risk_score       INT            NULL COMMENT '风险等级 0-100',
+    delivery_score   INT            NULL COMMENT '交付形态 0-100',
+    total_score      INT            NULL COMMENT '加权总分 0-100',
+    verdict          VARCHAR(16)    NOT NULL DEFAULT 'pending' COMMENT '判定（pending/pass/reject）',
+    status           VARCHAR(32)    NOT NULL DEFAULT 'created' COMMENT '状态（created/scored/reviewing/assessed）',
+    source           VARCHAR(16)    NOT NULL DEFAULT 'rule' COMMENT '评分来源（rule/manual/llm）',
+    evidence         TEXT           NULL COMMENT '评分证据（JSON 字符串）',
+    comment          VARCHAR(1024)  NULL COMMENT '评估意见',
+    evaluated_by     VARCHAR(64)    NULL COMMENT '评估人（人工修正时记录）',
+    passed_at        DATETIME(3)    NULL COMMENT '放行时间',
+    created_at       DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+    updated_at       DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
+
+    UNIQUE INDEX uk_assessment_id (assessment_id),
+    UNIQUE INDEX uk_ingestion (ingestion_id),
+    INDEX idx_project_id (project_id),
+    INDEX idx_change_id (change_id),
+    INDEX idx_status (status),
+    INDEX idx_verdict (verdict)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='可行性评估卡：7 维评分 + 总分 ≥60 放行规则';
+
+-- 8.9.3 失败案例日志（运营数据校准能力边界的依据）
+CREATE TABLE IF NOT EXISTS prd_failure_case (
+    id             BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键',
+    project_id     VARCHAR(64)    NOT NULL COMMENT '所属项目 ID',
+    case_id        VARCHAR(64)    NOT NULL COMMENT '业务唯一标识（fc-xxx）',
+    ingestion_id   VARCHAR(64)    NULL COMMENT '关联 PRD 导入 ID',
+    change_id      VARCHAR(64)    NULL COMMENT '关联 Change ID',
+    failure_stage  VARCHAR(32)    NOT NULL COMMENT '失败阶段（feasibility/design/coding/review/testing/deploy）',
+    failure_type   VARCHAR(48)    NOT NULL COMMENT '失败类型（score_miss/requirement_change/scope_grow/bug/dependency_fail/...）',
+    title          VARCHAR(256)   NOT NULL COMMENT '失败标题',
+    description    TEXT           NULL COMMENT '失败描述',
+    root_cause     TEXT           NULL COMMENT '根因分析',
+    impact         VARCHAR(16)    NOT NULL DEFAULT 'low' COMMENT '影响等级（low/medium/high/critical）',
+    confidence     INT            NOT NULL DEFAULT 0 COMMENT '可信度 0-100',
+    status         VARCHAR(16)    NOT NULL DEFAULT 'open' COMMENT '状态（open/confirmed/closed）',
+    reported_by    VARCHAR(64)    NULL COMMENT '上报人',
+    resolved_at    DATETIME(3)    NULL COMMENT '关闭时间',
+    created_at     DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+    updated_at     DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
+
+    UNIQUE INDEX uk_case_id (case_id),
+    INDEX idx_project_id (project_id),
+    INDEX idx_stage (failure_stage),
+    INDEX idx_type (failure_type),
+    INDEX idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='可行性失败案例日志：月度校准能力边界清单的数据源';
+
+-- 8.9.4 能力边界清单（支持/不支持/约束，版本化维护）
+CREATE TABLE IF NOT EXISTS prd_capability_boundary (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键',
+    project_id  VARCHAR(64)    NULL COMMENT '所属项目 ID（NULL 表示全局）',
+    boundary_id VARCHAR(64)    NOT NULL COMMENT '业务唯一标识（cb-xxx）',
+    version     INT            NOT NULL DEFAULT 1 COMMENT '清单版本号',
+    item_type   VARCHAR(16)    NOT NULL COMMENT '条目类型（supported/unsupported/guardrail）',
+    category    VARCHAR(64)    NOT NULL DEFAULT '' COMMENT '领域分类（payment/security/migration/...）',
+    title       VARCHAR(256)   NOT NULL COMMENT '条目标题',
+    description TEXT           NULL COMMENT '条目描述',
+    reason      TEXT           NULL COMMENT '边界理由/历史踩坑',
+    enabled     TINYINT(1)     NOT NULL DEFAULT 1 COMMENT '是否生效',
+    created_by  VARCHAR(64)    NULL COMMENT '创建人',
+    created_at  DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+    updated_at  DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
+
+    UNIQUE INDEX uk_boundary_id (boundary_id),
+    INDEX idx_project_id (project_id),
+    INDEX idx_type (item_type),
+    INDEX idx_category (category)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='能力边界清单：平台支持/不支持的开发能力，供可行性评估与月度校准使用';
+
+-- =============================================================================
+-- 9. 审批门禁（Approval Gate）
+-- =============================================================================
+
+-- 9.1 介入点配置（全局模板 + 项目覆盖）
+CREATE TABLE IF NOT EXISTS prd_approval_gate (
+    id            BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键',
+    project_id    VARCHAR(64)    NULL COMMENT '所属项目 ID（NULL 表示全局模板，项目级覆盖全局）',
+    gate_id       VARCHAR(64)    NOT NULL COMMENT '业务唯一标识（gate-xxx）',
+    name          VARCHAR(128)   NOT NULL COMMENT '门禁名称',
+    description   VARCHAR(512)   NULL COMMENT '门禁说明',
+    target_type   VARCHAR(16)    NOT NULL DEFAULT 'change' COMMENT '作用对象（change/ingestion）',
+    trigger_stage VARCHAR(32)    NOT NULL COMMENT '触发阶段（drafting/reviewing/approved/completed）',
+    required_role VARCHAR(32)    NOT NULL DEFAULT 'owner' COMMENT '所需角色（owner/maintainer/admin）',
+    enabled       TINYINT(1)     NOT NULL DEFAULT 1 COMMENT '是否启用',
+    sort_order    INT            NOT NULL DEFAULT 0 COMMENT '排序序号',
+    created_at    DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+    updated_at    DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
+
+    UNIQUE INDEX uk_gate_id (gate_id),
+    INDEX idx_project_id (project_id),
+    INDEX idx_stage (trigger_stage)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='审批介入点配置：流水线推进到触发阶段时检查对应审批任务';
+
+INSERT INTO prd_approval_gate (project_id, gate_id, name, description, target_type, trigger_stage, required_role, enabled, sort_order) VALUES
+(NULL, 'gate-release', '发版审批', '进入发版/上线阶段前需 maintainer 及以上审批', 'change', 'completed', 'maintainer', 1, 1),
+(NULL, 'gate-ddl', 'DDL 审批', '涉及数据库结构变更需 owner 审批', 'change', 'approved', 'owner', 1, 2),
+(NULL, 'gate-fund', '资金链路审批', '涉及资金/支付/对账链路需 owner 审批', 'change', 'reviewing', 'owner', 1, 3)
+ON DUPLICATE KEY UPDATE name = VALUES(name), project_id = VALUES(project_id), trigger_stage = VALUES(trigger_stage), required_role = VALUES(required_role);
+
+-- 9.2 审批任务实例
+CREATE TABLE IF NOT EXISTS prd_approval_task (
+    id                 BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键',
+    project_id         VARCHAR(64)    NOT NULL COMMENT '所属项目 ID',
+    approval_id        VARCHAR(64)    NOT NULL COMMENT '业务唯一标识（ap-xxx）',
+    gate_id            VARCHAR(64)    NOT NULL COMMENT '关联门禁配置 ID',
+    target_type        VARCHAR(16)    NOT NULL DEFAULT 'change' COMMENT '作用对象类型（change/ingestion）',
+    target_id          VARCHAR(64)    NOT NULL COMMENT '目标业务 ID（change_id 或 ingestion_id）',
+    title              VARCHAR(256)   NOT NULL COMMENT '审批标题',
+    description        VARCHAR(1024)  NULL COMMENT '审批说明',
+    status             VARCHAR(16)    NOT NULL DEFAULT 'pending' COMMENT '状态（pending/approved/rejected/cancelled）',
+    required_role      VARCHAR(32)    NOT NULL DEFAULT 'owner' COMMENT '所需角色',
+    requested_by       VARCHAR(64)    NULL COMMENT '发起人',
+    requested_at       DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '发起时间',
+    resolved_at        DATETIME(3)    NULL COMMENT '处理时间',
+    resolution_comment VARCHAR(1024)  NULL COMMENT '处理意见',
+    created_at         DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+    updated_at         DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
+
+    UNIQUE INDEX uk_approval_id (approval_id),
+    INDEX idx_project_id (project_id),
+    INDEX idx_target (target_type, target_id),
+    INDEX idx_gate_id (gate_id),
+    INDEX idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='审批任务实例：流水线推进触发创建，审批通过后放行';
+
+-- 9.3 审批操作记录（多轮）
+CREATE TABLE IF NOT EXISTS prd_approval_record (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键',
+    approval_id VARCHAR(64)    NOT NULL COMMENT '关联审批任务 ID',
+    approver    VARCHAR(64)    NOT NULL COMMENT '审批人（用户名）',
+    action      VARCHAR(16)    NOT NULL COMMENT '动作（approve/reject）',
+    comment     VARCHAR(1024)  NULL COMMENT '审批意见',
+    created_at  DATETIME(3)    NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+
+    INDEX idx_approval_id (approval_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='审批操作记录表';

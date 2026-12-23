@@ -73,6 +73,24 @@ const router = createRouter({
           name: 'members',
           component: () => import('@/views/pages/MemberView.vue'),
         },
+        // 页面七：可行性评估
+        {
+          path: 'feasibility',
+          name: 'feasibility',
+          component: () => import('@/views/pages/FeasibilityView.vue'),
+        },
+        // 页面八：审批门禁
+        {
+          path: 'approval',
+          name: 'approval',
+          component: () => import('@/views/pages/ApprovalView.vue'),
+        },
+        // 页面九：运营度量
+        {
+          path: 'metrics',
+          name: 'metrics',
+          component: () => import('@/views/pages/MetricsView.vue'),
+        },
       ],
     },
   ],

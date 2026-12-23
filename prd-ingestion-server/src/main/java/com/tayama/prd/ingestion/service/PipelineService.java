@@ -1,12 +1,15 @@
 package com.tayama.prd.ingestion.service;
 
 import com.tayama.prd.ingestion.config.ProjectContext;
+import com.tayama.prd.ingestion.model.approval.ApprovalCheckResult;
 import com.tayama.prd.ingestion.model.pipeline.*;
 import com.tayama.prd.ingestion.repository.ChangeRepository;
+import com.tayama.prd.ingestion.repository.FeasibilityRepository;
 import com.tayama.prd.ingestion.repository.PipelineRepository;
 import com.tayama.prd.ingestion.repository.PrdIngestionRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.LinkedHashMap;
@@ -24,11 +27,17 @@ public class PipelineService {
     private final PipelineRepository pipelineRepo;
     private final ChangeRepository changeRepo;
     private final PrdIngestionRepository prdRepo;
+    private final ApprovalService approvalService;
+    private final FeasibilityRepository feasibilityRepo;
 
-    public PipelineService(PipelineRepository pipelineRepo, ChangeRepository changeRepo, PrdIngestionRepository prdRepo) {
+    public PipelineService(PipelineRepository pipelineRepo, ChangeRepository changeRepo,
+                           PrdIngestionRepository prdRepo, ApprovalService approvalService,
+                           FeasibilityRepository feasibilityRepo) {
         this.pipelineRepo = pipelineRepo;
         this.changeRepo = changeRepo;
         this.prdRepo = prdRepo;
+        this.approvalService = approvalService;
+        this.feasibilityRepo = feasibilityRepo;
     }
 
     public PipelineStatus getPipelineStatus(String changeId) {
@@ -68,6 +77,26 @@ public class PipelineService {
         }
         if (!valid) {
             throw new IllegalArgumentException("无效的流水线阶段: " + stage);
+        }
+
+        // 可行性评估拦截：最新评估裁决为 reject（规则总分 <60 且未经人工确认放行）时阻断推进
+        String verdict = feasibilityRepo.findVerdictByChangeId(changeId);
+        if ("reject".equals(verdict)) {
+            throw new BusinessException(
+                    "FEASIBILITY_REJECTED",
+                    "可行性评估未通过（规则总分 < 60 或人工裁决拦截），请在可行性评估页修正评分或确认裁决后重试",
+                    HttpStatus.CONFLICT,
+                    null);
+        }
+
+        // 审批门禁检查：推进到该阶段前必须有已通过的审批，否则自动创建待审批任务并阻塞
+        ApprovalCheckResult gateCheck = approvalService.checkGate("change", changeId, stage);
+        if (gateCheck.isBlocked()) {
+            throw new BusinessException(
+                    "APPROVAL_REQUIRED",
+                    gateCheck.getMessage(),
+                    HttpStatus.CONFLICT,
+                    ApprovalService.blockedDetails(gateCheck));
         }
 
         pipelineRepo.advanceStage(changeId, stage);

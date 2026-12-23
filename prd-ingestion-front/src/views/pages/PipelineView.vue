@@ -164,7 +164,16 @@ const handleAdvance = async () => {
       // 推进失败：重新拉取服务端状态（后端可能已部分推进），并明确提示，不再静默回退到旧状态
       await pipelineStore.fetchPipelineStatus(changeId)
       pipelineStatus.value = pipelineStore.pipelineStatus || MOCK_PIPELINE_STATUS
-      alert(`流水线推进失败: ${(e as Error).message}`)
+      const err = e as Error & { code?: string; data?: { gateName?: string; requiredRole?: string } }
+      if (err.code === 'APPROVAL_REQUIRED') {
+        const g = err.data?.gateName || '审批门禁'
+        const r = err.data?.requiredRole || ''
+        alert(`当前阶段存在未完成的「${g}」审批（需${r || '审批人'}），请先到「审批门禁」处理后再推进`)
+      } else if (err.code === 'FEASIBILITY_REJECTED') {
+        alert(err.message || '可行性评估未通过，请先修正评分或确认裁决')
+      } else {
+        alert(`流水线推进失败: ${err.message}`)
+      }
     } finally {
       advancing.value = false
     }

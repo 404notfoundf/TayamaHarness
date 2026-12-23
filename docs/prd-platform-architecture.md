@@ -36,6 +36,9 @@
 | KanbanView | `/kanban` | 需求看板，4 列展示所有 Change |
 | WikiView | `/wiki` | Wiki 知识库，展示 4 篇文档 |
 | DocDetailView | `/wiki/:id` | 文档详情页 |
+| FeasibilityView | `/project/:projectId/feasibility` | 可行性评估卡、失败案例、能力边界清单 |
+| ApprovalView | `/project/:projectId/approval` | 审批门禁配置与任务处理 |
+| MetricsView | `/project/:projectId/metrics` | 运营度量总览与报表 |
 
 ### 后端控制器
 
@@ -47,6 +50,9 @@
 | ChangeController | `/api/v1/changes` | Change CRUD + 重新生成 |
 | PipelineController | `/api/v1/pipeline` | 流水线阶段推进/状态查询 |
 | KanbanController | `/api/v1/kanban` | 看板统计/卡片数据 |
+| FeasibilityController | `/api/v1/feasibility` | 可行性评估、失败案例、能力边界 |
+| ApprovalController | `/api/v1/approval` | 审批门禁配置与任务流转 |
+| MetricsController | `/api/v1/metrics` | 运营度量总览与报表 |
 | WikiController | `/api/v1/wiki` | Wiki 知识库 |
 | FileUploadController | `/api/v1/file` | 文件上传（MinIO） |
 | ReviewController | `/api/v1/review` | 变更评审 |
@@ -59,7 +65,10 @@
 | PrdIngestionService | PRD 文档导入主流程编排 |
 | DocumentService | 4 篇文档的 CRUD + 重新解析 |
 | ChangeService | Change 的 CRUD + 重新生成 |
-| PipelineService | 流水线阶段推进 |
+| PipelineService | 流水线阶段推进；推进前校验可行性裁决与审批门禁，未通过返回 409 |
+| FeasibilityService | 7 维规则评分、人工修正、失败案例、能力边界清单 |
+| ApprovalService | 门禁配置与审批任务流转 |
+| MetricsService | 汇总流水线、评估与审批数据 |
 | KanbanService | 看板数据聚合 |
 | FileUploadService | 文件上传/分片合并/MinIO 操作，可开关 (`minio.enabled`) |
 | WikiService | Wiki 知识库操作 |
@@ -88,6 +97,22 @@
 | `prd_change_log` | 操作日志 |
 | `prd_users` | 用户表 |
 | `prd_user_token` | 用户 Token 表 |
+| `prd_feasibility_dimension` | 可行性评分维度配置（7 维 + 权重） |
+| `prd_feasibility_assessment` | 可行性评估卡（规则评分 + 人工修正） |
+| `prd_failure_case` | 失败案例日志 |
+| `prd_capability_boundary` | 能力边界清单 |
+| `prd_approval_gate` | 审批门禁介入点配置 |
+| `prd_approval_task` | 审批任务实例 |
+| `prd_approval_record` | 审批操作记录 |
+
+## 评估拦截、审批放行与度量反馈
+
+```
+PRD 导入 → Change 创建 → 自动可行性评估（规则评分） → 总分 <60 拦截并记录失败案例
+   → 流水线推进（目标阶段校验审批门禁） → 运营度量聚合（吞吐/耗时/失败分布/审批周转）
+```
+
+推进接口在可行性裁决为 `reject` 时返回 `409 FEASIBILITY_REJECTED`；目标阶段存在未通过审批时返回 `409 APPROVAL_REQUIRED`。看板仍是原来的四列。
 
 ## 可开关组件
 

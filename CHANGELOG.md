@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **PRD 平台合入可行性评估、审批门禁与运营度量**：以本地 `com.tayama` 为底拣选代码、表结构和页面；推进时可行性 `reject` 与审批未通过仍返回 409；保留本地启动文档与 AI 环境变量
+
 - **从 huazai-harness-skills 合并流水线与门禁层**（保留本仓库既有出口）：
   - 新增 `db-encrypt-toolkit`；落地命名须遵守 `数据库命名规范.md`
   - `apply-harness` Step 7.3 生成 `.harness/scripts/` 与 `.harness/hooks/`；参数表补 `DEP_RUNNERS` / `DEP_TOOLS` / `DEP_PROJECT`（无 PHP）

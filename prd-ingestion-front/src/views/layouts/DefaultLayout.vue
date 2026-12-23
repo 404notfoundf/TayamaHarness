@@ -29,6 +29,9 @@ const navItems = computed(() => {
     { name: 'templates', icon: '📝', label: '模板管理', path: `/project/${pid}/templates` },
     { name: 'pipeline', icon: '⚙️', label: '流水线', path: `/project/${pid}/pipeline` },
     { name: 'members', icon: '👥', label: '成员管理', path: `/project/${pid}/members` },
+    { name: 'feasibility', icon: '📊', label: '可行性评估', path: `/project/${pid}/feasibility` },
+    { name: 'approval', icon: '🔐', label: '审批门禁', path: `/project/${pid}/approval` },
+    { name: 'metrics', icon: '📈', label: '运营度量', path: `/project/${pid}/metrics` },
   ]
 })
 

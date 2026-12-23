@@ -28,13 +28,13 @@ prd-ingestion-front/
 │   ├── components/      # 通用组件
 │   ├── views/
 │   │   ├── layouts/     # DefaultLayout（侧边栏 + 顶栏）
-│   │   └── pages/       # 5 个功能页面
+│   │   └── pages/       # 功能页面
 │   └── assets/styles/   # 全局样式
 └── docs/
     └── api-contract.md  # 前后端 API 契约文档
 ```
 
-## 5 个功能页面
+## 功能页面
 
 | 页面 | 路径 | 目标用户 | 功能 |
 |------|------|---------|------|
@@ -43,6 +43,9 @@ prd-ingestion-front/
 | 需求看板 | `/kanban` | 产品经理/管理者 | Kanban 视图 + 需求追溯树 |
 | 模板管理 | `/templates` | 架构师 | 管理 4 类文档模板（业务模型/数据模型/接口协议/架构决策） |
 | 流水线详情 | `/pipeline/:changeId` | 开发者 | 流水线进度条 + 关联文档 + 变更日志 + 验收标准 |
+| 可行性评估 | `/feasibility` | 技术负责人 | 7 维评估卡、失败案例、能力边界清单 |
+| 审批门禁 | `/approval` | Owner / Maintainer | 门禁配置与审批任务处理 |
+| 运营度量 | `/metrics` | 所有人 | 吞吐、耗时、失败分布与审批周转 |
 
 ## 核心流程
 

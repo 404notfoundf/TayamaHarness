@@ -73,10 +73,28 @@ const baseFetch = async <T>(url: string, fetchOptions: FetchOptionType): Promise
     }
 
     const contentType = resp.headers.get('content-type')
+    let payload: unknown
     if (contentType && contentType.includes('application/json')) {
-      return resp.json() as T
+      payload = await resp.json()
+    } else {
+      payload = await resp.text()
     }
-    return resp.text() as unknown as T
+
+    // 其他非 2xx：携带后端错误信息（code/message/data，如 409 APPROVAL_REQUIRED）抛出，
+    // 供调用方在 catch 中识别并展示（例如流水线推进被审批门禁拦截）
+    if (!resp.ok) {
+      const body = (payload ?? {}) as { code?: string; message?: string; data?: unknown }
+      const err = new Error(body.message || `接口请求失败(${resp.status})`) as Error & {
+        status?: number
+        code?: string
+        data?: unknown
+      }
+      err.status = resp.status
+      err.code = body.code
+      err.data = body.data
+      throw err
+    }
+    return payload as T
   })
 
   // 超时处理

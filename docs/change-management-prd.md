@@ -22,7 +22,7 @@ drafting ──▶ reviewing ──▶ approved ──▶ completed
 
 ### 推进操作
 
-- **Advance（推进）**：将 Change 从当前阶段推进到下一阶段
+- **Advance（推进）**：将 Change 从当前阶段推进到下一阶段。推进前会检查最新可行性评估裁决；若为 `reject`，返回 409。还会检查目标阶段的审批门禁；未通过则自动创建待审批任务并返回 409。
 - **Regenerate（重新生成）**：在 `drafting`/`reviewing` 阶段，调用 ChangeComposer 重新从 4 文档合成 Change 内容（覆盖旧内容，不创建新 ChangeId）
 - **Edit（编辑）**：在 `drafting`/`reviewing` 阶段，手动编辑 Change 内容
 

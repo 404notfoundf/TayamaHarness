@@ -1,6 +1,7 @@
 package com.tayama.prd.ingestion.config;
 
 import com.tayama.prd.ingestion.model.response.BaseResponse;
+import com.tayama.prd.ingestion.service.BusinessException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -35,6 +36,15 @@ public class GlobalExceptionHandler {
     public ResponseEntity<BaseResponse<Void>> handleBadRequest(IllegalArgumentException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(BaseResponse.error("INVALID_REQUEST", ex.getMessage()));
+    }
+
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<BaseResponse<Object>> handleBusiness(BusinessException ex) {
+        BaseResponse<Object> body = BaseResponse.error(ex.getCode(), ex.getMessage());
+        if (ex.getDetails() != null) {
+            body.setData(ex.getDetails());
+        }
+        return ResponseEntity.status(ex.getStatus()).body(body);
     }
 
     @ExceptionHandler(RuntimeException.class)

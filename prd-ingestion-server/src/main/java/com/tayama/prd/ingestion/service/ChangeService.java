@@ -13,6 +13,8 @@ import com.tayama.prd.ingestion.repository.ChangeRepository;
 import com.tayama.prd.ingestion.repository.PipelineRepository;
 import com.tayama.prd.ingestion.repository.PrdIngestionRepository;
 import com.tayama.prd.ingestion.repository.TemplateRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -27,17 +29,22 @@ import java.util.stream.Collectors;
 @Service
 public class ChangeService {
 
+    private static final Logger LOG = LoggerFactory.getLogger(ChangeService.class);
+
     private final ChangeRepository changeRepo;
     private final PrdIngestionRepository prdRepo;
     private final PipelineRepository pipelineRepo;
     private final TemplateRepository templateRepo;
+    private final FeasibilityService feasibilityService;
 
     public ChangeService(ChangeRepository changeRepo, PrdIngestionRepository prdRepo,
-                         PipelineRepository pipelineRepo, TemplateRepository templateRepo) {
+                         PipelineRepository pipelineRepo, TemplateRepository templateRepo,
+                         FeasibilityService feasibilityService) {
         this.changeRepo = changeRepo;
         this.prdRepo = prdRepo;
         this.pipelineRepo = pipelineRepo;
         this.templateRepo = templateRepo;
+        this.feasibilityService = feasibilityService;
     }
 
     public ChangeDetail createChange(ChangeCreateRequest request) {
@@ -94,6 +101,13 @@ public class ChangeService {
 
         // 写入日志
         pipelineRepo.insertLog(changeId, "status_change", "Change 已创建，进入起草阶段", null, "system", projectId);
+
+        // 创建后自动执行可行性评估（规则评分生成评估卡；失败不阻断创建流程）
+        try {
+            feasibilityService.assessChange(changeId);
+        } catch (RuntimeException e) {
+            LOG.warn("Change 创建后自动可行性评估失败 changeId={}", changeId, e);
+        }
 
         return getChangeDetail(changeId);
     }
