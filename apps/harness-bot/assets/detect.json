@@ -1,0 +1,637 @@
+{
+  "version": 1,
+  "description": "项目语言/框架/构建工具检测规则（由 apply-harness Step 1 抽取）。files + contentAny/contentAll 同时满足才算命中；priority 高者优先。",
+  "languages": [
+    "java",
+    "python",
+    "go",
+    "rust",
+    "frontend"
+  ],
+  "rules": [
+    {
+      "language": "java",
+      "framework": "spring-boot",
+      "buildTool": "maven",
+      "priority": 100,
+      "files": [
+        "pom.xml"
+      ],
+      "contentAny": [
+        "spring-boot-starter-parent",
+        "spring-boot-maven-plugin",
+        "spring-boot-starter-web"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "spring-boot",
+      "buildTool": "gradle",
+      "priority": 100,
+      "files": [
+        "build.gradle",
+        "build.gradle.kts"
+      ],
+      "contentAny": [
+        "org.springframework.boot",
+        "spring-boot"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "quarkus",
+      "buildTool": "maven",
+      "priority": 98,
+      "files": [
+        "pom.xml"
+      ],
+      "contentAny": [
+        "quarkus-maven-plugin",
+        "io.quarkus"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "quarkus",
+      "buildTool": "gradle",
+      "priority": 98,
+      "files": [
+        "build.gradle",
+        "build.gradle.kts"
+      ],
+      "contentAny": [
+        "quarkus"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "micronaut",
+      "buildTool": "maven",
+      "priority": 96,
+      "files": [
+        "pom.xml"
+      ],
+      "contentAny": [
+        "micronaut-parent",
+        "micronaut-maven-plugin"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "vertx",
+      "buildTool": "maven",
+      "priority": 94,
+      "files": [
+        "pom.xml"
+      ],
+      "contentAny": [
+        "io.vertx"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "dropwizard",
+      "buildTool": "maven",
+      "priority": 92,
+      "files": [
+        "pom.xml"
+      ],
+      "contentAny": [
+        "dropwizard"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "spring-cloud-alibaba",
+      "buildTool": "maven",
+      "priority": 91,
+      "files": [
+        "pom.xml"
+      ],
+      "contentAny": [
+        "spring-cloud-alibaba"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "spring-ai-alibaba",
+      "buildTool": "maven",
+      "priority": 90,
+      "files": [
+        "pom.xml"
+      ],
+      "contentAny": [
+        "spring-ai-alibaba"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "spring-ai",
+      "buildTool": "maven",
+      "priority": 89,
+      "files": [
+        "pom.xml"
+      ],
+      "contentAny": [
+        "spring-ai"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "dubbo",
+      "buildTool": "maven",
+      "priority": 88,
+      "files": [
+        "pom.xml"
+      ],
+      "contentAny": [
+        "dubbo"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "langchain4j",
+      "buildTool": "maven",
+      "priority": 87,
+      "files": [
+        "pom.xml"
+      ],
+      "contentAny": [
+        "langchain4j"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "spring-mvc",
+      "buildTool": "maven",
+      "priority": 80,
+      "files": [
+        "pom.xml"
+      ],
+      "contentAny": [
+        "spring-webmvc"
+      ]
+    },
+    {
+      "language": "java",
+      "framework": "unknown",
+      "buildTool": "maven",
+      "priority": 20,
+      "files": [
+        "pom.xml"
+      ]
+    },
+    {
+      "language": "python",
+      "framework": "fastapi",
+      "buildTool": "pip",
+      "priority": 100,
+      "files": [
+        "pyproject.toml",
+        "requirements.txt"
+      ],
+      "contentAny": [
+        "fastapi"
+      ]
+    },
+    {
+      "language": "python",
+      "framework": "django",
+      "buildTool": "pip",
+      "priority": 99,
+      "files": [
+        "pyproject.toml",
+        "requirements.txt",
+        "manage.py"
+      ],
+      "contentAny": [
+        "django",
+        "Django"
+      ]
+    },
+    {
+      "language": "python",
+      "framework": "flask",
+      "buildTool": "pip",
+      "priority": 97,
+      "files": [
+        "pyproject.toml",
+        "requirements.txt"
+      ],
+      "contentAny": [
+        "flask",
+        "Flask"
+      ]
+    },
+    {
+      "language": "python",
+      "framework": "langgraph",
+      "buildTool": "pip",
+      "priority": 96,
+      "files": [
+        "pyproject.toml",
+        "requirements.txt"
+      ],
+      "contentAny": [
+        "langgraph"
+      ]
+    },
+    {
+      "language": "python",
+      "framework": "langchain",
+      "buildTool": "pip",
+      "priority": 95,
+      "files": [
+        "pyproject.toml",
+        "requirements.txt"
+      ],
+      "contentAny": [
+        "langchain"
+      ]
+    },
+    {
+      "language": "python",
+      "framework": "tornado",
+      "buildTool": "pip",
+      "priority": 90,
+      "files": [
+        "pyproject.toml",
+        "requirements.txt"
+      ],
+      "contentAny": [
+        "tornado"
+      ]
+    },
+    {
+      "language": "python",
+      "framework": "pytorch",
+      "buildTool": "pip",
+      "priority": 85,
+      "files": [
+        "requirements.txt",
+        "pyproject.toml"
+      ],
+      "contentAny": [
+        "torch",
+        "pytorch"
+      ]
+    },
+    {
+      "language": "python",
+      "framework": "tensorflow",
+      "buildTool": "pip",
+      "priority": 84,
+      "files": [
+        "requirements.txt",
+        "pyproject.toml"
+      ],
+      "contentAny": [
+        "tensorflow"
+      ]
+    },
+    {
+      "language": "python",
+      "framework": "unknown",
+      "buildTool": "pip",
+      "priority": 20,
+      "files": [
+        "pyproject.toml",
+        "requirements.txt",
+        "setup.py",
+        "setup.cfg"
+      ]
+    },
+    {
+      "language": "go",
+      "framework": "gin",
+      "buildTool": "go",
+      "priority": 100,
+      "files": [
+        "go.mod"
+      ],
+      "contentAny": [
+        "github.com/gin-gonic/gin"
+      ]
+    },
+    {
+      "language": "go",
+      "framework": "kratos",
+      "buildTool": "go",
+      "priority": 99,
+      "files": [
+        "go.mod"
+      ],
+      "contentAny": [
+        "github.com/go-kratos/kratos"
+      ]
+    },
+    {
+      "language": "go",
+      "framework": "go-zero",
+      "buildTool": "go",
+      "priority": 98,
+      "files": [
+        "go.mod"
+      ],
+      "contentAny": [
+        "github.com/zeromicro/go-zero"
+      ]
+    },
+    {
+      "language": "go",
+      "framework": "hertz",
+      "buildTool": "go",
+      "priority": 97,
+      "files": [
+        "go.mod"
+      ],
+      "contentAny": [
+        "github.com/cloudwego/hertz"
+      ]
+    },
+    {
+      "language": "go",
+      "framework": "fiber",
+      "buildTool": "go",
+      "priority": 95,
+      "files": [
+        "go.mod"
+      ],
+      "contentAny": [
+        "github.com/gofiber/fiber"
+      ]
+    },
+    {
+      "language": "go",
+      "framework": "echo",
+      "buildTool": "go",
+      "priority": 94,
+      "files": [
+        "go.mod"
+      ],
+      "contentAny": [
+        "github.com/labstack/echo"
+      ]
+    },
+    {
+      "language": "go",
+      "framework": "chi",
+      "buildTool": "go",
+      "priority": 92,
+      "files": [
+        "go.mod"
+      ],
+      "contentAny": [
+        "github.com/go-chi/chi"
+      ]
+    },
+    {
+      "language": "go",
+      "framework": "beego",
+      "buildTool": "go",
+      "priority": 90,
+      "files": [
+        "go.mod"
+      ],
+      "contentAny": [
+        "github.com/astaxie/beego",
+        "github.com/beego/beego"
+      ]
+    },
+    {
+      "language": "go",
+      "framework": "goframe",
+      "buildTool": "go",
+      "priority": 88,
+      "files": [
+        "go.mod"
+      ],
+      "contentAny": [
+        "github.com/gogf/gf"
+      ]
+    },
+    {
+      "language": "go",
+      "framework": "eino",
+      "buildTool": "go",
+      "priority": 87,
+      "files": [
+        "go.mod"
+      ],
+      "contentAny": [
+        "github.com/cloudwego/eino"
+      ]
+    },
+    {
+      "language": "go",
+      "framework": "unknown",
+      "buildTool": "go",
+      "priority": 20,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "language": "rust",
+      "framework": "axum",
+      "buildTool": "cargo",
+      "priority": 100,
+      "files": [
+        "Cargo.toml"
+      ],
+      "contentAny": [
+        "axum"
+      ]
+    },
+    {
+      "language": "rust",
+      "framework": "actix-web",
+      "buildTool": "cargo",
+      "priority": 99,
+      "files": [
+        "Cargo.toml"
+      ],
+      "contentAny": [
+        "actix-web"
+      ]
+    },
+    {
+      "language": "rust",
+      "framework": "rocket",
+      "buildTool": "cargo",
+      "priority": 95,
+      "files": [
+        "Cargo.toml"
+      ],
+      "contentAny": [
+        "rocket"
+      ]
+    },
+    {
+      "language": "rust",
+      "framework": "warp",
+      "buildTool": "cargo",
+      "priority": 93,
+      "files": [
+        "Cargo.toml"
+      ],
+      "contentAny": [
+        "warp"
+      ]
+    },
+    {
+      "language": "rust",
+      "framework": "tonic",
+      "buildTool": "cargo",
+      "priority": 92,
+      "files": [
+        "Cargo.toml"
+      ],
+      "contentAny": [
+        "tonic"
+      ]
+    },
+    {
+      "language": "rust",
+      "framework": "unknown",
+      "buildTool": "cargo",
+      "priority": 20,
+      "files": [
+        "Cargo.toml"
+      ]
+    },
+    {
+      "language": "frontend",
+      "framework": "next",
+      "buildTool": "npm",
+      "priority": 100,
+      "files": [
+        "package.json"
+      ],
+      "contentAny": [
+        "\"next\""
+      ]
+    },
+    {
+      "language": "frontend",
+      "framework": "nuxt",
+      "buildTool": "npm",
+      "priority": 99,
+      "files": [
+        "package.json",
+        "nuxt.config.ts",
+        "nuxt.config.js"
+      ],
+      "contentAny": [
+        "\"nuxt\"",
+        "nuxt.config"
+      ]
+    },
+    {
+      "language": "frontend",
+      "framework": "angular",
+      "buildTool": "npm",
+      "priority": 98,
+      "files": [
+        "angular.json",
+        "package.json"
+      ],
+      "contentAny": [
+        "@angular/core"
+      ]
+    },
+    {
+      "language": "frontend",
+      "framework": "vue-vite",
+      "buildTool": "npm",
+      "priority": 97,
+      "files": [
+        "package.json",
+        "vite.config.ts",
+        "vite.config.js"
+      ],
+      "contentAny": [
+        "\"vue\""
+      ],
+      "contentAll": [
+        "vite"
+      ]
+    },
+    {
+      "language": "frontend",
+      "framework": "react-vite",
+      "buildTool": "npm",
+      "priority": 96,
+      "files": [
+        "package.json",
+        "vite.config.ts",
+        "vite.config.js"
+      ],
+      "contentAny": [
+        "\"react\""
+      ],
+      "contentAll": [
+        "vite"
+      ]
+    },
+    {
+      "language": "frontend",
+      "framework": "vue",
+      "buildTool": "npm",
+      "priority": 90,
+      "files": [
+        "package.json"
+      ],
+      "contentAny": [
+        "\"vue\""
+      ]
+    },
+    {
+      "language": "frontend",
+      "framework": "react",
+      "buildTool": "npm",
+      "priority": 89,
+      "files": [
+        "package.json"
+      ],
+      "contentAny": [
+        "\"react\""
+      ]
+    },
+    {
+      "language": "frontend",
+      "framework": "svelte",
+      "buildTool": "npm",
+      "priority": 88,
+      "files": [
+        "package.json"
+      ],
+      "contentAny": [
+        "\"svelte\""
+      ]
+    },
+    {
+      "language": "frontend",
+      "framework": "vite",
+      "buildTool": "npm",
+      "priority": 60,
+      "files": [
+        "package.json",
+        "vite.config.ts",
+        "vite.config.js"
+      ],
+      "contentAny": [
+        "vite"
+      ]
+    },
+    {
+      "language": "frontend",
+      "framework": "unknown",
+      "buildTool": "npm",
+      "priority": 20,
+      "files": [
+        "package.json"
+      ]
+    }
+  ]
+}

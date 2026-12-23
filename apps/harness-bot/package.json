@@ -1,0 +1,53 @@
+{
+  "name": "harness-bot",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Harness Bot — MCP server and DSH plugin that run a Tayama Harness project through the six-stage pipeline",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "plugin.js",
+  "exports": {
+    ".": "./plugin.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "plugin.js",
+    "cordis.patch.yml",
+    "src/plugin/",
+    "assets/",
+    "mcp/",
+    "scripts/install-openmausbot-skills.mjs",
+    "scripts/build-openmausbot-template.mjs",
+    "templates/"
+  ],
+  "scripts": {
+    "build:assets": "node scripts/build-assets.mjs",
+    "check:assets": "node scripts/check-assets.mjs",
+    "build": "npm run build:assets",
+    "build:openmausbot": "node scripts/build-openmausbot-template.mjs",
+    "check:openmausbot": "node scripts/build-openmausbot-template.mjs --check",
+    "mcp": "node mcp/server.mjs",
+    "test": "node --test src/plugin/*.test.js",
+    "test:mcp": "node --test mcp/server.test.mjs scripts/install-openmausbot-skills.test.mjs scripts/build-openmausbot-template.test.mjs",
+    "check": "node --check plugin.js && node --check src/plugin/entry.js && node --check src/plugin/host.js && node --check src/plugin/harness.js && node --check src/plugin/tools.js && node --check src/plugin/write-ops.js && node --check src/plugin/prompt.js && node scripts/check-assets.mjs",
+    "check:mcp": "node --check mcp/server.mjs && node --check scripts/install-openmausbot-skills.mjs && node --check scripts/build-openmausbot-template.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "harness-bot": "file:"
+  }
+}

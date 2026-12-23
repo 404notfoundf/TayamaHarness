@@ -1,0 +1,143 @@
+{
+  "language": "python",
+  "langTag": "-python",
+  "displayName": "Python",
+  "skillPack": "harness-python",
+  "common": {
+    "LANGUAGE": "Python",
+    "LANGUAGE_DESC": "Python、FastAPI、异步 API 服务",
+    "LANGUAGE_RUNTIME": "Python 3.11+",
+    "FRAMEWORK_VER": "FastAPI 0.110+",
+    "BUILD_TOOL": "pip + virtualenv / poetry / uv",
+    "TEST_FRAMEWORK": "pytest + pytest-mock",
+    "COV_TOOL": "pytest-cov (核心逻辑 ≥80%)",
+    "LINT_TOOL": "flake8 + mypy + black + isort",
+    "ARCH_TEST_TOOL": "自定义 import-lint 检查",
+    "DB_ACCESS": "SQLAlchemy + Alembic",
+    "LANG_TAG": "-python",
+    "HARNESS_ME_NAME": "harness-me-python",
+    "HARNESSING_CMD": "harnessing-python",
+    "ARCH_REVIEW_CMD": "arch-review-python",
+    "BUILD_CMD": "python -m compileall .",
+    "TEST_CMD": "python -m pytest",
+    "LINT_CMD": "flake8 .",
+    "DEV_CMD": "uvicorn main:app --reload",
+    "DOCSTYLE": "docstring",
+    "FILE_LIMIT": "800",
+    "ARCH_LAYER": "依赖方向 `router → handler → service → model`",
+    "TEST_NAMING": "test_x_when_y",
+    "MOCK_LIB": "pytest-mock",
+    "COV_CMD": "pytest --cov",
+    "DEBUG_TOOL": "`pdb` / `breakpoint()` / `ipdb`",
+    "ARCH_TEST_CMD": "",
+    "SECURITY_CMD": "",
+    "INTEGRATION_CMD": "",
+    "RUN_CMD": "uvicorn main:app --host 0.0.0.0 --port 8000",
+    "HEALTH_CHECK_CMD": "curl -fsS http://localhost:8000/health",
+    "HEALTH_ENDPOINT": "/health",
+    "METRICS_ENDPOINT": "/metrics",
+    "METRICS_CHECK_CMD": "curl -fsS http://localhost:8000/metrics",
+    "VET_CMD": "mypy .",
+    "DEP_CMD": "pip install",
+    "ORM_TOOL": "SQLAlchemy",
+    "TYPE_CHECK_TOOL": "mypy",
+    "TYPE_CHECK_CMD": "mypy .",
+    "ASSERT_LIB": "assert",
+    "RACE_DETECT_ARG": "空",
+    "FORMAT_TOOL": "black",
+    "FORMAT_CHECK_CMD": "black --check .",
+    "COV_THRESHOLD": "80",
+    "DEP_RUNNERS": "python pip",
+    "DEP_TOOLS": "lint|flake8|pip install flake8\nlint|black|pip install black\nlint|isort|pip install isort\nvet|mypy|pip install mypy\ncov|pytest-cov|pip install pytest-cov",
+    "DEP_PROJECT": "",
+    "FRAMEWORK_NAME": "FastAPI",
+    "SRC_EXT": "py"
+  },
+  "frameworks": {
+    "fastapi": {
+      "displayName": "FastAPI",
+      "params": {}
+    },
+    "django": {
+      "displayName": "Django",
+      "params": {
+        "LANGUAGE_DESC": "Python、Django、全栈 MTV 框架（自带 ORM/Admin/迁移）",
+        "FRAMEWORK_VER": "Django 5.x",
+        "TEST_FRAMEWORK": "Django TestCase + pytest-django",
+        "DB_ACCESS": "Django ORM + 内置迁移（makemigrations）",
+        "TEST_CMD": "python manage.py test",
+        "DEV_CMD": "python manage.py runserver",
+        "DEBUG_TOOL": "`pdb` / `django-debug-toolbar`",
+        "ARCH_LAYER": "MTV 分层：依赖方向 `views → services/models → ORM`"
+      }
+    },
+    "flask": {
+      "displayName": "Flask",
+      "params": {
+        "LANGUAGE_DESC": "Python、Flask、轻量模板化 Web 服务",
+        "FRAMEWORK_VER": "Flask 3.x",
+        "DB_ACCESS": "SQLAlchemy + Flask-Migrate（Alembic）",
+        "DEV_CMD": "flask --app <app> run --debug",
+        "ARCH_LAYER": "依赖方向 `blueprint/router → handler → service → model`"
+      }
+    },
+    "tornado": {
+      "displayName": "Tornado",
+      "params": {
+        "LANGUAGE_DESC": "Python、Tornado、异步非阻塞 Web 框架",
+        "FRAMEWORK_VER": "Tornado 6.x",
+        "DEV_CMD": "python main.py",
+        "ARCH_LAYER": "依赖方向 `handler → service → model`"
+      }
+    },
+    "langgraph": {
+      "displayName": "LangGraph",
+      "params": {
+        "LANGUAGE_DESC": "Python、LangGraph、有状态 Agent 编排",
+        "FRAMEWORK_VER": "LangGraph 0.x",
+        "DB_ACCESS": "—",
+        "DEV_CMD": "python main.py",
+        "ARCH_LAYER": "依赖方向 `graph → nodes → tools → model`"
+      }
+    },
+    "langchain": {
+      "displayName": "LangChain",
+      "params": {
+        "LANGUAGE_DESC": "Python、LangChain、LLM 应用架构",
+        "FRAMEWORK_VER": "LangChain 0.x",
+        "DB_ACCESS": "—",
+        "DEV_CMD": "python main.py",
+        "ARCH_LAYER": "依赖方向 `chain → tools → model`"
+      }
+    },
+    "pytorch": {
+      "displayName": "PyTorch",
+      "params": {
+        "LANGUAGE_DESC": "Python、PyTorch、深度学习训练/推理",
+        "FRAMEWORK_VER": "PyTorch 2.x",
+        "DB_ACCESS": "—",
+        "DEV_CMD": "python train.py",
+        "ARCH_LAYER": "依赖方向 `entrypoint → model → dataset → utils`"
+      }
+    },
+    "tensorflow": {
+      "displayName": "TensorFlow",
+      "params": {
+        "LANGUAGE_DESC": "Python、TensorFlow、深度学习训练/推理",
+        "FRAMEWORK_VER": "TensorFlow 2.x",
+        "DB_ACCESS": "—",
+        "DEV_CMD": "python train.py",
+        "ARCH_LAYER": "依赖方向 `entrypoint → model → dataset → utils`"
+      }
+    },
+    "unknown": {
+      "displayName": "Python（通用）",
+      "params": {}
+    }
+  },
+  "buildTools": {
+    "pip": {
+      "params": {}
+    }
+  }
+}

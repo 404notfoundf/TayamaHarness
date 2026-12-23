@@ -1,0 +1,103 @@
+{
+  "language": "rust",
+  "langTag": "-rust",
+  "displayName": "Rust",
+  "skillPack": "harness-rust",
+  "common": {
+    "LANGUAGE": "Rust",
+    "LANGUAGE_DESC": "Rust、Axum、异步 Web 服务",
+    "LANGUAGE_RUNTIME": "Rust 1.80+",
+    "FRAMEWORK_VER": "Axum 0.7+",
+    "BUILD_TOOL": "cargo",
+    "TEST_FRAMEWORK": "cargo test + mockall",
+    "COV_TOOL": "cargo-llvm-cov (核心逻辑 ≥80%)",
+    "LINT_TOOL": "clippy + rustfmt",
+    "ARCH_TEST_TOOL": "自定义模块依赖检查",
+    "DB_ACCESS": "sqlx / SeaORM",
+    "LANG_TAG": "-rust",
+    "HARNESS_ME_NAME": "harness-me-rust",
+    "HARNESSING_CMD": "harnessing-rust",
+    "ARCH_REVIEW_CMD": "arch-review-rust",
+    "BUILD_CMD": "cargo build",
+    "TEST_CMD": "cargo test",
+    "LINT_CMD": "cargo clippy -- -D warnings",
+    "DEV_CMD": "cargo run",
+    "DOCSTYLE": "rustdoc",
+    "FILE_LIMIT": "600",
+    "ARCH_LAYER": "依赖方向 `handler → service → repository`，模块间单向依赖",
+    "TEST_NAMING": "test_x_when_y",
+    "MOCK_LIB": "mockall",
+    "COV_CMD": "cargo llvm-cov --summary-only",
+    "DEBUG_TOOL": "rust-gdb / lldb",
+    "ARCH_TEST_CMD": "",
+    "SECURITY_CMD": "cargo audit",
+    "INTEGRATION_CMD": "cargo test --test integration",
+    "RUN_CMD": "cargo run",
+    "HEALTH_CHECK_CMD": "curl -fsS http://localhost:8080/health",
+    "HEALTH_ENDPOINT": "/health",
+    "METRICS_ENDPOINT": "/metrics",
+    "METRICS_CHECK_CMD": "curl -fsS http://localhost:8080/metrics",
+    "VET_CMD": "cargo check",
+    "DEP_CMD": "cargo fetch",
+    "ORM_TOOL": "SeaORM / sqlx",
+    "TYPE_CHECK_TOOL": "rustc（编译期类型检查）",
+    "TYPE_CHECK_CMD": "cargo check",
+    "ASSERT_LIB": "assert_eq! / assert!",
+    "RACE_DETECT_ARG": "空",
+    "FORMAT_TOOL": "rustfmt",
+    "FORMAT_CHECK_CMD": "cargo fmt -- --check",
+    "COV_THRESHOLD": "80",
+    "DEP_RUNNERS": "cargo",
+    "DEP_TOOLS": "lint|clippy|rustup component add clippy\nvet|taplo|cargo install taplo-cli\ncov|cargo-llvm-cov|cargo install cargo-llvm-cov",
+    "DEP_PROJECT": "",
+    "FRAMEWORK_NAME": "Axum",
+    "SRC_EXT": "rs"
+  },
+  "frameworks": {
+    "axum": {
+      "displayName": "Axum",
+      "params": {}
+    },
+    "actix-web": {
+      "displayName": "Actix Web",
+      "params": {
+        "LANGUAGE_DESC": "Rust、Actix Web、高性能异步框架",
+        "FRAMEWORK_VER": "Actix Web 4.x",
+        "ARCH_LAYER": "依赖方向 `handler → service → repository`"
+      }
+    },
+    "rocket": {
+      "displayName": "Rocket",
+      "params": {
+        "LANGUAGE_DESC": "Rust、Rocket、类型安全 Web 框架",
+        "FRAMEWORK_VER": "Rocket 0.5+",
+        "ARCH_LAYER": "依赖方向 `routes → services → models`"
+      }
+    },
+    "warp": {
+      "displayName": "Warp",
+      "params": {
+        "LANGUAGE_DESC": "Rust、Warp、组合式过滤器 Web 框架",
+        "FRAMEWORK_VER": "Warp 0.3+",
+        "ARCH_LAYER": "依赖方向 `filters → handlers → services`"
+      }
+    },
+    "tonic": {
+      "displayName": "Tonic",
+      "params": {
+        "LANGUAGE_DESC": "Rust、Tonic、gRPC 服务",
+        "FRAMEWORK_VER": "Tonic 0.12+",
+        "ARCH_LAYER": "依赖方向 `grpc → service → repository`"
+      }
+    },
+    "unknown": {
+      "displayName": "Rust（通用）",
+      "params": {}
+    }
+  },
+  "buildTools": {
+    "cargo": {
+      "params": {}
+    }
+  }
+}

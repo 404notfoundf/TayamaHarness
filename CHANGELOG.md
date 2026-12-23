@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **新增 harness-bot**：MCP 为主入口，DSH 插件与 OpenMausBot 模板共用同一套状态机。语言仅 Java / Python / Go / Rust / Frontend。`analyzing` 走 harnessing → impact-analysis → tech-design；进入 coding 前检查 impact.md 与已确认的 solution.md；进入 ci 前检查放行的 human-review.md
+
 - **补齐技能包缺口并校正文档口径**：新增 `impact-analysis`、`tech-design`、`human-review-guide`、`knowledge-aging`、`repo-discovery`、`onboard-newbie`；方案确认后才编码，人工审查确认后才进 CI。技能状态机统一为 `draft → analyzing → … → done`，平台四阶段单独保留。总览补上 Rust
 
 - **补齐 PRD 平台已落地能力的操作闭环**：可行性页可上报失败案例、改状态，并增改停用能力边界；审批门禁触发阶段收成平台四阶段 `drafting` / `reviewing` / `approved` / `completed`

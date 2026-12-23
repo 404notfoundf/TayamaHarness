@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-23T06:52:45.405Z",
+  "sourceDigest": "sha256:543ef581b0fe8cca56d43e12bdf873e9c99fbb9005edf03905dcc1b715a61b34",
+  "stats": {
+    "total": 136,
+    "skills": 91,
+    "rules": 45,
+    "commonSkills": 37
+  },
+  "applyHarness": {
+    "sourceChars": 113936,
+    "routerChars": 1506,
+    "steps": 13,
+    "frameworks": 87
+  },
+  "errors": [],
+  "warnings": []
+}

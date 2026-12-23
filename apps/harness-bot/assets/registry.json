@@ -1,0 +1,4840 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T06:52:45.405Z",
+  "source": {
+    "repo": "tayama-harness-skills",
+    "skillsMaxChars": 64000
+  },
+  "languages": [
+    {
+      "key": "java",
+      "langTag": "-java",
+      "skillPack": "harness-java",
+      "displayName": "Java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j",
+        "unknown"
+      ],
+      "buildTools": [
+        "maven",
+        "gradle"
+      ]
+    },
+    {
+      "key": "python",
+      "langTag": "-python",
+      "skillPack": "harness-python",
+      "displayName": "Python",
+      "frameworks": [
+        "fastapi",
+        "django",
+        "flask",
+        "tornado",
+        "langgraph",
+        "langchain",
+        "pytorch",
+        "tensorflow",
+        "unknown"
+      ],
+      "buildTools": [
+        "pip"
+      ]
+    },
+    {
+      "key": "go",
+      "langTag": "-golang",
+      "skillPack": "harness-golang",
+      "displayName": "Go",
+      "frameworks": [
+        "gin",
+        "go-zero",
+        "kratos",
+        "hertz",
+        "fiber",
+        "echo",
+        "chi",
+        "beego",
+        "goframe",
+        "eino",
+        "unknown"
+      ],
+      "buildTools": [
+        "go"
+      ]
+    },
+    {
+      "key": "rust",
+      "langTag": "-rust",
+      "skillPack": "harness-rust",
+      "displayName": "Rust",
+      "frameworks": [
+        "axum",
+        "actix-web",
+        "rocket",
+        "warp",
+        "tonic",
+        "unknown"
+      ],
+      "buildTools": [
+        "cargo"
+      ]
+    },
+    {
+      "key": "frontend",
+      "langTag": "-front",
+      "skillPack": "harness-front",
+      "displayName": "Frontend",
+      "frameworks": [
+        "next",
+        "nuxt",
+        "angular",
+        "vue-vite",
+        "react-vite",
+        "vue",
+        "react",
+        "svelte",
+        "vite",
+        "unknown"
+      ],
+      "buildTools": [
+        "npm"
+      ]
+    }
+  ],
+  "installer": {
+    "router": "apply-harness/router.md",
+    "sourceChars": 113936,
+    "steps": [
+      {
+        "title": "Step 1: 检测项目语言与框架",
+        "file": "references/steps/step-1.md",
+        "chars": 7702
+      },
+      {
+        "title": "Step 2: 读取项目名称",
+        "file": "references/steps/step-2.md",
+        "chars": 415
+      },
+      {
+        "title": "Step 3: 渲染 owner.md（灵魂生成）",
+        "file": "references/steps/step-3.md",
+        "chars": 696
+      },
+      {
+        "title": "Step 4: 复制规则文件",
+        "file": "references/steps/step-4.md",
+        "chars": 1077
+      },
+      {
+        "title": "Step 5: 渲染技能模板 + 复制技能文件",
+        "file": "references/steps/step-5.md",
+        "chars": 9397
+      },
+      {
+        "title": "Step 5.5: 检测当前 AI 工具并生成技能目录",
+        "file": "references/steps/step-5-5.md",
+        "chars": 3241
+      },
+      {
+        "title": "Step 6: 初始化变更追踪",
+        "file": "references/steps/step-6.md",
+        "chars": 336
+      },
+      {
+        "title": "Step 6.1: 初始化机器可读迭代协议（可选增强）",
+        "file": "references/steps/step-6-1.md",
+        "chars": 660
+      },
+      {
+        "title": "Step 7: 初始化领域知识库",
+        "file": "references/steps/step-7.md",
+        "chars": 623
+      },
+      {
+        "title": "Step 7.1: 初始化共享语言上下文",
+        "file": "references/steps/step-7-1.md",
+        "chars": 536
+      },
+      {
+        "title": "Step 7.2: 初始化动态事实来源与公共能力依赖声明",
+        "file": "references/steps/step-7-2.md",
+        "chars": 519
+      },
+      {
+        "title": "Step 7.3: 初始化确定性门禁层（`.harness/scripts/` + `.harness/hooks/`）",
+        "file": "references/steps/step-7-3.md",
+        "chars": 1437
+      },
+      {
+        "title": "Step 8: 输出项目摘要卡片",
+        "file": "references/steps/step-8.md",
+        "chars": 698
+      }
+    ],
+    "frameworks": [
+      {
+        "title": "Java — Spring Boot + Maven（默认）",
+        "file": "references/frameworks/01-java.md",
+        "chars": 3343
+      },
+      {
+        "title": "Java — Spring Boot + Gradle",
+        "file": "references/frameworks/02-java.md",
+        "chars": 884
+      },
+      {
+        "title": "Java — Quarkus + Maven",
+        "file": "references/frameworks/03-java.md",
+        "chars": 2128
+      },
+      {
+        "title": "Java — Quarkus + Gradle",
+        "file": "references/frameworks/04-java.md",
+        "chars": 473
+      },
+      {
+        "title": "Java — Micronaut + Maven",
+        "file": "references/frameworks/05-java.md",
+        "chars": 1833
+      },
+      {
+        "title": "Java — Vert.x + Maven",
+        "file": "references/frameworks/06-java.md",
+        "chars": 1614
+      },
+      {
+        "title": "Java — Dropwizard + Maven",
+        "file": "references/frameworks/07-java.md",
+        "chars": 1915
+      },
+      {
+        "title": "Java — Spring MVC + Maven（经典 Servlet 架构）",
+        "file": "references/frameworks/08-java.md",
+        "chars": 2151
+      },
+      {
+        "title": "Python — FastAPI",
+        "file": "references/frameworks/09-python.md",
+        "chars": 2976
+      },
+      {
+        "title": "Python — Flask",
+        "file": "references/frameworks/10-python.md",
+        "chars": 2070
+      },
+      {
+        "title": "Python — Django",
+        "file": "references/frameworks/11-python.md",
+        "chars": 1933
+      },
+      {
+        "title": "Go — Gin",
+        "file": "references/frameworks/12-go.md",
+        "chars": 2854
+      },
+      {
+        "title": "Go — go-zero",
+        "file": "references/frameworks/13-go.md",
+        "chars": 1985
+      },
+      {
+        "title": "Go — Echo",
+        "file": "references/frameworks/14-go.md",
+        "chars": 1774
+      },
+      {
+        "title": "Go — Fiber",
+        "file": "references/frameworks/15-go.md",
+        "chars": 1775
+      },
+      {
+        "title": "Go — Chi",
+        "file": "references/frameworks/16-go.md",
+        "chars": 1778
+      },
+      {
+        "title": "Frontend 基础参数（通用）",
+        "file": "references/frameworks/17-frontend.md",
+        "chars": 2218
+      },
+      {
+        "title": "Frontend — Vue 3 + Vite",
+        "file": "references/frameworks/18-frontend.md",
+        "chars": 4601
+      },
+      {
+        "title": "Frontend — React + Vite",
+        "file": "references/frameworks/19-frontend.md",
+        "chars": 2476
+      },
+      {
+        "title": "Frontend — Next.js",
+        "file": "references/frameworks/20-frontend.md",
+        "chars": 2367
+      },
+      {
+        "title": "Frontend — Vue 3 + Vue CLI（Webpack）",
+        "file": "references/frameworks/21-frontend.md",
+        "chars": 2488
+      },
+      {
+        "title": "Frontend — Angular",
+        "file": "references/frameworks/22-frontend.md",
+        "chars": 2081
+      },
+      {
+        "title": "Frontend — Svelte + Vite",
+        "file": "references/frameworks/23-frontend.md",
+        "chars": 2477
+      },
+      {
+        "title": "Frontend — Nuxt",
+        "file": "references/frameworks/24-frontend.md",
+        "chars": 2312
+      },
+      {
+        "title": "Frontend — React + CRA（Webpack）",
+        "file": "references/frameworks/25-frontend.md",
+        "chars": 2484
+      },
+      {
+        "title": "Frontend — 纯 Vite（无前端框架）",
+        "file": "references/frameworks/26-frontend.md",
+        "chars": 1567
+      },
+      {
+        "title": "参数块使用说明（差异化）",
+        "file": "references/frameworks/27-common.md",
+        "chars": 179
+      },
+      {
+        "title": "Java 基础参数（JDK 21 + Maven Web 家族通用）",
+        "file": "references/frameworks/28-java.md",
+        "chars": 2486
+      },
+      {
+        "title": "Java — Dubbo（微服务 RPC）",
+        "file": "references/frameworks/29-java.md",
+        "chars": 342
+      },
+      {
+        "title": "Java — Spring Cloud Alibaba",
+        "file": "references/frameworks/30-java.md",
+        "chars": 401
+      },
+      {
+        "title": "Java — Spring AI（LLM 应用）",
+        "file": "references/frameworks/31-java.md",
+        "chars": 366
+      },
+      {
+        "title": "Java — Spring AI Alibaba",
+        "file": "references/frameworks/32-java.md",
+        "chars": 368
+      },
+      {
+        "title": "Java — AgentScope Java（多 Agent）",
+        "file": "references/frameworks/33-java.md",
+        "chars": 334
+      },
+      {
+        "title": "Java — LangChain4j（LLM 编排）",
+        "file": "references/frameworks/34-java.md",
+        "chars": 377
+      },
+      {
+        "title": "Java — Semantic Kernel（AI 编排）",
+        "file": "references/frameworks/35-java.md",
+        "chars": 343
+      },
+      {
+        "title": "Java — Genkit Java（AI 后端）",
+        "file": "references/frameworks/36-java.md",
+        "chars": 331
+      },
+      {
+        "title": "Python 基础参数（通用）",
+        "file": "references/frameworks/37-python.md",
+        "chars": 2604
+      },
+      {
+        "title": "Python — Tornado（异步 Web）",
+        "file": "references/frameworks/38-python.md",
+        "chars": 476
+      },
+      {
+        "title": "Python — TensorFlow（深度学习）",
+        "file": "references/frameworks/39-python.md",
+        "chars": 457
+      },
+      {
+        "title": "Python — PyTorch（深度学习）",
+        "file": "references/frameworks/40-python.md",
+        "chars": 439
+      },
+      {
+        "title": "Python — Keras（高层 API）",
+        "file": "references/frameworks/41-python.md",
+        "chars": 421
+      },
+      {
+        "title": "Python — scikit-learn（机器学习）",
+        "file": "references/frameworks/42-python.md",
+        "chars": 455
+      },
+      {
+        "title": "Python — XGBoost（梯度提升）",
+        "file": "references/frameworks/43-python.md",
+        "chars": 416
+      },
+      {
+        "title": "Python — Hugging Face Transformers（NLP）",
+        "file": "references/frameworks/44-python.md",
+        "chars": 480
+      },
+      {
+        "title": "Python — LangChain（LLM 应用）",
+        "file": "references/frameworks/45-python.md",
+        "chars": 481
+      },
+      {
+        "title": "Python — LangGraph（Agent 图）",
+        "file": "references/frameworks/46-python.md",
+        "chars": 461
+      },
+      {
+        "title": "Python — CrewAI（Agent 团队）",
+        "file": "references/frameworks/47-python.md",
+        "chars": 444
+      },
+      {
+        "title": "Python — PydanticAI（AI Agent）",
+        "file": "references/frameworks/48-python.md",
+        "chars": 456
+      },
+      {
+        "title": "Python — SmolAgents（轻量 Agent）",
+        "file": "references/frameworks/49-python.md",
+        "chars": 440
+      },
+      {
+        "title": "Python — OpenAI Agents SDK（Agent）",
+        "file": "references/frameworks/50-python.md",
+        "chars": 472
+      },
+      {
+        "title": "Go 基础参数（通用）",
+        "file": "references/frameworks/51-go.md",
+        "chars": 2683
+      },
+      {
+        "title": "Go — Beego",
+        "file": "references/frameworks/52-go.md",
+        "chars": 309
+      },
+      {
+        "title": "Go — Go-Kit",
+        "file": "references/frameworks/53-go.md",
+        "chars": 321
+      },
+      {
+        "title": "Go — Go-Kratos",
+        "file": "references/frameworks/54-go.md",
+        "chars": 333
+      },
+      {
+        "title": "Go — Gorilla Mux",
+        "file": "references/frameworks/55-go.md",
+        "chars": 337
+      },
+      {
+        "title": "Go — Kitex（RPC）",
+        "file": "references/frameworks/56-go.md",
+        "chars": 314
+      },
+      {
+        "title": "Go — Hertz（HTTP）",
+        "file": "references/frameworks/57-go.md",
+        "chars": 321
+      },
+      {
+        "title": "Go — Iris",
+        "file": "references/frameworks/58-go.md",
+        "chars": 310
+      },
+      {
+        "title": "Go — Macaron",
+        "file": "references/frameworks/59-go.md",
+        "chars": 321
+      },
+      {
+        "title": "Go — Tango",
+        "file": "references/frameworks/60-go.md",
+        "chars": 312
+      },
+      {
+        "title": "Go — goframe",
+        "file": "references/frameworks/61-go.md",
+        "chars": 326
+      },
+      {
+        "title": "Go — LangChainGo（LLM）",
+        "file": "references/frameworks/62-go.md",
+        "chars": 312
+      },
+      {
+        "title": "Go — Google ADK-Go（Agent）",
+        "file": "references/frameworks/63-go.md",
+        "chars": 306
+      },
+      {
+        "title": "Go — cloudwego/eino（Agent）",
+        "file": "references/frameworks/64-go.md",
+        "chars": 299
+      },
+      {
+        "title": "Go — tRPC-Agent-Go（Agent）",
+        "file": "references/frameworks/65-go.md",
+        "chars": 314
+      },
+      {
+        "title": "Go — Firebase Genkit",
+        "file": "references/frameworks/66-go.md",
+        "chars": 311
+      },
+      {
+        "title": "Go — Anyi（LLM Agent）",
+        "file": "references/frameworks/67-go.md",
+        "chars": 290
+      },
+      {
+        "title": "Rust 基础参数（通用）",
+        "file": "references/frameworks/68-rust.md",
+        "chars": 2654
+      },
+      {
+        "title": "Rust — Axum（Web 服务）",
+        "file": "references/frameworks/69-rust.md",
+        "chars": 323
+      },
+      {
+        "title": "Rust — Actix Web",
+        "file": "references/frameworks/70-rust.md",
+        "chars": 306
+      },
+      {
+        "title": "Rust — Rocket",
+        "file": "references/frameworks/71-rust.md",
+        "chars": 311
+      },
+      {
+        "title": "Rust — Warp",
+        "file": "references/frameworks/72-rust.md",
+        "chars": 298
+      },
+      {
+        "title": "Rust — Poem",
+        "file": "references/frameworks/73-rust.md",
+        "chars": 287
+      },
+      {
+        "title": "Rust — Loco（全栈 MVC）",
+        "file": "references/frameworks/74-rust.md",
+        "chars": 328
+      },
+      {
+        "title": "Rust — Salvo",
+        "file": "references/frameworks/75-rust.md",
+        "chars": 277
+      },
+      {
+        "title": "Rust — Candle（深度学习）",
+        "file": "references/frameworks/76-rust.md",
+        "chars": 310
+      },
+      {
+        "title": "Rust — Burn（深度学习）",
+        "file": "references/frameworks/77-rust.md",
+        "chars": 304
+      },
+      {
+        "title": "Rust — tch-rs（深度学习）",
+        "file": "references/frameworks/78-rust.md",
+        "chars": 318
+      },
+      {
+        "title": "Rust — ort（ONNX 推理）",
+        "file": "references/frameworks/79-rust.md",
+        "chars": 298
+      },
+      {
+        "title": "Rust — rlx-models（LLM）",
+        "file": "references/frameworks/80-rust.md",
+        "chars": 324
+      },
+      {
+        "title": "Rust — ADK-Rust（Agent）",
+        "file": "references/frameworks/81-rust.md",
+        "chars": 298
+      },
+      {
+        "title": "Rust — Blockcell（Agent）",
+        "file": "references/frameworks/82-rust.md",
+        "chars": 311
+      },
+      {
+        "title": "Rust — vLLM（LLM 推理服务）",
+        "file": "references/frameworks/83-rust.md",
+        "chars": 312
+      },
+      {
+        "title": "Rust — Tauri（桌面）",
+        "file": "references/frameworks/84-rust.md",
+        "chars": 310
+      },
+      {
+        "title": "Rust — Iced（GUI）",
+        "file": "references/frameworks/85-rust.md",
+        "chars": 297
+      },
+      {
+        "title": "Rust — egui（即时 GUI）",
+        "file": "references/frameworks/86-rust.md",
+        "chars": 293
+      },
+      {
+        "title": "Rust — Dioxus（跨平台 UI）",
+        "file": "references/frameworks/87-rust.md",
+        "chars": 1331
+      }
+    ]
+  },
+  "skills": [
+    {
+      "kind": "skill",
+      "id": "arch-review-java",
+      "name": "arch-review-java",
+      "description": "扫描代码库，发现架构摩擦点，生成可视化报告，逐一打磨改进方案。",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "arch-review",
+      "stageLabel": "架构体检",
+      "tags": [
+        "arch",
+        "architecture",
+        "dropwizard",
+        "dubbo",
+        "harnessing",
+        "java",
+        "langchain4j",
+        "micronaut",
+        "quality",
+        "quarkus",
+        "requirements",
+        "review",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 55,
+      "chars": 1427,
+      "path": "skills-rendered/java/arch-review/SKILL.md",
+      "template": "skill-templates/java/arch-review/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "coding-skill-java",
+      "name": "coding-skill-java",
+      "description": "按已确认的需求卡与编码规范，小步实现可编译的 Java 代码",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "coding",
+      "stageLabel": "② 编码实现",
+      "tags": [
+        "coding",
+        "dropwizard",
+        "dubbo",
+        "harnessing",
+        "implementation",
+        "java",
+        "langchain4j",
+        "micronaut",
+        "quarkus",
+        "requirements",
+        "skill",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "standard",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 95,
+      "chars": 9299,
+      "path": "skills-rendered/java/coding-skill/SKILL.md",
+      "template": "skill-templates/java/coding-skill/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "deploy-verify-java",
+      "name": "deploy-verify-java",
+      "description": "部署后冒烟、健康检查、关键链路验证，确保变更在真实环境可用且可回滚",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "verifying",
+      "stageLabel": "⑥ 部署验证",
+      "tags": [
+        "deploy",
+        "dropwizard",
+        "dubbo",
+        "java",
+        "langchain4j",
+        "micronaut",
+        "quarkus",
+        "release",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "verify",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 75,
+      "chars": 2773,
+      "path": "skills-rendered/java/deploy-verify/SKILL.md",
+      "template": "skill-templates/java/deploy-verify/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "diagnosing-bugs-java",
+      "name": "diagnosing-bugs-java",
+      "description": "严谨的 Bug 诊断流程——先建立稳定复现的反馈循环，再分析根因。适用于当用户报告\"这个出错/崩溃/性能慢\"时。",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "diagnosing",
+      "stageLabel": "Bug 诊断",
+      "tags": [
+        "bugs",
+        "debugging",
+        "diagnosing",
+        "diagnosis",
+        "dropwizard",
+        "dubbo",
+        "java",
+        "langchain4j",
+        "micronaut",
+        "performance",
+        "quarkus",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 55,
+      "chars": 2731,
+      "path": "skills-rendered/java/diagnosing-bugs/SKILL.md",
+      "template": "skill-templates/java/diagnosing-bugs/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "expert-reviewer-java",
+      "name": "expert-reviewer-java",
+      "description": "双轴并行代码审查（Spec 需求匹配 + Standards 规范合规），0 个严重问题方可放行",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "reviewing",
+      "stageLabel": "④ 专家评审",
+      "tags": [
+        "dropwizard",
+        "dubbo",
+        "expert",
+        "harnessing",
+        "java",
+        "langchain4j",
+        "micronaut",
+        "quality",
+        "quarkus",
+        "requirements",
+        "review",
+        "reviewer",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "standard",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 85,
+      "chars": 7861,
+      "path": "skills-rendered/java/expert-reviewer/SKILL.md",
+      "template": "skill-templates/java/expert-reviewer/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "handoff-java",
+      "name": "handoff-java",
+      "description": "将当前对话的上下文压缩成交接文档，用于在另一个对话中无缝续接工作。",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "handoff",
+      "stageLabel": "上下文交接",
+      "tags": [
+        "context",
+        "dropwizard",
+        "dubbo",
+        "handoff",
+        "java",
+        "knowledge",
+        "langchain4j",
+        "micronaut",
+        "quarkus",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 50,
+      "chars": 2885,
+      "path": "skills-rendered/java/handoff/SKILL.md",
+      "template": "skill-templates/java/handoff/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "harness-me-java",
+      "name": "harness-me-java",
+      "description": "一场\"灵魂拷问\"式的对话，来帮你打磨一个Java需求、方案或设计。一次只问一个问题。",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "analyzing",
+      "stageLabel": "① 需求打磨",
+      "tags": [
+        "dropwizard",
+        "dubbo",
+        "harness",
+        "harnessing",
+        "java",
+        "langchain4j",
+        "me",
+        "micronaut",
+        "quarkus",
+        "requirements",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 99,
+      "chars": 406,
+      "path": "skills-rendered/java/harness-me/SKILL.md",
+      "template": "skill-templates/java/harness-me/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "harnessing-java",
+      "name": "harnessing-java",
+      "description": "需求拷问引擎。使用场景：当用户要求\"帮我理清需求\"、\"分析这个方案\"、\"这个设计有没有漏洞\"、\"帮我打磨一下\"，或者 /harness-me 被调用时。",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "analyzing",
+      "stageLabel": "① 需求分析",
+      "tags": [
+        "dropwizard",
+        "dubbo",
+        "harnessing",
+        "java",
+        "langchain4j",
+        "micronaut",
+        "quarkus",
+        "requirements",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 100,
+      "chars": 2100,
+      "path": "skills-rendered/java/harnessing/SKILL.md",
+      "template": "skill-templates/java/harnessing/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "unit-test-ci-java",
+      "name": "unit-test-ci-java",
+      "description": "机械化执行全量质量门禁——静态分析、竞态检测、架构约束、全量测试、安全扫描",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "ci",
+      "stageLabel": "⑤ CI 与质量门禁",
+      "tags": [
+        "architecture",
+        "ci",
+        "coverage",
+        "dropwizard",
+        "dubbo",
+        "gate",
+        "java",
+        "langchain4j",
+        "micronaut",
+        "quality",
+        "quarkus",
+        "security",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "test",
+        "testing",
+        "unit",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 80,
+      "chars": 3553,
+      "path": "skills-rendered/java/unit-test-ci/SKILL.md",
+      "template": "skill-templates/java/unit-test-ci/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "unit-test-write-java",
+      "name": "unit-test-write-java",
+      "description": "核验 ② 的核心测试并补齐 Java 边界/降级/回归，核心逻辑覆盖率 ≥80%",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "testing",
+      "stageLabel": "③ 单元测试编写",
+      "tags": [
+        "coverage",
+        "dropwizard",
+        "dubbo",
+        "java",
+        "langchain4j",
+        "micronaut",
+        "quarkus",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "test",
+        "testing",
+        "unit",
+        "vertx",
+        "write"
+      ],
+      "requires": [],
+      "priority": 90,
+      "chars": 3533,
+      "path": "skills-rendered/java/unit-test-write/SKILL.md",
+      "template": "skill-templates/java/unit-test-write/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "java-code-review",
+      "name": "java-code-review",
+      "description": "Java 并发编程工具封装——线程池工厂、锁模板、并发操作模板、异步处理模板",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "code",
+        "dropwizard",
+        "dubbo",
+        "java",
+        "langchain4j",
+        "micronaut",
+        "quality",
+        "quarkus",
+        "review",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 3477,
+      "path": "skills-rendered/java/java-code-review/SKILL.md",
+      "template": "skill-templates/java/java-code-review/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "mybatis-toolkit",
+      "name": "mybatis-toolkit",
+      "description": "MyBatis 工具封装——通用分页（PageHelper 封装）、乐观锁插件、逻辑删除拦截器、自动填充、数据权限拦截器、批量操作优化",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "dropwizard",
+        "dubbo",
+        "java",
+        "langchain4j",
+        "micronaut",
+        "mybatis",
+        "quarkus",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "toolkit",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 4952,
+      "path": "skills-rendered/java/mybatis-toolkit/SKILL.md",
+      "template": "skill-templates/java/mybatis-toolkit/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "openfeign-toolkit",
+      "name": "openfeign-toolkit",
+      "description": "OpenFeign 工具封装——统一超时配置、错误解码器、重试配置、请求/响应拦截器（traceId/鉴权头）、熔断集成",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "dropwizard",
+        "dubbo",
+        "http",
+        "java",
+        "langchain4j",
+        "logging",
+        "micronaut",
+        "observability",
+        "openfeign",
+        "quarkus",
+        "security",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "toolkit",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 4987,
+      "path": "skills-rendered/java/openfeign-toolkit/SKILL.md",
+      "template": "skill-templates/java/openfeign-toolkit/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "spring-api-convention",
+      "name": "spring-api-convention",
+      "description": "Spring API 规范封装——统一响应体、全局异常处理、幂等注解、分页工具、traceId 链路",
+      "language": "java",
+      "frameworks": [
+        "spring-boot",
+        "quarkus",
+        "micronaut",
+        "vertx",
+        "dropwizard",
+        "spring-mvc",
+        "dubbo",
+        "spring-cloud-alibaba",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "langchain4j"
+      ],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "api",
+        "convention",
+        "dropwizard",
+        "dubbo",
+        "java",
+        "langchain4j",
+        "logging",
+        "micronaut",
+        "observability",
+        "quarkus",
+        "scheduler",
+        "spring",
+        "spring-ai",
+        "spring-ai-alibaba",
+        "spring-boot",
+        "spring-cloud-alibaba",
+        "spring-mvc",
+        "standard",
+        "vertx"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 3946,
+      "path": "skills-rendered/java/spring-api-convention/SKILL.md",
+      "template": "skill-templates/java/spring-api-convention/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "spring-boot",
+        "buildTool": "maven"
+      }
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-1",
+      "name": "SDD-TDD模式",
+      "description": "SDD-TDD 模式规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1332,
+      "path": "skills-rendered/java/_rules/SDD-TDD模式.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-2",
+      "name": "变更定位规则",
+      "description": "变更定位规则（Change Selection Rule）",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1133,
+      "path": "skills-rendered/java/_rules/变更定位规则.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-3",
+      "name": "开发流程规范",
+      "description": "开发流程规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 9121,
+      "path": "skills-rendered/java/_rules/开发流程规范.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-4",
+      "name": "数据库命名规范",
+      "description": "数据库命名规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1653,
+      "path": "skills-rendered/java/_rules/数据库命名规范.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-5",
+      "name": "知识库治理规则",
+      "description": "知识库治理规则",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1366,
+      "path": "skills-rendered/java/_rules/知识库治理规则.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-6",
+      "name": "运行时可靠性",
+      "description": "运行时可靠性规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1225,
+      "path": "skills-rendered/java/_rules/运行时可靠性.md"
+    },
+    {
+      "kind": "rule",
+      "id": "java-rule-1",
+      "name": "ORM与库表映射",
+      "description": "ORM 与库表映射（Java）",
+      "language": "java",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "java"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1147,
+      "path": "skills-rendered/java/_rules/ORM与库表映射.md"
+    },
+    {
+      "kind": "rule",
+      "id": "java-rule-2",
+      "name": "工程结构",
+      "description": "工程结构规范",
+      "language": "java",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "java"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 4249,
+      "path": "skills-rendered/java/_rules/工程结构.md"
+    },
+    {
+      "kind": "rule",
+      "id": "java-rule-3",
+      "name": "编码规范",
+      "description": "编码规范",
+      "language": "java",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "java"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 4378,
+      "path": "skills-rendered/java/_rules/编码规范.md"
+    },
+    {
+      "kind": "skill",
+      "id": "arch-review-python",
+      "name": "arch-review-python",
+      "description": "扫描代码库，发现架构摩擦点，生成可视化报告，逐一打磨改进方案。",
+      "language": "python",
+      "frameworks": [
+        "fastapi",
+        "django",
+        "flask",
+        "tornado",
+        "langgraph",
+        "langchain",
+        "pytorch",
+        "tensorflow"
+      ],
+      "stage": "arch-review",
+      "stageLabel": "架构体检",
+      "tags": [
+        "arch",
+        "architecture",
+        "django",
+        "fastapi",
+        "flask",
+        "harnessing",
+        "langchain",
+        "langgraph",
+        "python",
+        "pytorch",
+        "quality",
+        "requirements",
+        "review",
+        "tensorflow",
+        "tornado"
+      ],
+      "requires": [],
+      "priority": 55,
+      "chars": 1383,
+      "path": "skills-rendered/python/arch-review/SKILL.md",
+      "template": "skill-templates/python/arch-review/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "fastapi",
+        "buildTool": "pip"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "coding-skill-python",
+      "name": "coding-skill-python",
+      "description": "按已确认的需求卡与编码规范，小步实现可编译的 Python 代码",
+      "language": "python",
+      "frameworks": [
+        "fastapi",
+        "django",
+        "flask",
+        "tornado",
+        "langgraph",
+        "langchain",
+        "pytorch",
+        "tensorflow"
+      ],
+      "stage": "coding",
+      "stageLabel": "② 编码实现",
+      "tags": [
+        "coding",
+        "django",
+        "fastapi",
+        "flask",
+        "harnessing",
+        "implementation",
+        "langchain",
+        "langgraph",
+        "python",
+        "pytorch",
+        "requirements",
+        "skill",
+        "standard",
+        "tensorflow",
+        "tornado"
+      ],
+      "requires": [],
+      "priority": 95,
+      "chars": 9239,
+      "path": "skills-rendered/python/coding-skill/SKILL.md",
+      "template": "skill-templates/python/coding-skill/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "fastapi",
+        "buildTool": "pip"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "deploy-verify-python",
+      "name": "deploy-verify-python",
+      "description": "部署后冒烟、健康检查、关键链路验证，确保变更在真实环境可用且可回滚",
+      "language": "python",
+      "frameworks": [
+        "fastapi",
+        "django",
+        "flask",
+        "tornado",
+        "langgraph",
+        "langchain",
+        "pytorch",
+        "tensorflow"
+      ],
+      "stage": "verifying",
+      "stageLabel": "⑥ 部署验证",
+      "tags": [
+        "deploy",
+        "django",
+        "fastapi",
+        "flask",
+        "langchain",
+        "langgraph",
+        "python",
+        "pytorch",
+        "release",
+        "tensorflow",
+        "tornado",
+        "verify"
+      ],
+      "requires": [],
+      "priority": 75,
+      "chars": 2737,
+      "path": "skills-rendered/python/deploy-verify/SKILL.md",
+      "template": "skill-templates/python/deploy-verify/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "fastapi",
+        "buildTool": "pip"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "diagnosing-bugs-python",
+      "name": "diagnosing-bugs-python",
+      "description": "严谨的 Bug 诊断流程——先建立稳定复现的反馈循环，再分析根因。适用于当用户报告\"这个出错/崩溃/性能慢\"时。",
+      "language": "python",
+      "frameworks": [
+        "fastapi",
+        "django",
+        "flask",
+        "tornado",
+        "langgraph",
+        "langchain",
+        "pytorch",
+        "tensorflow"
+      ],
+      "stage": "diagnosing",
+      "stageLabel": "Bug 诊断",
+      "tags": [
+        "bugs",
+        "debugging",
+        "diagnosing",
+        "diagnosis",
+        "django",
+        "fastapi",
+        "flask",
+        "langchain",
+        "langgraph",
+        "performance",
+        "python",
+        "pytorch",
+        "tensorflow",
+        "tornado"
+      ],
+      "requires": [],
+      "priority": 55,
+      "chars": 2718,
+      "path": "skills-rendered/python/diagnosing-bugs/SKILL.md",
+      "template": "skill-templates/python/diagnosing-bugs/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "fastapi",
+        "buildTool": "pip"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "expert-reviewer-python",
+      "name": "expert-reviewer-python",
+      "description": "双轴并行代码审查（Spec 需求匹配 + Standards 规范合规），0 个严重问题方可放行",
+      "language": "python",
+      "frameworks": [
+        "fastapi",
+        "django",
+        "flask",
+        "tornado",
+        "langgraph",
+        "langchain",
+        "pytorch",
+        "tensorflow"
+      ],
+      "stage": "reviewing",
+      "stageLabel": "④ 专家评审",
+      "tags": [
+        "django",
+        "expert",
+        "fastapi",
+        "flask",
+        "harnessing",
+        "langchain",
+        "langgraph",
+        "python",
+        "pytorch",
+        "quality",
+        "requirements",
+        "review",
+        "reviewer",
+        "standard",
+        "tensorflow",
+        "tornado"
+      ],
+      "requires": [],
+      "priority": 85,
+      "chars": 7819,
+      "path": "skills-rendered/python/expert-reviewer/SKILL.md",
+      "template": "skill-templates/python/expert-reviewer/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "fastapi",
+        "buildTool": "pip"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "handoff-python",
+      "name": "handoff-python",
+      "description": "将当前对话的上下文压缩成交接文档，用于在另一个对话中无缝续接工作。",
+      "language": "python",
+      "frameworks": [
+        "fastapi",
+        "django",
+        "flask",
+        "tornado",
+        "langgraph",
+        "langchain",
+        "pytorch",
+        "tensorflow"
+      ],
+      "stage": "handoff",
+      "stageLabel": "上下文交接",
+      "tags": [
+        "context",
+        "django",
+        "fastapi",
+        "flask",
+        "handoff",
+        "knowledge",
+        "langchain",
+        "langgraph",
+        "python",
+        "pytorch",
+        "tensorflow",
+        "tornado"
+      ],
+      "requires": [],
+      "priority": 50,
+      "chars": 2846,
+      "path": "skills-rendered/python/handoff/SKILL.md",
+      "template": "skill-templates/python/handoff/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "fastapi",
+        "buildTool": "pip"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "harness-me-python",
+      "name": "harness-me-python",
+      "description": "一场\"灵魂拷问\"式的对话，来帮你打磨一个Python需求、方案或设计。一次只问一个问题。",
+      "language": "python",
+      "frameworks": [
+        "fastapi",
+        "django",
+        "flask",
+        "tornado",
+        "langgraph",
+        "langchain",
+        "pytorch",
+        "tensorflow"
+      ],
+      "stage": "analyzing",
+      "stageLabel": "① 需求打磨",
+      "tags": [
+        "django",
+        "fastapi",
+        "flask",
+        "harness",
+        "harnessing",
+        "langchain",
+        "langgraph",
+        "me",
+        "python",
+        "pytorch",
+        "requirements",
+        "tensorflow",
+        "tornado"
+      ],
+      "requires": [],
+      "priority": 99,
+      "chars": 360,
+      "path": "skills-rendered/python/harness-me/SKILL.md",
+      "template": "skill-templates/python/harness-me/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "fastapi",
+        "buildTool": "pip"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "harnessing-python",
+      "name": "harnessing-python",
+      "description": "需求拷问引擎。使用场景：当用户要求\"帮我理清需求\"、\"分析这个方案\"、\"这个设计有没有漏洞\"、\"帮我打磨一下\"，或者 /harness-me-python 被调用时。",
+      "language": "python",
+      "frameworks": [
+        "fastapi",
+        "django",
+        "flask",
+        "tornado",
+        "langgraph",
+        "langchain",
+        "pytorch",
+        "tensorflow"
+      ],
+      "stage": "analyzing",
+      "stageLabel": "① 需求分析",
+      "tags": [
+        "django",
+        "fastapi",
+        "flask",
+        "harnessing",
+        "langchain",
+        "langgraph",
+        "python",
+        "pytorch",
+        "requirements",
+        "tensorflow",
+        "tornado"
+      ],
+      "requires": [],
+      "priority": 100,
+      "chars": 2052,
+      "path": "skills-rendered/python/harnessing/SKILL.md",
+      "template": "skill-templates/python/harnessing/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "fastapi",
+        "buildTool": "pip"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "unit-test-ci-python",
+      "name": "unit-test-ci-python",
+      "description": "机械化执行全量质量门禁——静态分析、竞态检测、架构约束、全量测试、安全扫描",
+      "language": "python",
+      "frameworks": [
+        "fastapi",
+        "django",
+        "flask",
+        "tornado",
+        "langgraph",
+        "langchain",
+        "pytorch",
+        "tensorflow"
+      ],
+      "stage": "ci",
+      "stageLabel": "⑤ CI 与质量门禁",
+      "tags": [
+        "architecture",
+        "ci",
+        "coverage",
+        "django",
+        "fastapi",
+        "flask",
+        "gate",
+        "langchain",
+        "langgraph",
+        "python",
+        "pytorch",
+        "quality",
+        "security",
+        "tensorflow",
+        "test",
+        "testing",
+        "tornado",
+        "unit"
+      ],
+      "requires": [],
+      "priority": 80,
+      "chars": 3499,
+      "path": "skills-rendered/python/unit-test-ci/SKILL.md",
+      "template": "skill-templates/python/unit-test-ci/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "fastapi",
+        "buildTool": "pip"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "unit-test-write-python",
+      "name": "unit-test-write-python",
+      "description": "核验 ② 的核心测试并补齐 Python 边界/降级/回归，核心逻辑覆盖率 ≥80%",
+      "language": "python",
+      "frameworks": [
+        "fastapi",
+        "django",
+        "flask",
+        "tornado",
+        "langgraph",
+        "langchain",
+        "pytorch",
+        "tensorflow"
+      ],
+      "stage": "testing",
+      "stageLabel": "③ 单元测试编写",
+      "tags": [
+        "coverage",
+        "django",
+        "fastapi",
+        "flask",
+        "langchain",
+        "langgraph",
+        "python",
+        "pytorch",
+        "tensorflow",
+        "test",
+        "testing",
+        "tornado",
+        "unit",
+        "write"
+      ],
+      "requires": [],
+      "priority": 90,
+      "chars": 3445,
+      "path": "skills-rendered/python/unit-test-write/SKILL.md",
+      "template": "skill-templates/python/unit-test-write/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "fastapi",
+        "buildTool": "pip"
+      }
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-1",
+      "name": "SDD-TDD模式",
+      "description": "SDD-TDD 模式规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1332,
+      "path": "skills-rendered/python/_rules/SDD-TDD模式.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-2",
+      "name": "变更定位规则",
+      "description": "变更定位规则（Change Selection Rule）",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1133,
+      "path": "skills-rendered/python/_rules/变更定位规则.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-3",
+      "name": "开发流程规范",
+      "description": "开发流程规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 9121,
+      "path": "skills-rendered/python/_rules/开发流程规范.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-4",
+      "name": "数据库命名规范",
+      "description": "数据库命名规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1653,
+      "path": "skills-rendered/python/_rules/数据库命名规范.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-5",
+      "name": "知识库治理规则",
+      "description": "知识库治理规则",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1366,
+      "path": "skills-rendered/python/_rules/知识库治理规则.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-6",
+      "name": "运行时可靠性",
+      "description": "运行时可靠性规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1225,
+      "path": "skills-rendered/python/_rules/运行时可靠性.md"
+    },
+    {
+      "kind": "rule",
+      "id": "python-rule-1",
+      "name": "ORM与库表映射",
+      "description": "ORM 与库表映射（Python）",
+      "language": "python",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "python"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 258,
+      "path": "skills-rendered/python/_rules/ORM与库表映射.md"
+    },
+    {
+      "kind": "rule",
+      "id": "python-rule-2",
+      "name": "工程结构",
+      "description": "工程结构规范",
+      "language": "python",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "python"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 2578,
+      "path": "skills-rendered/python/_rules/工程结构.md"
+    },
+    {
+      "kind": "rule",
+      "id": "python-rule-3",
+      "name": "编码规范",
+      "description": "编码规范",
+      "language": "python",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "python"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 3876,
+      "path": "skills-rendered/python/_rules/编码规范.md"
+    },
+    {
+      "kind": "skill",
+      "id": "arch-review-golang",
+      "name": "arch-review-golang",
+      "description": "扫描代码库，发现架构摩擦点，生成可视化报告，逐一打磨改进方案。",
+      "language": "go",
+      "frameworks": [
+        "gin",
+        "go-zero",
+        "kratos",
+        "hertz",
+        "fiber",
+        "echo",
+        "chi",
+        "beego",
+        "goframe",
+        "eino"
+      ],
+      "stage": "arch-review",
+      "stageLabel": "架构体检",
+      "tags": [
+        "arch",
+        "architecture",
+        "beego",
+        "chi",
+        "echo",
+        "eino",
+        "fiber",
+        "gin",
+        "go",
+        "go-zero",
+        "goframe",
+        "golang",
+        "harnessing",
+        "hertz",
+        "kratos",
+        "quality",
+        "requirements",
+        "review"
+      ],
+      "requires": [],
+      "priority": 55,
+      "chars": 1361,
+      "path": "skills-rendered/go/arch-review/SKILL.md",
+      "template": "skill-templates/go/arch-review/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "gin",
+        "buildTool": "go"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "coding-skill-golang",
+      "name": "coding-skill-golang",
+      "description": "按已确认的需求卡与编码规范，小步实现可编译的 Go 代码",
+      "language": "go",
+      "frameworks": [
+        "gin",
+        "go-zero",
+        "kratos",
+        "hertz",
+        "fiber",
+        "echo",
+        "chi",
+        "beego",
+        "goframe",
+        "eino"
+      ],
+      "stage": "coding",
+      "stageLabel": "② 编码实现",
+      "tags": [
+        "beego",
+        "chi",
+        "coding",
+        "echo",
+        "eino",
+        "fiber",
+        "gin",
+        "go",
+        "go-zero",
+        "goframe",
+        "golang",
+        "harnessing",
+        "hertz",
+        "implementation",
+        "kratos",
+        "requirements",
+        "skill",
+        "standard"
+      ],
+      "requires": [],
+      "priority": 95,
+      "chars": 9204,
+      "path": "skills-rendered/go/coding-skill/SKILL.md",
+      "template": "skill-templates/go/coding-skill/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "gin",
+        "buildTool": "go"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "deploy-verify-golang",
+      "name": "deploy-verify-golang",
+      "description": "部署后冒烟、健康检查、关键链路验证，确保变更在真实环境可用且可回滚",
+      "language": "go",
+      "frameworks": [
+        "gin",
+        "go-zero",
+        "kratos",
+        "hertz",
+        "fiber",
+        "echo",
+        "chi",
+        "beego",
+        "goframe",
+        "eino"
+      ],
+      "stage": "verifying",
+      "stageLabel": "⑥ 部署验证",
+      "tags": [
+        "beego",
+        "chi",
+        "deploy",
+        "echo",
+        "eino",
+        "fiber",
+        "gin",
+        "go",
+        "go-zero",
+        "goframe",
+        "golang",
+        "hertz",
+        "kratos",
+        "release",
+        "verify"
+      ],
+      "requires": [],
+      "priority": 75,
+      "chars": 2677,
+      "path": "skills-rendered/go/deploy-verify/SKILL.md",
+      "template": "skill-templates/go/deploy-verify/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "gin",
+        "buildTool": "go"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "diagnosing-bugs-golang",
+      "name": "diagnosing-bugs-golang",
+      "description": "严谨的 Bug 诊断流程——先建立稳定复现的反馈循环，再分析根因。适用于当用户报告\"这个出错/崩溃/性能慢\"时。",
+      "language": "go",
+      "frameworks": [
+        "gin",
+        "go-zero",
+        "kratos",
+        "hertz",
+        "fiber",
+        "echo",
+        "chi",
+        "beego",
+        "goframe",
+        "eino"
+      ],
+      "stage": "diagnosing",
+      "stageLabel": "Bug 诊断",
+      "tags": [
+        "beego",
+        "bugs",
+        "chi",
+        "debugging",
+        "diagnosing",
+        "diagnosis",
+        "echo",
+        "eino",
+        "fiber",
+        "gin",
+        "go",
+        "go-zero",
+        "goframe",
+        "golang",
+        "hertz",
+        "kratos",
+        "performance"
+      ],
+      "requires": [],
+      "priority": 55,
+      "chars": 2666,
+      "path": "skills-rendered/go/diagnosing-bugs/SKILL.md",
+      "template": "skill-templates/go/diagnosing-bugs/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "gin",
+        "buildTool": "go"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "expert-reviewer-golang",
+      "name": "expert-reviewer-golang",
+      "description": "双轴并行代码审查（Spec 需求匹配 + Standards 规范合规），0 个严重问题方可放行",
+      "language": "go",
+      "frameworks": [
+        "gin",
+        "go-zero",
+        "kratos",
+        "hertz",
+        "fiber",
+        "echo",
+        "chi",
+        "beego",
+        "goframe",
+        "eino"
+      ],
+      "stage": "reviewing",
+      "stageLabel": "④ 专家评审",
+      "tags": [
+        "beego",
+        "chi",
+        "echo",
+        "eino",
+        "expert",
+        "fiber",
+        "gin",
+        "go",
+        "go-zero",
+        "goframe",
+        "golang",
+        "harnessing",
+        "hertz",
+        "kratos",
+        "quality",
+        "requirements",
+        "review",
+        "reviewer",
+        "standard"
+      ],
+      "requires": [],
+      "priority": 85,
+      "chars": 7786,
+      "path": "skills-rendered/go/expert-reviewer/SKILL.md",
+      "template": "skill-templates/go/expert-reviewer/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "gin",
+        "buildTool": "go"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "handoff-golang",
+      "name": "handoff-golang",
+      "description": "将当前对话的上下文压缩成交接文档，用于在另一个对话中无缝续接工作。",
+      "language": "go",
+      "frameworks": [
+        "gin",
+        "go-zero",
+        "kratos",
+        "hertz",
+        "fiber",
+        "echo",
+        "chi",
+        "beego",
+        "goframe",
+        "eino"
+      ],
+      "stage": "handoff",
+      "stageLabel": "上下文交接",
+      "tags": [
+        "beego",
+        "chi",
+        "context",
+        "echo",
+        "eino",
+        "fiber",
+        "gin",
+        "go",
+        "go-zero",
+        "goframe",
+        "golang",
+        "handoff",
+        "hertz",
+        "knowledge",
+        "kratos"
+      ],
+      "requires": [],
+      "priority": 50,
+      "chars": 2801,
+      "path": "skills-rendered/go/handoff/SKILL.md",
+      "template": "skill-templates/go/handoff/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "gin",
+        "buildTool": "go"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "harness-me-golang",
+      "name": "harness-me-golang",
+      "description": "一场\"灵魂拷问\"式的对话，来帮你打磨一个Go需求、方案或设计。一次只问一个问题。",
+      "language": "go",
+      "frameworks": [
+        "gin",
+        "go-zero",
+        "kratos",
+        "hertz",
+        "fiber",
+        "echo",
+        "chi",
+        "beego",
+        "goframe",
+        "eino"
+      ],
+      "stage": "analyzing",
+      "stageLabel": "① 需求打磨",
+      "tags": [
+        "beego",
+        "chi",
+        "echo",
+        "eino",
+        "fiber",
+        "gin",
+        "go",
+        "go-zero",
+        "goframe",
+        "golang",
+        "harness",
+        "harnessing",
+        "hertz",
+        "kratos",
+        "me",
+        "requirements"
+      ],
+      "requires": [],
+      "priority": 99,
+      "chars": 342,
+      "path": "skills-rendered/go/harness-me/SKILL.md",
+      "template": "skill-templates/go/harness-me/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "gin",
+        "buildTool": "go"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "harnessing-golang",
+      "name": "harnessing-golang",
+      "description": "需求拷问引擎。使用场景：当用户要求\"帮我理清需求\"、\"分析这个方案\"、\"这个设计有没有漏洞\"、\"帮我打磨一下\"，或者 /harness-me-golang 被调用时。",
+      "language": "go",
+      "frameworks": [
+        "gin",
+        "go-zero",
+        "kratos",
+        "hertz",
+        "fiber",
+        "echo",
+        "chi",
+        "beego",
+        "goframe",
+        "eino"
+      ],
+      "stage": "analyzing",
+      "stageLabel": "① 需求分析",
+      "tags": [
+        "beego",
+        "chi",
+        "echo",
+        "eino",
+        "fiber",
+        "gin",
+        "go",
+        "go-zero",
+        "goframe",
+        "golang",
+        "harnessing",
+        "hertz",
+        "kratos",
+        "requirements"
+      ],
+      "requires": [],
+      "priority": 100,
+      "chars": 2038,
+      "path": "skills-rendered/go/harnessing/SKILL.md",
+      "template": "skill-templates/go/harnessing/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "gin",
+        "buildTool": "go"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "unit-test-ci-golang",
+      "name": "unit-test-ci-golang",
+      "description": "机械化执行全量质量门禁——静态分析、竞态检测、架构约束、全量测试、安全扫描",
+      "language": "go",
+      "frameworks": [
+        "gin",
+        "go-zero",
+        "kratos",
+        "hertz",
+        "fiber",
+        "echo",
+        "chi",
+        "beego",
+        "goframe",
+        "eino"
+      ],
+      "stage": "ci",
+      "stageLabel": "⑤ CI 与质量门禁",
+      "tags": [
+        "architecture",
+        "beego",
+        "chi",
+        "ci",
+        "coverage",
+        "echo",
+        "eino",
+        "fiber",
+        "gate",
+        "gin",
+        "go",
+        "go-zero",
+        "goframe",
+        "golang",
+        "hertz",
+        "kratos",
+        "quality",
+        "security",
+        "test",
+        "testing",
+        "unit"
+      ],
+      "requires": [],
+      "priority": 80,
+      "chars": 3570,
+      "path": "skills-rendered/go/unit-test-ci/SKILL.md",
+      "template": "skill-templates/go/unit-test-ci/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "gin",
+        "buildTool": "go"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "unit-test-write-golang",
+      "name": "unit-test-write-golang",
+      "description": "核验 ② 的核心测试并补齐 Go 边界/降级/回归，核心逻辑覆盖率 ≥80%",
+      "language": "go",
+      "frameworks": [
+        "gin",
+        "go-zero",
+        "kratos",
+        "hertz",
+        "fiber",
+        "echo",
+        "chi",
+        "beego",
+        "goframe",
+        "eino"
+      ],
+      "stage": "testing",
+      "stageLabel": "③ 单元测试编写",
+      "tags": [
+        "beego",
+        "chi",
+        "coverage",
+        "echo",
+        "eino",
+        "fiber",
+        "gin",
+        "go",
+        "go-zero",
+        "goframe",
+        "golang",
+        "hertz",
+        "kratos",
+        "test",
+        "testing",
+        "unit",
+        "write"
+      ],
+      "requires": [],
+      "priority": 90,
+      "chars": 3451,
+      "path": "skills-rendered/go/unit-test-write/SKILL.md",
+      "template": "skill-templates/go/unit-test-write/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "gin",
+        "buildTool": "go"
+      }
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-1",
+      "name": "SDD-TDD模式",
+      "description": "SDD-TDD 模式规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1332,
+      "path": "skills-rendered/go/_rules/SDD-TDD模式.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-2",
+      "name": "变更定位规则",
+      "description": "变更定位规则（Change Selection Rule）",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1133,
+      "path": "skills-rendered/go/_rules/变更定位规则.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-3",
+      "name": "开发流程规范",
+      "description": "开发流程规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 9121,
+      "path": "skills-rendered/go/_rules/开发流程规范.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-4",
+      "name": "数据库命名规范",
+      "description": "数据库命名规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1653,
+      "path": "skills-rendered/go/_rules/数据库命名规范.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-5",
+      "name": "知识库治理规则",
+      "description": "知识库治理规则",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1366,
+      "path": "skills-rendered/go/_rules/知识库治理规则.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-6",
+      "name": "运行时可靠性",
+      "description": "运行时可靠性规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1225,
+      "path": "skills-rendered/go/_rules/运行时可靠性.md"
+    },
+    {
+      "kind": "rule",
+      "id": "go-rule-1",
+      "name": "ORM与库表映射",
+      "description": "ORM 与库表映射（Go）",
+      "language": "go",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "go"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 238,
+      "path": "skills-rendered/go/_rules/ORM与库表映射.md"
+    },
+    {
+      "kind": "rule",
+      "id": "go-rule-2",
+      "name": "工程结构",
+      "description": "工程结构规范",
+      "language": "go",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "go"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 3236,
+      "path": "skills-rendered/go/_rules/工程结构.md"
+    },
+    {
+      "kind": "rule",
+      "id": "go-rule-3",
+      "name": "编码规范",
+      "description": "编码规范",
+      "language": "go",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "go"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 4066,
+      "path": "skills-rendered/go/_rules/编码规范.md"
+    },
+    {
+      "kind": "skill",
+      "id": "arch-review-rust",
+      "name": "arch-review-rust",
+      "description": "扫描代码库，发现架构摩擦点，生成可视化报告，逐一打磨改进方案。",
+      "language": "rust",
+      "frameworks": [
+        "axum",
+        "actix-web",
+        "rocket",
+        "warp",
+        "tonic"
+      ],
+      "stage": "arch-review",
+      "stageLabel": "架构体检",
+      "tags": [
+        "actix-web",
+        "arch",
+        "architecture",
+        "axum",
+        "harnessing",
+        "quality",
+        "requirements",
+        "review",
+        "rocket",
+        "rust",
+        "tonic",
+        "warp"
+      ],
+      "requires": [],
+      "priority": 55,
+      "chars": 1333,
+      "path": "skills-rendered/rust/arch-review/SKILL.md",
+      "template": "skill-templates/rust/arch-review/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "axum",
+        "buildTool": "cargo"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "coding-skill-rust",
+      "name": "coding-skill-rust",
+      "description": "按已确认的需求卡与编码规范，小步实现可编译的 Rust 代码",
+      "language": "rust",
+      "frameworks": [
+        "axum",
+        "actix-web",
+        "rocket",
+        "warp",
+        "tonic"
+      ],
+      "stage": "coding",
+      "stageLabel": "② 编码实现",
+      "tags": [
+        "actix-web",
+        "axum",
+        "coding",
+        "harnessing",
+        "implementation",
+        "requirements",
+        "rocket",
+        "rust",
+        "skill",
+        "standard",
+        "tonic",
+        "warp"
+      ],
+      "requires": [],
+      "priority": 95,
+      "chars": 9210,
+      "path": "skills-rendered/rust/coding-skill/SKILL.md",
+      "template": "skill-templates/rust/coding-skill/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "axum",
+        "buildTool": "cargo"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "deploy-verify-rust",
+      "name": "deploy-verify-rust",
+      "description": "部署后冒烟、健康检查、关键链路验证，确保变更在真实环境可用且可回滚",
+      "language": "rust",
+      "frameworks": [
+        "axum",
+        "actix-web",
+        "rocket",
+        "warp",
+        "tonic"
+      ],
+      "stage": "verifying",
+      "stageLabel": "⑥ 部署验证",
+      "tags": [
+        "actix-web",
+        "axum",
+        "deploy",
+        "release",
+        "rocket",
+        "rust",
+        "tonic",
+        "verify",
+        "warp"
+      ],
+      "requires": [],
+      "priority": 75,
+      "chars": 2646,
+      "path": "skills-rendered/rust/deploy-verify/SKILL.md",
+      "template": "skill-templates/rust/deploy-verify/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "axum",
+        "buildTool": "cargo"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "diagnosing-bugs-rust",
+      "name": "diagnosing-bugs-rust",
+      "description": "严谨的 Bug 诊断流程——先建立稳定复现的反馈循环，再分析根因。适用于当用户报告\"这个出错/崩溃/性能慢\"时。",
+      "language": "rust",
+      "frameworks": [
+        "axum",
+        "actix-web",
+        "rocket",
+        "warp",
+        "tonic"
+      ],
+      "stage": "diagnosing",
+      "stageLabel": "Bug 诊断",
+      "tags": [
+        "actix-web",
+        "axum",
+        "bugs",
+        "debugging",
+        "diagnosing",
+        "diagnosis",
+        "performance",
+        "rocket",
+        "rust",
+        "tonic",
+        "warp"
+      ],
+      "requires": [],
+      "priority": 55,
+      "chars": 2638,
+      "path": "skills-rendered/rust/diagnosing-bugs/SKILL.md",
+      "template": "skill-templates/rust/diagnosing-bugs/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "axum",
+        "buildTool": "cargo"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "expert-reviewer-rust",
+      "name": "expert-reviewer-rust",
+      "description": "双轴并行代码审查（Spec 需求匹配 + Standards 规范合规），0 个严重问题方可放行",
+      "language": "rust",
+      "frameworks": [
+        "axum",
+        "actix-web",
+        "rocket",
+        "warp",
+        "tonic"
+      ],
+      "stage": "reviewing",
+      "stageLabel": "④ 专家评审",
+      "tags": [
+        "actix-web",
+        "axum",
+        "expert",
+        "harnessing",
+        "quality",
+        "requirements",
+        "review",
+        "reviewer",
+        "rocket",
+        "rust",
+        "standard",
+        "tonic",
+        "warp"
+      ],
+      "requires": [],
+      "priority": 85,
+      "chars": 7767,
+      "path": "skills-rendered/rust/expert-reviewer/SKILL.md",
+      "template": "skill-templates/rust/expert-reviewer/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "axum",
+        "buildTool": "cargo"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "handoff-rust",
+      "name": "handoff-rust",
+      "description": "将当前对话的上下文压缩成交接文档，用于在另一个对话中无缝续接工作。",
+      "language": "rust",
+      "frameworks": [
+        "axum",
+        "actix-web",
+        "rocket",
+        "warp",
+        "tonic"
+      ],
+      "stage": "handoff",
+      "stageLabel": "上下文交接",
+      "tags": [
+        "actix-web",
+        "axum",
+        "context",
+        "handoff",
+        "knowledge",
+        "rocket",
+        "rust",
+        "tonic",
+        "warp"
+      ],
+      "requires": [],
+      "priority": 50,
+      "chars": 2798,
+      "path": "skills-rendered/rust/handoff/SKILL.md",
+      "template": "skill-templates/rust/handoff/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "axum",
+        "buildTool": "cargo"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "harness-me-rust",
+      "name": "harness-me-rust",
+      "description": "一场\"灵魂拷问\"式的对话，来帮你打磨一个Rust需求、方案或设计。一次只问一个问题。",
+      "language": "rust",
+      "frameworks": [
+        "axum",
+        "actix-web",
+        "rocket",
+        "warp",
+        "tonic"
+      ],
+      "stage": "analyzing",
+      "stageLabel": "① 需求打磨",
+      "tags": [
+        "actix-web",
+        "axum",
+        "harness",
+        "harnessing",
+        "me",
+        "requirements",
+        "rocket",
+        "rust",
+        "tonic",
+        "warp"
+      ],
+      "requires": [],
+      "priority": 99,
+      "chars": 312,
+      "path": "skills-rendered/rust/harness-me/SKILL.md",
+      "template": "skill-templates/rust/harness-me/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "axum",
+        "buildTool": "cargo"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "harnessing-rust",
+      "name": "harnessing-rust",
+      "description": "需求拷问引擎。使用场景：当用户要求\"帮我理清需求\"、\"分析这个方案\"、\"这个设计有没有漏洞\"、\"帮我打磨一下\"，或者 /harness-me-rust 被调用时。",
+      "language": "rust",
+      "frameworks": [
+        "axum",
+        "actix-web",
+        "rocket",
+        "warp",
+        "tonic"
+      ],
+      "stage": "analyzing",
+      "stageLabel": "① 需求分析",
+      "tags": [
+        "actix-web",
+        "axum",
+        "harnessing",
+        "requirements",
+        "rocket",
+        "rust",
+        "tonic",
+        "warp"
+      ],
+      "requires": [],
+      "priority": 100,
+      "chars": 2006,
+      "path": "skills-rendered/rust/harnessing/SKILL.md",
+      "template": "skill-templates/rust/harnessing/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "axum",
+        "buildTool": "cargo"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "unit-test-ci-rust",
+      "name": "unit-test-ci-rust",
+      "description": "机械化执行全量质量门禁——静态分析、竞态检测、架构约束、全量测试、安全扫描",
+      "language": "rust",
+      "frameworks": [
+        "axum",
+        "actix-web",
+        "rocket",
+        "warp",
+        "tonic"
+      ],
+      "stage": "ci",
+      "stageLabel": "⑤ CI 与质量门禁",
+      "tags": [
+        "actix-web",
+        "architecture",
+        "axum",
+        "ci",
+        "coverage",
+        "gate",
+        "quality",
+        "rocket",
+        "rust",
+        "security",
+        "test",
+        "testing",
+        "tonic",
+        "unit",
+        "warp"
+      ],
+      "requires": [],
+      "priority": 80,
+      "chars": 3561,
+      "path": "skills-rendered/rust/unit-test-ci/SKILL.md",
+      "template": "skill-templates/rust/unit-test-ci/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "axum",
+        "buildTool": "cargo"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "unit-test-write-rust",
+      "name": "unit-test-write-rust",
+      "description": "核验 ② 的核心测试并补齐 Rust 边界/降级/回归，核心逻辑覆盖率 ≥80%",
+      "language": "rust",
+      "frameworks": [
+        "axum",
+        "actix-web",
+        "rocket",
+        "warp",
+        "tonic"
+      ],
+      "stage": "testing",
+      "stageLabel": "③ 单元测试编写",
+      "tags": [
+        "actix-web",
+        "axum",
+        "coverage",
+        "rocket",
+        "rust",
+        "test",
+        "testing",
+        "tonic",
+        "unit",
+        "warp",
+        "write"
+      ],
+      "requires": [],
+      "priority": 90,
+      "chars": 3484,
+      "path": "skills-rendered/rust/unit-test-write/SKILL.md",
+      "template": "skill-templates/rust/unit-test-write/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "axum",
+        "buildTool": "cargo"
+      }
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-1",
+      "name": "SDD-TDD模式",
+      "description": "SDD-TDD 模式规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1332,
+      "path": "skills-rendered/rust/_rules/SDD-TDD模式.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-2",
+      "name": "变更定位规则",
+      "description": "变更定位规则（Change Selection Rule）",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1133,
+      "path": "skills-rendered/rust/_rules/变更定位规则.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-3",
+      "name": "开发流程规范",
+      "description": "开发流程规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 9121,
+      "path": "skills-rendered/rust/_rules/开发流程规范.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-4",
+      "name": "数据库命名规范",
+      "description": "数据库命名规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1653,
+      "path": "skills-rendered/rust/_rules/数据库命名规范.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-5",
+      "name": "知识库治理规则",
+      "description": "知识库治理规则",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1366,
+      "path": "skills-rendered/rust/_rules/知识库治理规则.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-6",
+      "name": "运行时可靠性",
+      "description": "运行时可靠性规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1225,
+      "path": "skills-rendered/rust/_rules/运行时可靠性.md"
+    },
+    {
+      "kind": "rule",
+      "id": "rust-rule-1",
+      "name": "ORM与库表映射",
+      "description": "ORM 与库表映射（Rust）",
+      "language": "rust",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "rust"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 200,
+      "path": "skills-rendered/rust/_rules/ORM与库表映射.md"
+    },
+    {
+      "kind": "rule",
+      "id": "rust-rule-2",
+      "name": "工程结构",
+      "description": "工程结构规范",
+      "language": "rust",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "rust"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 2088,
+      "path": "skills-rendered/rust/_rules/工程结构.md"
+    },
+    {
+      "kind": "rule",
+      "id": "rust-rule-3",
+      "name": "编码规范",
+      "description": "编码规范",
+      "language": "rust",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "rust"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 4601,
+      "path": "skills-rendered/rust/_rules/编码规范.md"
+    },
+    {
+      "kind": "skill",
+      "id": "arch-review-front",
+      "name": "arch-review-front",
+      "description": "扫描代码库，发现架构摩擦点，生成可视化报告，逐一打磨改进方案。",
+      "language": "frontend",
+      "frameworks": [
+        "next",
+        "nuxt",
+        "angular",
+        "vue-vite",
+        "react-vite",
+        "vue",
+        "react",
+        "svelte",
+        "vite"
+      ],
+      "stage": "arch-review",
+      "stageLabel": "架构体检",
+      "tags": [
+        "angular",
+        "arch",
+        "architecture",
+        "front",
+        "frontend",
+        "harnessing",
+        "next",
+        "nuxt",
+        "quality",
+        "react",
+        "react-vite",
+        "requirements",
+        "review",
+        "svelte",
+        "vite",
+        "vue",
+        "vue-vite"
+      ],
+      "requires": [],
+      "priority": 55,
+      "chars": 1384,
+      "path": "skills-rendered/frontend/arch-review/SKILL.md",
+      "template": "skill-templates/frontend/arch-review/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "next",
+        "buildTool": "npm"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "coding-skill-front",
+      "name": "coding-skill-front",
+      "description": "按已确认的需求卡与编码规范，小步实现可编译的 Frontend 代码",
+      "language": "frontend",
+      "frameworks": [
+        "next",
+        "nuxt",
+        "angular",
+        "vue-vite",
+        "react-vite",
+        "vue",
+        "react",
+        "svelte",
+        "vite"
+      ],
+      "stage": "coding",
+      "stageLabel": "② 编码实现",
+      "tags": [
+        "angular",
+        "coding",
+        "front",
+        "frontend",
+        "harnessing",
+        "implementation",
+        "next",
+        "nuxt",
+        "react",
+        "react-vite",
+        "requirements",
+        "skill",
+        "standard",
+        "svelte",
+        "vite",
+        "vue",
+        "vue-vite"
+      ],
+      "requires": [],
+      "priority": 95,
+      "chars": 9239,
+      "path": "skills-rendered/frontend/coding-skill/SKILL.md",
+      "template": "skill-templates/frontend/coding-skill/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "next",
+        "buildTool": "npm"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "deploy-verify-front",
+      "name": "deploy-verify-front",
+      "description": "部署后冒烟、健康检查、关键链路验证，确保变更在真实环境可用且可回滚",
+      "language": "frontend",
+      "frameworks": [
+        "next",
+        "nuxt",
+        "angular",
+        "vue-vite",
+        "react-vite",
+        "vue",
+        "react",
+        "svelte",
+        "vite"
+      ],
+      "stage": "verifying",
+      "stageLabel": "⑥ 部署验证",
+      "tags": [
+        "angular",
+        "deploy",
+        "front",
+        "frontend",
+        "next",
+        "nuxt",
+        "react",
+        "react-vite",
+        "release",
+        "svelte",
+        "verify",
+        "vite",
+        "vue",
+        "vue-vite"
+      ],
+      "requires": [],
+      "priority": 75,
+      "chars": 2682,
+      "path": "skills-rendered/frontend/deploy-verify/SKILL.md",
+      "template": "skill-templates/frontend/deploy-verify/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "next",
+        "buildTool": "npm"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "diagnosing-bugs-front",
+      "name": "diagnosing-bugs-front",
+      "description": "严谨的 Bug 诊断流程——先建立稳定复现的反馈循环，再分析根因。适用于当用户报告\"这个出错/崩溃/性能慢\"时。",
+      "language": "frontend",
+      "frameworks": [
+        "next",
+        "nuxt",
+        "angular",
+        "vue-vite",
+        "react-vite",
+        "vue",
+        "react",
+        "svelte",
+        "vite"
+      ],
+      "stage": "diagnosing",
+      "stageLabel": "Bug 诊断",
+      "tags": [
+        "angular",
+        "bugs",
+        "debugging",
+        "diagnosing",
+        "diagnosis",
+        "front",
+        "frontend",
+        "next",
+        "nuxt",
+        "performance",
+        "react",
+        "react-vite",
+        "svelte",
+        "vite",
+        "vue",
+        "vue-vite"
+      ],
+      "requires": [],
+      "priority": 55,
+      "chars": 2689,
+      "path": "skills-rendered/frontend/diagnosing-bugs/SKILL.md",
+      "template": "skill-templates/frontend/diagnosing-bugs/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "next",
+        "buildTool": "npm"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "expert-reviewer-front",
+      "name": "expert-reviewer-front",
+      "description": "双轴并行代码审查（Spec 需求匹配 + Standards 规范合规），0 个严重问题方可放行",
+      "language": "frontend",
+      "frameworks": [
+        "next",
+        "nuxt",
+        "angular",
+        "vue-vite",
+        "react-vite",
+        "vue",
+        "react",
+        "svelte",
+        "vite"
+      ],
+      "stage": "reviewing",
+      "stageLabel": "④ 专家评审",
+      "tags": [
+        "angular",
+        "expert",
+        "front",
+        "frontend",
+        "harnessing",
+        "next",
+        "nuxt",
+        "quality",
+        "react",
+        "react-vite",
+        "requirements",
+        "review",
+        "reviewer",
+        "standard",
+        "svelte",
+        "vite",
+        "vue",
+        "vue-vite"
+      ],
+      "requires": [],
+      "priority": 85,
+      "chars": 7822,
+      "path": "skills-rendered/frontend/expert-reviewer/SKILL.md",
+      "template": "skill-templates/frontend/expert-reviewer/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "next",
+        "buildTool": "npm"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "handoff-front",
+      "name": "handoff-front",
+      "description": "将当前对话的上下文压缩成交接文档，用于在另一个对话中无缝续接工作。",
+      "language": "frontend",
+      "frameworks": [
+        "next",
+        "nuxt",
+        "angular",
+        "vue-vite",
+        "react-vite",
+        "vue",
+        "react",
+        "svelte",
+        "vite"
+      ],
+      "stage": "handoff",
+      "stageLabel": "上下文交接",
+      "tags": [
+        "angular",
+        "context",
+        "front",
+        "frontend",
+        "handoff",
+        "knowledge",
+        "next",
+        "nuxt",
+        "react",
+        "react-vite",
+        "svelte",
+        "vite",
+        "vue",
+        "vue-vite"
+      ],
+      "requires": [],
+      "priority": 50,
+      "chars": 2820,
+      "path": "skills-rendered/frontend/handoff/SKILL.md",
+      "template": "skill-templates/frontend/handoff/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "next",
+        "buildTool": "npm"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "harness-me-front",
+      "name": "harness-me-front",
+      "description": "一场\"灵魂拷问\"式的对话，来帮你打磨一个Frontend需求、方案或设计。一次只问一个问题。",
+      "language": "frontend",
+      "frameworks": [
+        "next",
+        "nuxt",
+        "angular",
+        "vue-vite",
+        "react-vite",
+        "vue",
+        "react",
+        "svelte",
+        "vite"
+      ],
+      "stage": "analyzing",
+      "stageLabel": "① 需求打磨",
+      "tags": [
+        "angular",
+        "front",
+        "frontend",
+        "harness",
+        "harnessing",
+        "me",
+        "next",
+        "nuxt",
+        "react",
+        "react-vite",
+        "requirements",
+        "svelte",
+        "vite",
+        "vue",
+        "vue-vite"
+      ],
+      "requires": [],
+      "priority": 99,
+      "chars": 359,
+      "path": "skills-rendered/frontend/harness-me/SKILL.md",
+      "template": "skill-templates/frontend/harness-me/SKILL.md",
+      "installable": false,
+      "frameworkParams": {
+        "framework": "next",
+        "buildTool": "npm"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "harnessing-front",
+      "name": "harnessing-front",
+      "description": "需求拷问引擎。使用场景：当用户要求\"帮我理清需求\"、\"分析这个方案\"、\"这个设计有没有漏洞\"、\"帮我打磨一下\"，或者 /harness-me-front 被调用时。",
+      "language": "frontend",
+      "frameworks": [
+        "next",
+        "nuxt",
+        "angular",
+        "vue-vite",
+        "react-vite",
+        "vue",
+        "react",
+        "svelte",
+        "vite"
+      ],
+      "stage": "analyzing",
+      "stageLabel": "① 需求分析",
+      "tags": [
+        "angular",
+        "front",
+        "frontend",
+        "harnessing",
+        "next",
+        "nuxt",
+        "react",
+        "react-vite",
+        "requirements",
+        "svelte",
+        "vite",
+        "vue",
+        "vue-vite"
+      ],
+      "requires": [],
+      "priority": 100,
+      "chars": 2049,
+      "path": "skills-rendered/frontend/harnessing/SKILL.md",
+      "template": "skill-templates/frontend/harnessing/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "next",
+        "buildTool": "npm"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "unit-test-ci-front",
+      "name": "unit-test-ci-front",
+      "description": "机械化执行全量质量门禁——静态分析、竞态检测、架构约束、全量测试、安全扫描",
+      "language": "frontend",
+      "frameworks": [
+        "next",
+        "nuxt",
+        "angular",
+        "vue-vite",
+        "react-vite",
+        "vue",
+        "react",
+        "svelte",
+        "vite"
+      ],
+      "stage": "ci",
+      "stageLabel": "⑤ CI 与质量门禁",
+      "tags": [
+        "angular",
+        "architecture",
+        "ci",
+        "coverage",
+        "front",
+        "frontend",
+        "gate",
+        "next",
+        "nuxt",
+        "quality",
+        "react",
+        "react-vite",
+        "security",
+        "svelte",
+        "test",
+        "testing",
+        "unit",
+        "vite",
+        "vue",
+        "vue-vite"
+      ],
+      "requires": [],
+      "priority": 80,
+      "chars": 3609,
+      "path": "skills-rendered/frontend/unit-test-ci/SKILL.md",
+      "template": "skill-templates/frontend/unit-test-ci/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "next",
+        "buildTool": "npm"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "unit-test-write-front",
+      "name": "unit-test-write-front",
+      "description": "核验 ② 的核心测试并补齐 Frontend 边界/降级/回归，核心逻辑覆盖率 ≥80%",
+      "language": "frontend",
+      "frameworks": [
+        "next",
+        "nuxt",
+        "angular",
+        "vue-vite",
+        "react-vite",
+        "vue",
+        "react",
+        "svelte",
+        "vite"
+      ],
+      "stage": "testing",
+      "stageLabel": "③ 单元测试编写",
+      "tags": [
+        "angular",
+        "coverage",
+        "front",
+        "frontend",
+        "next",
+        "nuxt",
+        "react",
+        "react-vite",
+        "svelte",
+        "test",
+        "testing",
+        "unit",
+        "vite",
+        "vue",
+        "vue-vite",
+        "write"
+      ],
+      "requires": [],
+      "priority": 90,
+      "chars": 3493,
+      "path": "skills-rendered/frontend/unit-test-write/SKILL.md",
+      "template": "skill-templates/frontend/unit-test-write/SKILL.md",
+      "installable": true,
+      "frameworkParams": {
+        "framework": "next",
+        "buildTool": "npm"
+      }
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-1",
+      "name": "SDD-TDD模式",
+      "description": "SDD-TDD 模式规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1332,
+      "path": "skills-rendered/frontend/_rules/SDD-TDD模式.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-2",
+      "name": "变更定位规则",
+      "description": "变更定位规则（Change Selection Rule）",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1133,
+      "path": "skills-rendered/frontend/_rules/变更定位规则.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-3",
+      "name": "开发流程规范",
+      "description": "开发流程规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 9121,
+      "path": "skills-rendered/frontend/_rules/开发流程规范.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-4",
+      "name": "数据库命名规范",
+      "description": "数据库命名规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1653,
+      "path": "skills-rendered/frontend/_rules/数据库命名规范.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-5",
+      "name": "知识库治理规则",
+      "description": "知识库治理规则",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1366,
+      "path": "skills-rendered/frontend/_rules/知识库治理规则.md"
+    },
+    {
+      "kind": "rule",
+      "id": "core-rule-6",
+      "name": "运行时可靠性",
+      "description": "运行时可靠性规范",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "core"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1225,
+      "path": "skills-rendered/frontend/_rules/运行时可靠性.md"
+    },
+    {
+      "kind": "rule",
+      "id": "frontend-rule-1",
+      "name": "工程结构",
+      "description": "工程结构规范",
+      "language": "frontend",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "frontend"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 2219,
+      "path": "skills-rendered/frontend/_rules/工程结构.md"
+    },
+    {
+      "kind": "rule",
+      "id": "frontend-rule-2",
+      "name": "编码规范",
+      "description": "编码规范",
+      "language": "frontend",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "frontend"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 2709,
+      "path": "skills-rendered/frontend/_rules/编码规范.md"
+    },
+    {
+      "kind": "rule",
+      "id": "frontend-rule-3",
+      "name": "运行时可靠性",
+      "description": "运行时可靠性规范",
+      "language": "frontend",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "规则",
+      "tags": [
+        "rule",
+        "frontend"
+      ],
+      "requires": [],
+      "priority": 30,
+      "chars": 1282,
+      "path": "skills-rendered/frontend/_rules/运行时可靠性.md"
+    },
+    {
+      "kind": "skill",
+      "id": "database-migration-toolkit",
+      "name": "database-migration-toolkit",
+      "description": "数据库迁移工具封装——迁移模板、回滚脚本、数据回填辅助、兼容性检查模板",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "database",
+        "deploy",
+        "migration",
+        "release",
+        "toolkit",
+        "verify"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 2922,
+      "path": "skills-rendered/common/database-migration-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "db-encrypt-toolkit",
+      "name": "db-encrypt-toolkit",
+      "description": "数据库敏感字段加密方案生成器——支持 15+ 数据库（Oracle/PG/MySQL/SQLServer/SQLite/TiDB/CockroachDB/OceanBase/Aurora/Spanner/Hive/Trino/Snowflake/BigQuery/Redshift/国产库），自动分诊「视图+触发器+定时任务」与「协议代理」两条路线，输出验证脚本与实施清单",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装（数据库安全）",
+      "tags": [
+        "database",
+        "db",
+        "encrypt",
+        "migration",
+        "scheduler",
+        "security",
+        "toolkit"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 4946,
+      "path": "skills-rendered/common/db-encrypt-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "domain-modeling",
+      "name": "domain-modeling",
+      "description": "主动构建和维护项目的领域模型（Ubiquitous Language）。当用户要敲定领域术语、记录架构决策，或其他技能需要维护领域模型时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "domain-modeling",
+      "stageLabel": "领域语言维护",
+      "tags": [
+        "architecture",
+        "domain",
+        "modeling"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 1731,
+      "path": "skills-rendered/common/domain-modeling/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "eventbus-toolkit",
+      "name": "eventbus-toolkit",
+      "description": "事件总线工具封装——同步/异步事件、事务事件（事务提交后发）、事件追踪（发布/消费记录）、事件总线配置",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "deploy",
+        "eventbus",
+        "release",
+        "toolkit",
+        "verify"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 4328,
+      "path": "skills-rendered/common/eventbus-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "excel-toolkit",
+      "name": "excel-toolkit",
+      "description": "Excel 工具封装——模板导出（填充+样式）、大数据量分批导出（SXSSF）、导入校验（行级别错误收集）、动态列/合并单元格",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "excel",
+        "toolkit"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 4066,
+      "path": "skills-rendered/common/excel-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-api-mock",
+      "name": "harness-api-mock",
+      "description": "API Mock——按接口协议生成 mock 数据与服务，让前端/联调在后端未就绪时即可开发。当需要\"接口先定好、数据先 mock 出来\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "api",
+        "contract",
+        "harness",
+        "mock"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 2193,
+      "path": "skills-rendered/common/harness-api-mock/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-changelog",
+      "name": "harness-changelog",
+      "description": "变更日志——按语义化版本把已 done 的 change 汇总进 CHANGELOG，条目链接到 review/verify 留档。当需要\"为这次发布整理变更记录\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "changelog",
+        "deploy",
+        "harness",
+        "logging",
+        "observability",
+        "quality",
+        "release",
+        "review",
+        "verify"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 2102,
+      "path": "skills-rendered/common/harness-changelog/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-db-design",
+      "name": "harness-db-design",
+      "description": "数据库设计——从需求卡产出表结构、索引、约束与迁移设计，落盘到 wiki/数据模型.md 与迁移脚本。当新增/改动数据模型时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "database",
+        "db",
+        "design",
+        "harness",
+        "harnessing",
+        "knowledge",
+        "migration",
+        "requirements"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 3620,
+      "path": "skills-rendered/common/harness-db-design/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-e2e",
+      "name": "harness-e2e",
+      "description": "端到端测试——基于 change.md 的验收标准生成或执行 E2E 用例，覆盖跨模块/跨服务主链路。当需要验证\"整条业务流真的走通\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "coverage",
+        "e2e",
+        "harness",
+        "standard",
+        "testing"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 2137,
+      "path": "skills-rendered/common/harness-e2e/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-loop-run",
+      "name": "harness-loop-run",
+      "description": "自主收敛循环引擎——把机械收敛段（coding → testing → reviewing）烧成自主循环，从当前状态出发自动推进，直到评审通过或被 blocked。适合无人值守地把一个 change 推到可评审状态。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "loop",
+      "stageLabel": "自主收敛循环",
+      "tags": [
+        "harness",
+        "loop",
+        "quality",
+        "review",
+        "run"
+      ],
+      "requires": [],
+      "priority": 70,
+      "chars": 4197,
+      "path": "skills-rendered/common/harness-loop-run/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-quality",
+      "name": "harness-quality",
+      "description": "质量闸门与报告——跑真实 check → 对照质量目标 → 出可核对报告 → 人签字放行。含 flow→test 映射矩阵与 PRD/change 强制对账。当需要客观回答\"质量达标了吗 / 能不能放行\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "ci",
+        "gate",
+        "harness",
+        "quality"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 3366,
+      "path": "skills-rendered/common/harness-quality/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-refactor",
+      "name": "harness-refactor",
+      "description": "重构——保持外部行为不变、改善内部结构。测试保护下小步进行，每步绿了才前进。当需要\"改结构但不改行为\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "coverage",
+        "harness",
+        "refactor",
+        "testing"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 1736,
+      "path": "skills-rendered/common/harness-refactor/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-relate",
+      "name": "harness-relate",
+      "description": "变更关系链管理——维护 change 之间的六类关系（extends/depends_on/supersedes/resolves/conflicts_with/relates_to），支持 impact 影响分析。当你想知道\"改这个 change 会影响哪些别的 change\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "harness",
+        "relate"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 3129,
+      "path": "skills-rendered/common/harness-relate/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-retro",
+      "name": "harness-retro",
+      "description": "迭代复盘——读取 .harness/changes/ 历史与状态留档，聚合出阶段分布、打回率、覆盖率与技术债趋势报告。当需要\"这个迭代做得怎么样\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "coverage",
+        "harness",
+        "metrics",
+        "retro",
+        "testing"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 3011,
+      "path": "skills-rendered/common/harness-retro/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-ship",
+      "name": "harness-ship",
+      "description": "发布工作流——跑测试 → bump VERSION → 更新 CHANGELOG → 打 tag → 触发 CI/CD，全程可追溯、不可逆操作留人确认。当需要\"正式发布一版\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "changelog",
+        "ci",
+        "coverage",
+        "deploy",
+        "gate",
+        "harness",
+        "quality",
+        "release",
+        "ship",
+        "testing",
+        "verify"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 2824,
+      "path": "skills-rendered/common/harness-ship/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-standard",
+      "name": "harness-standard",
+      "description": "规范库管理——维护 .harness/rules/ 规范文件的生命周期（新增/修订/归档/索引），重大约束调整需人类审批。当需要\"改一条团队规范\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "harness",
+        "standard"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 1806,
+      "path": "skills-rendered/common/harness-standard/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "harness-status",
+      "name": "harness-status",
+      "description": "项目变更状态总览——扫描 .harness/changes/*/change.md，输出全项目 PDLC 进度、阶段分布与待办建议。当你想知道\"现在做到哪了 / 还有哪些变更卡着\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "status",
+      "stageLabel": "变更状态总览",
+      "tags": [
+        "harness",
+        "status"
+      ],
+      "requires": [],
+      "priority": 60,
+      "chars": 2018,
+      "path": "skills-rendered/common/harness-status/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "http-client-toolkit",
+      "name": "http-client-toolkit",
+      "description": "HTTP 客户端工具封装——连接池管理、超时三件套、重试（指数退避）、熔断降级、负载均衡、traceId 透传",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "client",
+        "http",
+        "logging",
+        "observability",
+        "toolkit"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 4384,
+      "path": "skills-rendered/common/http-client-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "human-review-guide",
+      "name": "human-review-guide",
+      "description": "给人看的意图级审查清单——在 expert-reviewer 写出 review.md 之后，引导人检查跨模块、边界、安全和需求意图。风格差异不挡放行。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "human-review",
+      "stageLabel": "意图级人工审查",
+      "tags": [
+        "guide",
+        "harnessing",
+        "human",
+        "quality",
+        "requirements",
+        "review",
+        "security"
+      ],
+      "requires": [],
+      "priority": 84,
+      "chars": 1325,
+      "path": "skills-rendered/common/human-review-guide/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "impact-analysis",
+      "name": "impact-analysis",
+      "description": "开工前影响面扫描——列出本次改动必须同步修改的调用点、配置、测试夹具和文档，以及发现但不碰的范围外项。作为 tech-design 的步骤 0，也可单独调用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "impact",
+      "stageLabel": "编码前影响面",
+      "tags": [
+        "analysis",
+        "coverage",
+        "impact",
+        "knowledge",
+        "testing"
+      ],
+      "requires": [],
+      "priority": 98,
+      "chars": 1496,
+      "path": "skills-rendered/common/impact-analysis/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "k8s-release-toolkit",
+      "name": "k8s-release-toolkit",
+      "description": "K8s 发布工具封装——Deployment 模板、HPA 配置、探针模板、灰度发布策略、回滚检查脚本",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "deploy",
+        "k8s",
+        "kubernetes",
+        "release",
+        "toolkit",
+        "verify"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 3556,
+      "path": "skills-rendered/common/k8s-release-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "kafka-toolkit",
+      "name": "kafka-toolkit",
+      "description": "Kafka 工具封装——消费者封装（幂等消费/重试/DLQ）、生产者封装（确认/重试）、监控指标",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "kafka",
+        "logging",
+        "messaging",
+        "observability",
+        "scheduler",
+        "toolkit"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 3766,
+      "path": "skills-rendered/common/kafka-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "knowledge-aging",
+      "name": "knowledge-aging",
+      "description": "知识老化扫描——检查 wiki/tech 的 TTL、置信度，以及注入知识是否与代码不符。与 knowledge-health 分开：后者只做静态健康检查。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "aging",
+        "knowledge"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 1368,
+      "path": "skills-rendered/common/knowledge-aging/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "knowledge-health",
+      "name": "knowledge-health",
+      "description": "知识健康检查——扫描 .harness/wiki/ 与 .harness/tech/，检测重复主题、冲突 status、失效相对链接、无来源结论，产出修复清单。当需要\"知识库体检\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "git",
+        "health",
+        "knowledge",
+        "merge-conflict"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 1620,
+      "path": "skills-rendered/common/knowledge-health/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "legacy-bootstrap",
+      "name": "legacy-bootstrap",
+      "description": "老系统冷启动——把存量代码库与散落资料接入 Harness，通过 Git submodule 关联 src/、raw/ 挂载原始材料、清洗 SKILL 抽取结构化知识、采访稿补齐人脑知识。当需要\"把老项目接入 AI 驱动研发体系\"时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "bootstrap",
+        "knowledge",
+        "legacy"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 1770,
+      "path": "skills-rendered/common/legacy-bootstrap/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "logging-toolkit",
+      "name": "logging-toolkit",
+      "description": "日志工具封装——MDC traceId 自动注入、日志脱敏（配置化规则）、动态日志级别、日志文件策略、链路日志格式化",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "logging",
+        "observability",
+        "security",
+        "toolkit"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 4143,
+      "path": "skills-rendered/common/logging-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "onboard-newbie",
+      "name": "onboard-newbie",
+      "description": "新人上手——按 CONTEXT、owner、规则和一条最小需求带人走完流水线，产出《我的理解》。知识内容仍在 wiki，本技能只带流程。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "harnessing",
+        "knowledge",
+        "newbie",
+        "onboard",
+        "requirements"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 960,
+      "path": "skills-rendered/common/onboard-newbie/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "oss-toolkit",
+      "name": "oss-toolkit",
+      "description": "对象存储工具封装——统一接口（上传/下载/删除/预签名URL）、分片上传/断点续传、图片处理、CDN 刷新",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "oss",
+        "storage",
+        "toolkit"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 4051,
+      "path": "skills-rendered/common/oss-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "performance-toolkit",
+      "name": "performance-toolkit",
+      "description": "性能诊断工具封装——诊断脚本、火焰图分析、GC 分析、慢 SQL 分析、线程 dump 分析模板",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "database",
+        "debugging",
+        "diagnosis",
+        "migration",
+        "performance",
+        "toolkit"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 3376,
+      "path": "skills-rendered/common/performance-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "redis-cache-wrapper",
+      "name": "redis-cache-wrapper",
+      "description": "多级缓存封装——穿透/击穿/雪崩防护、分布式锁、本地缓存 + Redis 双级缓存",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "cache",
+        "redis",
+        "wrapper"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 3000,
+      "path": "skills-rendered/common/redis-cache-wrapper/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "repo-discovery",
+      "name": "repo-discovery",
+      "description": "仓库匹配——用 .harness/repo-map.yaml 的仓库指纹，判断一条需求该进哪个仓库和模块。多仓索引仍归平台。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "discovery",
+        "harnessing",
+        "repo",
+        "requirements"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 992,
+      "path": "skills-rendered/common/repo-discovery/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "research",
+      "name": "research",
+      "description": "对高信任一手来源调研问题，结果作为 Markdown 文件落进仓库。当用户要调研主题、收集文档或 API 事实、把阅读工作委派给后台 agent 时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "research",
+      "stageLabel": "外部事实查证",
+      "tags": [
+        "knowledge",
+        "research"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 849,
+      "path": "skills-rendered/common/research/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "resolving-merge-conflicts",
+      "name": "resolving-merge-conflicts",
+      "description": "解决进行中的 git merge/rebase 冲突。当需要解决未完成的合并/变基冲突时使用。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "general",
+      "stageLabel": "通用",
+      "tags": [
+        "conflicts",
+        "git",
+        "merge",
+        "merge-conflict",
+        "resolving"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 855,
+      "path": "skills-rendered/common/resolving-merge-conflicts/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "rocketmq-toolkit",
+      "name": "rocketmq-toolkit",
+      "description": "RocketMQ 工具封装——事务消息（半消息+反查）、顺序消息、延迟消息、重试/DLQ、生产者/消费者封装",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "messaging",
+        "rocketmq",
+        "toolkit"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 4565,
+      "path": "skills-rendered/common/rocketmq-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "scheduler-toolkit",
+      "name": "scheduler-toolkit",
+      "description": "分布式调度工具封装——分布式锁调度、任务幂等、失败重试、执行记录、手动触发/暂停/恢复",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "scheduler",
+        "toolkit"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 4461,
+      "path": "skills-rendered/common/scheduler-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "security-toolkit",
+      "name": "security-toolkit",
+      "description": "安全工具封装——脱敏/加密工具、输入校验框架、鉴权模板、日志脱敏、安全配置",
+      "language": "common",
+      "frameworks": [],
+      "stage": "custom",
+      "stageLabel": "组件封装",
+      "tags": [
+        "logging",
+        "observability",
+        "security",
+        "toolkit"
+      ],
+      "requires": [],
+      "priority": 40,
+      "chars": 4071,
+      "path": "skills-rendered/common/security-toolkit/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    },
+    {
+      "kind": "skill",
+      "id": "tech-design",
+      "name": "tech-design",
+      "description": "技术方案施工图——先跑 impact-analysis，再按五条纪律写出 solution.md。待确认问题收完、方案确认后，才允许进入 coding-skill。",
+      "language": "common",
+      "frameworks": [],
+      "stage": "design",
+      "stageLabel": "技术方案",
+      "tags": [
+        "design",
+        "tech"
+      ],
+      "requires": [],
+      "priority": 97,
+      "chars": 1724,
+      "path": "skills-rendered/common/tech-design/SKILL.md",
+      "template": null,
+      "installable": true,
+      "frameworkParams": null
+    }
+  ],
+  "stats": {
+    "total": 136,
+    "skills": 91,
+    "rules": 45,
+    "commonSkills": 37
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "language": "go",
+  "langTag": "-golang",
+  "displayName": "Go",
+  "skillPack": "harness-golang",
+  "common": {
+    "LANGUAGE": "Go",
+    "LANGUAGE_DESC": "Go、Gin、高性能 HTTP 框架",
+    "LANGUAGE_RUNTIME": "Go 1.22+",
+    "FRAMEWORK_VER": "Gin 1.10+",
+    "BUILD_TOOL": "go mod",
+    "TEST_FRAMEWORK": "testing + testify",
+    "COV_TOOL": "go tool cover (核心逻辑 ≥80%)",
+    "LINT_TOOL": "golangci-lint",
+    "ARCH_TEST_TOOL": "go-arch-lint",
+    "DB_ACCESS": "GORM / sqlx",
+    "LANG_TAG": "-golang",
+    "HARNESS_ME_NAME": "harness-me-golang",
+    "HARNESSING_CMD": "harnessing-golang",
+    "ARCH_REVIEW_CMD": "arch-review",
+    "BUILD_CMD": "go build ./...",
+    "TEST_CMD": "go test ./...",
+    "LINT_CMD": "golangci-lint run",
+    "DEV_CMD": "go run .",
+    "DOCSTYLE": "GoDoc",
+    "FILE_LIMIT": "600",
+    "ARCH_LAYER": "依赖方向 `handler → service → repository`，禁止反向依赖",
+    "TEST_NAMING": "TestXxx_WhenY",
+    "MOCK_LIB": "testify/mock",
+    "COV_CMD": "go test -cover ./...",
+    "DEBUG_TOOL": "delve (`dlv debug`)",
+    "ARCH_TEST_CMD": "",
+    "SECURITY_CMD": "gosec ./...",
+    "INTEGRATION_CMD": "go test -tags=integration ./...",
+    "RUN_CMD": "go run .",
+    "HEALTH_CHECK_CMD": "curl -fsS http://localhost:8080/healthz",
+    "HEALTH_ENDPOINT": "/healthz",
+    "METRICS_ENDPOINT": "/metrics",
+    "METRICS_CHECK_CMD": "curl -fsS http://localhost:8080/metrics",
+    "VET_CMD": "go vet ./...",
+    "DEP_CMD": "go mod tidy",
+    "ORM_TOOL": "GORM",
+    "TYPE_CHECK_TOOL": "go vet（编译期类型检查）",
+    "TYPE_CHECK_CMD": "go vet ./...",
+    "ASSERT_LIB": "testify",
+    "RACE_DETECT_ARG": "-race",
+    "FORMAT_TOOL": "gofmt",
+    "FORMAT_CHECK_CMD": "gofmt -l .",
+    "COV_THRESHOLD": "80",
+    "DEP_RUNNERS": "go",
+    "DEP_TOOLS": "lint|golangci-lint|go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest\nvet|staticcheck|go install honnef.co/go/tools/cmd/staticcheck@latest",
+    "DEP_PROJECT": "",
+    "FRAMEWORK_NAME": "Gin",
+    "SRC_EXT": "go"
+  },
+  "frameworks": {
+    "gin": {
+      "displayName": "Gin",
+      "params": {}
+    },
+    "go-zero": {
+      "displayName": "go-zero",
+      "params": {
+        "LANGUAGE_DESC": "Go、go-zero、微服务框架",
+        "FRAMEWORK_VER": "go-zero 1.6+",
+        "ARCH_LAYER": "依赖方向 `handler → logic → model`",
+        "DEV_CMD": "go run .",
+        "HEALTH_ENDPOINT": "/healthz"
+      }
+    },
+    "kratos": {
+      "displayName": "Kratos",
+      "params": {
+        "LANGUAGE_DESC": "Go、Kratos、微服务框架",
+        "FRAMEWORK_VER": "Kratos 2.x",
+        "ARCH_LAYER": "依赖方向 `api → internal/biz → internal/data`",
+        "DEV_CMD": "go run ./cmd/server"
+      }
+    },
+    "hertz": {
+      "displayName": "Hertz",
+      "params": {
+        "LANGUAGE_DESC": "Go、Hertz、高性能 HTTP 框架",
+        "FRAMEWORK_VER": "Hertz 0.9+",
+        "DEV_CMD": "go run ."
+      }
+    },
+    "fiber": {
+      "displayName": "Fiber",
+      "params": {
+        "LANGUAGE_DESC": "Go、Fiber、Express 风格 HTTP 框架",
+        "FRAMEWORK_VER": "Fiber 2.x",
+        "DEV_CMD": "go run ."
+      }
+    },
+    "echo": {
+      "displayName": "Echo",
+      "params": {
+        "LANGUAGE_DESC": "Go、Echo、轻量 HTTP 框架",
+        "FRAMEWORK_VER": "Echo 4.x",
+        "DEV_CMD": "go run ."
+      }
+    },
+    "chi": {
+      "displayName": "Chi",
+      "params": {
+        "LANGUAGE_DESC": "Go、Chi、标准库风格路由",
+        "FRAMEWORK_VER": "Chi 5.x",
+        "DEV_CMD": "go run ."
+      }
+    },
+    "beego": {
+      "displayName": "Beego",
+      "params": {
+        "LANGUAGE_DESC": "Go、Beego、全栈 MVC 框架",
+        "FRAMEWORK_VER": "Beego 2.x",
+        "ARCH_LAYER": "依赖方向 `controllers → services → models`",
+        "DEV_CMD": "go run ."
+      }
+    },
+    "goframe": {
+      "displayName": "GoFrame",
+      "params": {
+        "LANGUAGE_DESC": "Go、GoFrame、模块化全栈框架",
+        "FRAMEWORK_VER": "GoFrame 2.x",
+        "ARCH_LAYER": "依赖方向 `api → internal/controller → internal/service → internal/dao`",
+        "DEV_CMD": "go run main.go"
+      }
+    },
+    "eino": {
+      "displayName": "Eino",
+      "params": {
+        "LANGUAGE_DESC": "Go、Eino、LLM 应用编排框架",
+        "FRAMEWORK_VER": "Eino 0.x",
+        "DB_ACCESS": "—",
+        "ARCH_LAYER": "依赖方向 `graph → components → model`",
+        "DEV_CMD": "go run ."
+      }
+    },
+    "unknown": {
+      "displayName": "Go（通用）",
+      "params": {}
+    }
+  },
+  "buildTools": {
+    "go": {
+      "params": {}
+    }
+  }
+}

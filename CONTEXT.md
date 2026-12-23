@@ -30,6 +30,8 @@ tayama-harness-skills/
 │   ├── sync-version.mjs
 │   ├── fix-hook-settings.mjs
 │   └── upgrade-harness.py
+├── apps/
+│   └── harness-bot/         # 聊天宿主入口：MCP + DSH 插件，驱动同一套流水线
 ├── skills/
 │   ├── apply-harness/       # 入口技能（/apply-harness）
 │   ├── install-skill/       # 技能注册（/install-skill）
@@ -61,6 +63,8 @@ tayama-harness-skills/
 ```
 ① harnessing → impact-analysis → tech-design → ② coding-skill → ③ unit-test-write → ④ expert-reviewer → human-review-guide → ⑤ unit-test-ci → ⑥ deploy-verify
 ```
+
+聊天宿主通过 `apps/harness-bot` 接入：MCP 为主入口，DSH 插件可选。状态机仍以 `change.md` 为准；`analyzing → coding` 需要 `impact.md` 与已确认的 `solution.md`，`reviewing → ci` 需要放行的 `human-review.md`。
 
 ---
 

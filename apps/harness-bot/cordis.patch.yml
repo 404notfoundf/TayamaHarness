@@ -1,0 +1,5 @@
+# Mounts the harness-bot plugin. id is the runtime identifier; name is the
+# package name that cordis resolves to call apply(ctx).
+- insert:
+    - id: harness-bot
+      name: harness-bot

@@ -42,6 +42,8 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 
 完整步骤、会覆盖什么、找不到脚本怎么办：见 **[技能升级操作手册](docs/upgrade-harness.md)**。
 
+聊天宿主（Kettu / Cursor / OpenMausBot / DS Bot）走 **[Harness Bot](apps/harness-bot/README.md)**：MCP 为主入口，按同一套 `change.md` 状态机推进。
+
 安装完成后，在 `.harness/` 目录下已注册 30+ 个技能，通过斜杠命令驱动 6 阶段流水线：
 
 ```bash
@@ -213,6 +215,7 @@ tayama-harness-skills/
 │   ├── harness-golang/            # Golang 语言规范包（同上）
 │   ├── harness-rust/              # Rust 语言规范包（同上）
 │   └── harness-front/             # Frontend 语言规范包（同上）
+├── apps/harness-bot/              # 聊天宿主入口（MCP + DSH 插件）
 ├── CONTEXT.md                     # 项目共享上下文
 ├── CHANGELOG.md                   # 变更日志
 ├── LICENSE                        # MIT 许可证
@@ -231,8 +234,9 @@ tayama-harness-skills/
 5. **[确定性门禁层](docs/gate-layer.md)** — scripts / hooks 与 ②③⑤ 出口
 6. **[变更管理](docs/change-management.md)** — 了解变更状态机
 7. **[技能升级操作手册](docs/upgrade-harness.md)** — 已有项目如何更新技能包
-8. **语言规范** — 选择你的语言：[Java](docs/languages/java.md) / [Python](docs/languages/python.md) / [Go](docs/languages/golang.md) / [Rust](docs/languages/rust.md) / [Frontend](docs/languages/frontend.md)
-9. **各技能文档** — 在 `docs/skills/` 目录下
+8. **[Harness Bot](apps/harness-bot/README.md)** — 聊天宿主如何用 MCP 驱动同一套流水线
+9. **语言规范** — 选择你的语言：[Java](docs/languages/java.md) / [Python](docs/languages/python.md) / [Go](docs/languages/golang.md) / [Rust](docs/languages/rust.md) / [Frontend](docs/languages/frontend.md)
+10. **各技能文档** — 在 `docs/skills/` 目录下
 
 > 📖 **完整文档中心**: [docs/README.md](docs/README.md)
 >

@@ -1,0 +1,182 @@
+{
+  "language": "java",
+  "langTag": "-java",
+  "displayName": "Java",
+  "skillPack": "harness-java",
+  "common": {
+    "LANGUAGE": "Java",
+    "LANGUAGE_DESC": "Java、Spring Boot、多模块 Maven 架构",
+    "LANGUAGE_RUNTIME": "JDK 21 LTS",
+    "FRAMEWORK_VER": "Spring Boot 3.x",
+    "BUILD_TOOL": "Maven 3.9+",
+    "TEST_FRAMEWORK": "JUnit 5 + Mockito + AssertJ",
+    "COV_TOOL": "JaCoCo (核心逻辑 ≥80%)",
+    "LINT_TOOL": "Checkstyle + PMD + SpotBugs",
+    "ARCH_TEST_TOOL": "ArchUnit",
+    "DB_ACCESS": "MyBatis-Plus / JPA + Flyway",
+    "LANG_TAG": "-java",
+    "HARNESS_ME_NAME": "harness-me",
+    "HARNESSING_CMD": "harnessing",
+    "ARCH_REVIEW_CMD": "arch-review",
+    "BUILD_CMD": "mvn compile",
+    "TEST_CMD": "mvn test",
+    "LINT_CMD": "mvn checkstyle:check",
+    "DEV_CMD": "mvn spring-boot:run",
+    "DOCSTYLE": "Javadoc",
+    "FILE_LIMIT": "500",
+    "ARCH_LAYER": "模块间仅通过接口通信，依赖方向 `common ← service ← server`",
+    "TEST_NAMING": "method_should_x_when_y",
+    "MOCK_LIB": "Mockito",
+    "COV_CMD": "mvn jacoco:report",
+    "DEBUG_TOOL": "调试器 / `jdb`",
+    "ARCH_TEST_CMD": "",
+    "SECURITY_CMD": "",
+    "INTEGRATION_CMD": "",
+    "RUN_CMD": "mvn spring-boot:run",
+    "HEALTH_CHECK_CMD": "curl -fsS http://localhost:8080/actuator/health",
+    "HEALTH_ENDPOINT": "/actuator/health",
+    "METRICS_ENDPOINT": "/actuator/metrics",
+    "METRICS_CHECK_CMD": "curl -fsS http://localhost:8080/actuator/metrics",
+    "VET_CMD": "",
+    "DEP_CMD": "mvn dependency:tree",
+    "ORM_TOOL": "MyBatis-Plus / JPA",
+    "TYPE_CHECK_TOOL": "javac（编译时检查）",
+    "TYPE_CHECK_CMD": "{{BUILD_CMD}}",
+    "ASSERT_LIB": "AssertJ",
+    "RACE_DETECT_ARG": "空",
+    "FORMAT_TOOL": "Spotless",
+    "FORMAT_CHECK_CMD": "mvn spotless:check",
+    "COV_THRESHOLD": "80",
+    "DEP_RUNNERS": "mvn",
+    "DEP_TOOLS": "",
+    "DEP_PROJECT": "lint|maven-checkstyle-plugin|pom.xml|maven-checkstyle-plugin|在 <build><plugins> 添加 maven-checkstyle-plugin 并配置 configLocation\nlint|maven-pmd-plugin|pom.xml|maven-pmd-plugin|在 <build><plugins> 添加 maven-pmd-plugin\nvet|spotbugs-maven-plugin|pom.xml|spotbugs-maven-plugin|在 <build><plugins> 添加 spotbugs-maven-plugin\ncov|jacoco-maven-plugin|pom.xml|jacoco-maven-plugin|添加 jacoco-maven-plugin 并绑定 prepare-agent/report\ncov|assertj-core|pom.xml|assertj-core|在 <dependencies> 添加 org.assertj:assertj-core（test scope）\nall|spring-boot-starter-actuator|pom.xml|spring-boot-starter-actuator|在 <dependencies> 添加 spring-boot-starter-actuator（供 /actuator/health）",
+    "FRAMEWORK_NAME": "Spring Boot",
+    "SRC_EXT": "java"
+  },
+  "frameworks": {
+    "spring-boot": {
+      "displayName": "Spring Boot",
+      "params": {
+        "FRAMEWORK_VER": "Spring Boot 3.x",
+        "DEV_CMD": "mvn spring-boot:run"
+      }
+    },
+    "quarkus": {
+      "displayName": "Quarkus",
+      "params": {
+        "LANGUAGE_DESC": "Java、Quarkus、GraalVM 原生可执行",
+        "FRAMEWORK_VER": "Quarkus 3.x",
+        "DB_ACCESS": "Hibernate Panache / JPA + Flyway",
+        "DEV_CMD": "mvn quarkus:dev",
+        "ARCH_LAYER": "分层 `entity → repository → service → resource`，依赖单向"
+      }
+    },
+    "micronaut": {
+      "displayName": "Micronaut",
+      "params": {
+        "LANGUAGE_DESC": "Java、Micronaut、低内存云原生框架",
+        "FRAMEWORK_VER": "Micronaut 4.x",
+        "TEST_FRAMEWORK": "JUnit 5 + Mockito",
+        "DB_ACCESS": "Micronaut Data + Flyway",
+        "DEV_CMD": "mvn mn:run",
+        "ARCH_LAYER": "分层 `domain → service → controller`，依赖单向"
+      }
+    },
+    "vertx": {
+      "displayName": "Vert.x",
+      "params": {
+        "LANGUAGE_DESC": "Java、Vert.x、响应式事件驱动框架",
+        "FRAMEWORK_VER": "Vert.x 4.x",
+        "TEST_FRAMEWORK": "JUnit 5 + Mockito + Vert.x Test",
+        "DB_ACCESS": "Vert.x JDBC/MySQL 客户端",
+        "DEV_CMD": "mvn vertx:run",
+        "ARCH_LAYER": "Verticle 间通过事件总线通信，禁止直接耦合"
+      }
+    },
+    "dropwizard": {
+      "displayName": "Dropwizard",
+      "params": {
+        "LANGUAGE_DESC": "Java、Dropwizard、轻量 REST 服务",
+        "FRAMEWORK_VER": "Dropwizard 4.x",
+        "DB_ACCESS": "JDBI / Hibernate + Flyway",
+        "DEV_CMD": "java -jar target/*.jar server config.yml",
+        "ARCH_LAYER": "分层 `domain → service → resource`，依赖单向"
+      }
+    },
+    "spring-mvc": {
+      "displayName": "Spring MVC",
+      "params": {
+        "LANGUAGE_DESC": "Java、Spring MVC、经典 Servlet 分层架构",
+        "FRAMEWORK_VER": "Spring 6.x Web MVC",
+        "DEV_CMD": "mvn tomcat7:run / 部署到外部 Servlet 容器",
+        "ARCH_LAYER": "分层 `controller → service → mapper/repository`，依赖单向",
+        "HEALTH_CHECK_CMD": "curl -fsS http://localhost:8080/actuator/health",
+        "HEALTH_ENDPOINT": "/actuator/health"
+      }
+    },
+    "dubbo": {
+      "displayName": "Dubbo",
+      "params": {
+        "LANGUAGE_DESC": "Java、Dubbo、RPC 微服务架构",
+        "FRAMEWORK_VER": "Dubbo 3.x",
+        "DB_ACCESS": "MyBatis-Plus / JPA + Flyway",
+        "DEV_CMD": "mvn spring-boot:run",
+        "ARCH_LAYER": "api 接口层 ← provider 实现层，消费方只依赖 api"
+      }
+    },
+    "spring-cloud-alibaba": {
+      "displayName": "Spring Cloud Alibaba",
+      "params": {
+        "LANGUAGE_DESC": "Java、Spring Cloud Alibaba、微服务架构",
+        "FRAMEWORK_VER": "Spring Cloud Alibaba 2023.x",
+        "DEV_CMD": "mvn spring-boot:run"
+      }
+    },
+    "spring-ai": {
+      "displayName": "Spring AI",
+      "params": {
+        "LANGUAGE_DESC": "Java、Spring AI、LLM 应用架构",
+        "FRAMEWORK_VER": "Spring AI 1.x",
+        "DEV_CMD": "mvn spring-boot:run"
+      }
+    },
+    "spring-ai-alibaba": {
+      "displayName": "Spring AI Alibaba",
+      "params": {
+        "LANGUAGE_DESC": "Java、Spring AI Alibaba、LLM 应用架构",
+        "FRAMEWORK_VER": "Spring AI Alibaba 1.x",
+        "DEV_CMD": "mvn spring-boot:run"
+      }
+    },
+    "langchain4j": {
+      "displayName": "LangChain4j",
+      "params": {
+        "LANGUAGE_DESC": "Java、LangChain4j、LLM 应用架构",
+        "FRAMEWORK_VER": "LangChain4j 1.x",
+        "DEV_CMD": "mvn spring-boot:run"
+      }
+    },
+    "unknown": {
+      "displayName": "Java（通用）",
+      "params": {}
+    }
+  },
+  "buildTools": {
+    "maven": {
+      "params": {}
+    },
+    "gradle": {
+      "params": {
+        "BUILD_TOOL": "Gradle 8.x（Gradle Wrapper）",
+        "BUILD_CMD": "./gradlew build",
+        "TEST_CMD": "./gradlew test",
+        "LINT_CMD": "./gradlew checkstyleMain",
+        "DEV_CMD": "./gradlew bootRun",
+        "COV_CMD": "./gradlew jacocoTestReport",
+        "DEP_CMD": "./gradlew dependencies",
+        "DEP_RUNNERS": "./gradlew",
+        "DEP_PROJECT": "lint|checkstyle(plugin)|build.gradle|checkstyle|在 build.gradle 应用 checkstyle 插件（sourceSets 配置）\ncov|jacoco(plugin)|build.gradle|jacoco|应用 jacoco 插件并配置 jacocoTestReport\ncov|assertj-core|build.gradle|assertj|添加 testImplementation(\"org.assertj:assertj-core\")\nall|spring-boot-starter-actuator|build.gradle|actuator|添加 implementation(\"org.springframework.boot:spring-boot-starter-actuator\")"
+      }
+    }
+  }
+}

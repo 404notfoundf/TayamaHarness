@@ -14,7 +14,10 @@
     "check-plugin-version": "node scripts/sync-version.mjs --check",
     "list-skills": "bash scripts/list-skills.sh",
     "upgrade-harness": "python scripts/upgrade-harness.py",
-    "fix:hooks": "node scripts/fix-hook-settings.mjs"
+    "fix:hooks": "node scripts/fix-hook-settings.mjs",
+    "bot:build": "npm --prefix apps/harness-bot run build:assets",
+    "bot:test": "npm --prefix apps/harness-bot test && npm --prefix apps/harness-bot run test:mcp",
+    "bot:mcp": "node apps/harness-bot/mcp/server.mjs"
   },
   "packageManager": "npm@10.9.4"
 }

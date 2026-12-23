@@ -1,0 +1,141 @@
+{
+  "language": "frontend",
+  "langTag": "-front",
+  "displayName": "Frontend",
+  "skillPack": "harness-front",
+  "common": {
+    "LANGUAGE": "Frontend",
+    "LANGUAGE_DESC": "前端、Vue 3 + Vite、组合式 API",
+    "LANGUAGE_RUNTIME": "Node.js 22+",
+    "FRAMEWORK_VER": "Vue 3.x",
+    "BUILD_TOOL": "npm",
+    "TEST_FRAMEWORK": "Vitest + Testing Library",
+    "COV_TOOL": "c8 / v8 (核心逻辑 ≥80%)",
+    "LINT_TOOL": "ESLint + Prettier",
+    "ARCH_TEST_TOOL": "dependency-cruiser",
+    "DB_ACCESS": "—",
+    "LANG_TAG": "-front",
+    "HARNESS_ME_NAME": "harness-me-front",
+    "HARNESSING_CMD": "harnessing-front",
+    "ARCH_REVIEW_CMD": "arch-review-front",
+    "BUILD_CMD": "npm run build",
+    "TEST_CMD": "npm test",
+    "LINT_CMD": "npm run lint",
+    "DEV_CMD": "npm run dev",
+    "DOCSTYLE": "JSDoc/TSDoc",
+    "FILE_LIMIT": "500",
+    "ARCH_LAYER": "依赖方向 `pages/views → features → shared`，禁止跨 feature 反向引用",
+    "TEST_NAMING": "should_x_when_y",
+    "MOCK_LIB": "MSW / vi.mock",
+    "COV_CMD": "npm run test:coverage",
+    "DEBUG_TOOL": "Chrome DevTools",
+    "ARCH_TEST_CMD": "npx depcruise src",
+    "SECURITY_CMD": "npm audit --omit=dev",
+    "INTEGRATION_CMD": "npm run test:e2e",
+    "RUN_CMD": "npm run dev",
+    "HEALTH_CHECK_CMD": "curl -fsS http://localhost:5173",
+    "HEALTH_ENDPOINT": "/",
+    "METRICS_ENDPOINT": "—",
+    "METRICS_CHECK_CMD": "",
+    "VET_CMD": "npm run typecheck",
+    "DEP_CMD": "npm ci",
+    "ORM_TOOL": "—",
+    "TYPE_CHECK_TOOL": "TypeScript",
+    "TYPE_CHECK_CMD": "npm run typecheck",
+    "ASSERT_LIB": "Vitest expect",
+    "RACE_DETECT_ARG": "空",
+    "FORMAT_TOOL": "Prettier",
+    "FORMAT_CHECK_CMD": "npx prettier --check .",
+    "COV_THRESHOLD": "80",
+    "DEP_RUNNERS": "npm",
+    "DEP_TOOLS": "lint|eslint|npm install -D eslint\nlint|prettier|npm install -D prettier\nvet|vue-tsc|npm install -D vue-tsc\ncov|c8|npm install -D c8\nall|vitest|npm install -D vitest",
+    "DEP_PROJECT": "all|eslint-config（可选）|package.json|eslint|在 devDependencies 声明 eslint 相关包（npm install -D 即写入）",
+    "FRAMEWORK_NAME": "Vue 3",
+    "API_FILE": "src/api/index.ts",
+    "STATE_MGMT_LIB": "Pinia",
+    "SRC_EXT": "ts"
+  },
+  "frameworks": {
+    "next": {
+      "displayName": "Next.js",
+      "params": {
+        "LANGUAGE_DESC": "前端、Next.js、React 全栈框架",
+        "FRAMEWORK_VER": "Next.js 15.x",
+        "ARCH_LAYER": "依赖方向 `app → features → shared`，服务端组件优先",
+        "DEV_CMD": "npm run dev"
+      }
+    },
+    "nuxt": {
+      "displayName": "Nuxt",
+      "params": {
+        "LANGUAGE_DESC": "前端、Nuxt、Vue 全栈框架",
+        "FRAMEWORK_VER": "Nuxt 3.x",
+        "ARCH_LAYER": "依赖方向 `pages → composables → components → shared`",
+        "DEV_CMD": "npm run dev"
+      }
+    },
+    "angular": {
+      "displayName": "Angular",
+      "params": {
+        "LANGUAGE_DESC": "前端、Angular、企业级框架",
+        "FRAMEWORK_VER": "Angular 18.x",
+        "ARCH_LAYER": "依赖方向 `feature module → core → shared`",
+        "DEV_CMD": "npm start"
+      }
+    },
+    "vue-vite": {
+      "displayName": "Vue 3 + Vite",
+      "params": {
+        "FRAMEWORK_VER": "Vue 3.x",
+        "DEV_CMD": "npm run dev"
+      }
+    },
+    "react-vite": {
+      "displayName": "React + Vite",
+      "params": {
+        "LANGUAGE_DESC": "前端、React + Vite、函数组件",
+        "FRAMEWORK_VER": "React 18.x",
+        "ARCH_LAYER": "依赖方向 `pages → features → shared`",
+        "DEV_CMD": "npm run dev"
+      }
+    },
+    "vue": {
+      "displayName": "Vue 3",
+      "params": {
+        "FRAMEWORK_VER": "Vue 3.x"
+      }
+    },
+    "react": {
+      "displayName": "React",
+      "params": {
+        "LANGUAGE_DESC": "前端、React、函数组件",
+        "FRAMEWORK_VER": "React 18.x",
+        "ARCH_LAYER": "依赖方向 `pages → features → shared`"
+      }
+    },
+    "svelte": {
+      "displayName": "Svelte",
+      "params": {
+        "LANGUAGE_DESC": "前端、Svelte、编译时框架",
+        "FRAMEWORK_VER": "Svelte 5.x",
+        "ARCH_LAYER": "依赖方向 `routes → lib → shared`"
+      }
+    },
+    "vite": {
+      "displayName": "Vite",
+      "params": {
+        "LANGUAGE_DESC": "前端、Vite、原生 ESM 构建",
+        "FRAMEWORK_VER": "Vite 5.x"
+      }
+    },
+    "unknown": {
+      "displayName": "Frontend（通用）",
+      "params": {}
+    }
+  },
+  "buildTools": {
+    "npm": {
+      "params": {}
+    }
+  }
+}

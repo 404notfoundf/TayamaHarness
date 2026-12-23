@@ -13,6 +13,7 @@
 - [确定性门禁层](gate-layer.md) — scripts / hooks 与 ②③⑤ 出口
 - [变更管理](change-management.md) — 状态机与文档模板
 - [技能升级操作手册](upgrade-harness.md) — npx 更新源 + 脚本灌进 `.harness/`，并新建或合并宿主 hooks
+- [Harness Bot](../apps/harness-bot/README.md) — 聊天宿主入口，MCP 为主，驱动同一套流水线
 - [语言规范](languages/) — 各语言编码标准
 - [学习路径](learning-path.md) — 学习目标与方法（知识星球专栏版）
 - [吸收清单](absorb-list.md) — 《AI 驱动研发体系的实践和思考》→ 脚手架的吸收规划与实施清单
