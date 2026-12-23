@@ -1,4 +1,4 @@
-# 静态缺陷分析 — `scripts/static-analysis.sh`
+# 静态缺陷分析 — `.harness/scripts/static-analysis.sh`
 
 ## 一、用途
 

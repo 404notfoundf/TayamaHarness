@@ -1,7 +1,7 @@
 # 宿主 hooks：Claude Code / Codex CLI（09）
 
-> 对应实现：`hooks/pre-tool-use.sh` `hooks/post-tool-use.sh` `hooks/stop.sh`
-> + `hooks/settings.json.tpl`（Claude） `hooks/codex/hooks.json.tpl`（Codex）
+> 对应实现：`.harness/hooks/pre-tool-use.sh` `.harness/hooks/post-tool-use.sh` `.harness/hooks/stop.sh`
+> 模板源：`skills/harness-core/templates/hooks/settings.json.tpl`（Claude） `skills/harness-core/templates/hooks/codex/hooks.json.tpl`（Codex）
 >
 > 两宿主共享同一套 shell hooks（Codex 官方兼容 Claude Code hooks 格式），差别只在配置文件
 > 与放行路径：Claude → `.claude/settings.json`；Codex → `.codex/hooks.json`。

@@ -1,4 +1,4 @@
-# 架构约束门禁 — `scripts/arch-check.sh`
+# 架构约束门禁 — `.harness/scripts/arch-check.sh`
 
 ## 一、用途
 

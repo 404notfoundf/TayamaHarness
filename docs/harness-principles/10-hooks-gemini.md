@@ -1,7 +1,7 @@
 # 宿主 hooks：Gemini CLI（10）
 
-> 对应实现：`hooks/gemini/before-tool.sh` `hooks/gemini/after-tool.sh` `hooks/gemini/session-end.sh`
-> + `hooks/gemini/settings.json.tpl`（渲染进 `.gemini/settings.json`，脚本经 `$GEMINI_PROJECT_DIR` 绝对路径引用）
+> 对应实现：`.harness/hooks/gemini/before-tool.sh` `.harness/hooks/gemini/after-tool.sh` `.harness/hooks/gemini/session-end.sh`
+> 模板源：`skills/harness-core/templates/hooks/gemini/settings.json.tpl`（渲染进 `.gemini/settings.json`，脚本经 `$GEMINI_PROJECT_DIR` 绝对路径引用）
 
 ## 一、hook 是如何触发的（协议差异是关键）
 

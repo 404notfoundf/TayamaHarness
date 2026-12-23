@@ -1,4 +1,4 @@
-# 门禁总入口 — `scripts/harness-gate.sh`
+# 门禁总入口 — `.harness/scripts/harness-gate.sh`
 
 ## 一、用途
 
@@ -31,7 +31,7 @@ bash .harness/scripts/harness-gate.sh <gate> [file|all] [change-id]
 | `harness-gate.sh coverage <id>` | `coverage.sh <id>`（`${3:-${2:-}}` 两参直接用第二参） |
 | `harness-gate.sh arch-check <id>` | `arch-check.sh <id>` |
 | `harness-gate.sh security-scan <id>` | `security-scan.sh <id>` |
-| `harness-gate.sh review-check <id>` | `review-check.sh <id>` |
+| `harness-gate.sh review-check <id>` | `review-check.sh <id>`（原理见 [13-review-check.md](13-review-check.md)） |
 | 其他 | stderr 报错，`exit 3` |
 
 ## 四、触发链路（谁调它）
@@ -63,6 +63,6 @@ block 工具调用还是报 CI 失败。所以：
 
 ## 七、与其他文件的关系
 
-- 被委托：`scripts/{check-style,static-analysis,coverage,arch-check,security-scan,review-check}.sh`
-- 证据：`scripts/report.sh`
+- 被委托：`.harness/scripts/{check-style,static-analysis,coverage,arch-check,security-scan,review-check}.sh`
+- 证据：`.harness/scripts/report.sh`
 - 配置：`.harness/gate-config.json`（coverage 阈值等，由各 gate 脚本自行读取）

@@ -1,4 +1,4 @@
-# 安全扫描门禁 — `scripts/security-scan.sh`
+# 安全扫描门禁 — `.harness/scripts/security-scan.sh`
 
 ## 一、用途
 

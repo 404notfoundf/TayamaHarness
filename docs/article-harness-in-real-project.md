@@ -28,7 +28,7 @@
 > *"是先把单测补齐吗？"*  
 > *"文档要不要先写全？"*  
 > *"一个跑了两三年、代码堆了一堆、谁都不太敢乱动的老项目，接进来是不是第一天就得先还技术债？"*  
-> *"30 多个技能、6 阶段流水线，是不是得先学一遍才能上手？"*
+> *"几十个技能、6 阶段流水线，是不是得先学一遍才能上手？"*
 
 先把答案给你：**都不用。装上只要一行命令，一分钟的事。**
 
@@ -49,9 +49,7 @@ npx skills@latest add https://github.com/404notfoundf/TayamaHarness.git
 
 仓库在 [GitHub](https://github.com/404notfoundf/TayamaHarness) 上公开，用 HTTPS 即可。
 
-这一行跑完，`npx` 会把整个技能包拉下来、解到你**当前项目的根目录**，落成一个 `.harness/` 目录。
-
-就这一个落点。
+这一行跑完，`npx` 会把技能包源装进当前 AI 工具能扫到的技能目录。`.harness/` 要等你在项目根目录跑 `/apply-harness` 才会生成。
 
 <figure>
 <img src="figures/fig1-install-flow.svg" alt="一条命令到底装了什么" />
@@ -61,14 +59,14 @@ npx skills@latest add https://github.com/404notfoundf/TayamaHarness.git
 ### 1.2 装完两步确认
 
 ```bash
-# ① 看目录是否落地
-ls .harness/
-
-# ② 在 AI 对话里敲斜杠（Claude Code / Cursor / Windsurf / Copilot 等）
+# ① 在 AI 对话里敲斜杠（Claude Code / Cursor / Windsurf / Copilot 等）
 /apply-harness
+
+# ② 看规范骨架是否落地
+ls .harness/
 ```
 
-`.harness/` 里能看到 `agents/`、`rules/`、`skills/`、`changes/`、`wiki/`、`CONTEXT.md`，说明包就位了。
+`.harness/` 里能看到 `agents/`、`rules/`、`skills/`、`changes/`、`wiki/`、`CONTEXT.md`、`scripts/`、`hooks/`，说明规范骨架就位了。
 
 > **一个关键的"项目级"属性**：这个脚手架天生跟着仓库走，不是跟着机器走。团队里其他人 clone 下来，拿到的就是和你同一份 `.harness/`；你手上同时开几个项目，互相也不会踩。不需要像全局装那样想"这台机器共用还是这个仓库独占"——因为它**就是项目级的**。
 
@@ -76,7 +74,7 @@ ls .harness/
 
 ## 二、你的起点在哪？其实只有一条起手命令
 
-装完之后 `.harness/skills/` 下铺开了 30 多个斜杠命令，第一次看着确实唬人。
+`/apply-harness` 之后，`.harness/skills/` 下铺开了当前语言的技能：非 Java 47 个，Java 51 个。第一次看着确实唬人。
 
 但**你只需要认一个**——挑哪个，取决于你手上是什么：
 
@@ -90,7 +88,7 @@ ls .harness/
 1. **扫描项目根目录**，识别语言和框架——`pom.xml` 就去看 `spring-boot-starter-parent`，`go.mod` 就去读 `module`，`Cargo.toml` 去看依赖，`pyproject.toml` 去看安装了 django 还是 fastapi…… **Java / Python / Go / Rust / Frontend，80+ 主流框架都在它的识别表里**，从 Spring Boot、Quarkus、Dubbo、Spring Cloud Alibaba、Spring AI，到 FastAPI、Django、LangChain、PyTorch，到 Gin、go-zero、Kitex、GoFrame、eino，到 Axum、Actix、Tauri、Dioxus，到 Vue 3、Next.js、Angular、Svelte——全部覆盖。
 2. **读取项目名**，`pom.xml` 的 `<artifactId>`、`package.json` 的 `name`、`go.mod` 的 `module`，它都认识。
 3. **参数化渲染 `owner.md`**——把语言、框架、构建工具、测试框架、lint 工具、覆盖率工具、架构分层描述、Mock 库等 30 多个参数填进 Owner Agent 模板。
-4. **复制规则 + 渲染技能模板 + 复制组件技能**，最后把整包注册到当前 AI 工具能识别的技能目录里。
+4. **复制规则 + 渲染技能模板 + 复制组件技能**，再由 Step 5.5 尝试把技能注册到当前 AI 工具能识别的技能目录里。
 
 **它全程只生成 `.harness/` 下的规范文件，一行业务代码都不碰。** 这就是"老项目敢不敢接"这条命门的一半答案。
 
@@ -100,7 +98,7 @@ ls .harness/
 
 > ⚠️ **这一节是全篇最重要的一段，请务必看完再跳过任何内容。**
 
-`/apply-harness` 跑完之后，`.harness/skills/` 下确实躺着一堆 `SKILL.md`——`harnessing/`、`coding-skill/`、`unit-test-write/`、`expert-reviewer/`…… 看着整齐。
+`/apply-harness` 跑完之后，`.harness/skills/` 下确实躺着一堆 `SKILL.md`——`harnessing/`、`impact-analysis/`、`tech-design/`、`coding-skill/`、`unit-test-write/`、`expert-reviewer/`、`human-review-guide/`…… 看着整齐。
 
 但如果你现在在 AI 对话里敲 `/harnessing`，大概率会提示**"找不到这个命令"**。
 
@@ -134,11 +132,14 @@ ls .harness/
 ║   ✅ 技能已安装到 <工具名>               ║
 ╠══════════════════════════════════════════╣
 ║  目标目录: .claude/skills/               ║
-║  已安装:   30+ 个技能                    ║
+║  已安装:   当前语言技能                  ║
 ║  /harnessing        ✅ 可调用            ║
+║  /impact-analysis   ✅ 可调用            ║
+║  /tech-design       ✅ 可调用            ║
 ║  /coding-skill      ✅ 可调用            ║
 ║  /unit-test-write   ✅ 可调用            ║
 ║  /expert-reviewer   ✅ 可调用            ║
+║  /human-review-guide ✅ 可调用           ║
 ║  /unit-test-ci      ✅ 可调用            ║
 ║  /deploy-verify     ✅ 可调用            ║
 ║  ...                                    ║
@@ -156,7 +157,7 @@ ls .harness/
 - `.harness/` 目录看着齐齐全全，像装好了
 - 但你敲 `/harnessing` 没反应，只能退化成"靠一段自然语言描述让 AI 猜你想干嘛"
 - **猜，就意味着 SDD-TDD 的第一环断了**——AI 没有明确告诉你"现在该干啥、验收条件是什么、哪些是边界"，就开始写代码
-- 第一环断了，后面的 coding-skill、unit-test-write、expert-reviewer 全部跟着塌
+- 第一环断了，后面的 impact-analysis、tech-design、coding-skill、unit-test-write、expert-reviewer、human-review-guide 全部跟着塌
 
 所以它的纪律只有一条：**装完 `/apply-harness`，先确认斜杠命令能弹出来，弹不出来就跑 `/install-skill`，不要等。**
 
@@ -174,20 +175,23 @@ ls .harness/
 /harnessing  补齐群聊功能：8 项功能 + 5 个 Bug 修复 + 7 项优化
 ```
 
-然后它顺着 6 阶段流水线往下走，每到一个阶段停一次、交接一次：
+然后它顺着当前流水线往下走：六个编号阶段之外，编码前还要跑 `impact-analysis`、`tech-design`，评审后还要跑 `human-review-guide`。每到一个阶段停一次、交接一次：
 
 <figure>
 <img src="figures/fig2-six-stage.svg" alt="6 阶段流水线" />
-<figcaption>图 2 · Harness Engineering 6 阶段流水线</figcaption>
+<figcaption>图 2 · 六个编号阶段。编码前还有 impact-analysis / tech-design，评审后还有 human-review-guide</figcaption>
 </figure>
 
 展开说，每一步具体在干什么：
 
 - **① `/harnessing`** — 把"补齐群聊功能"从一句模糊的话打磨成规格说明书：20 项验收条件（AC）、明确的边界、Out of Scope（不做消息撤回/删除）、错误码、日志规范。比如：AC-1 "群主可在群成员列表中设置/取消管理员，user_role 实时生效"；AC-2 "扫码加群，二维码带 groupId + expireTime，后端校验有效性"；AC-3 "群聊发消息前校验群未解散、成员未退群、未被禁言，校验失败返回错误 ACK、消息不入 Kafka"。
-- **② `/coding-skill`** — 按 AC 列表逐个实现，**垂直切片**：一个 AC 一次 Red-Green-Refactor，不批量。先写失败测试、再写最小实现、再重构。收尾跑 V6，再做独立复核。
+- **编码前 `/impact-analysis`** — 扫调用点、配置和测试夹具，写出 `impact.md`。群聊会碰到成员服务、消息通道、禁言状态和现有测试夹具，先列清楚再写方案。
+- **编码前 `/tech-design`** — 写 `solution.md`。方案确认、人审批通过后，才从 `analyzing` 进入 `coding`。
+- **② `/coding-skill`** — 按 AC 列表逐个实现，**垂直切片**：一个 AC 一次 Red-Green-Refactor，不批量。先写失败测试、再写最小实现、再重构。收尾跑 V6，再做独立复核。没有 `impact.md` 和已确认的 `solution.md` 时，这一步拒绝开工。
 - **③ `/unit-test-write`** — 核验 ② 的核心测试，补齐边界与降级，覆盖率 ≥80%。功能 8 项每条 AC 一用例、Bug 5 个各一回归用例、边界用例（群主不可退群、被踢成员不可重入、bitmap 扩容）。
 - **④ `/expert-reviewer`** — 双轴评审：**Spec 轴**看代码是否满足全部 20 项 AC，**Standards 轴**看是否符合 `.harness/rules/` 下的编码规范（go-zero 的 handler → logic 分层、CodeError 统一错误处理、traceId 透传）。审查范围含未提交 + 已提交 diff。**0 个 🔴 才放行**——C-001 六轮复审，3 个 🔴（含 JOIN_MODE_SCAN 越权拉人逃生通道）全部闭环后才放行。仅测试 🔴 退回 ③，实现/规范 🔴 退回 ②。
-- **⑤ `/unit-test-ci`** — 机械化执行：`go test ./...`、`go build ./...`、`go vet ./...`，再加 `-race` 竞态检测、架构约束（比如"handler 不得直接依赖 model 层"）。有脚本时经 `harness-gate.sh` 落盘 `gate-*.md`。任一检查失败即红灯。
+- **评审后 `/human-review-guide`** — 给人 3～5 条意图级核查。人确认放行且没有新的 🔴 后，才从 `reviewing` 进入 `ci`。
+- **⑤ `/unit-test-ci`** — 机械化执行：`go test ./...`、`go build ./...`、`go vet ./...`，再加 `-race` 竞态检测、架构约束（比如"handler 不得直接依赖 model 层"）。有脚本时经 `.harness/scripts/harness-gate.sh` 跑 6 项 gate（含 `review-check`）并落盘 `gate-*.md`。任一检查失败即红灯。
 - **⑥ `/deploy-verify`** — "CI 绿"≠"线上可用"。跑冒烟测试（建群 → 邀请 → 禁言 → 审批 → 扫码 → 解散全链路端到端，冒烟中还抓到"被踢成员无法重新加入（1062）"缺陷并当场修复）、健康检查（8 个服务端口 OPEN + etcd 注册；go-zero 无默认 `/health` 端点，以端口 + 进程 + 注册为健康标准）、关键链路验证（群消息 → Kafka → MongoDB 消息记录）、回滚确认（`git reset --hard 7220ad47`）。
 
 <figure>
@@ -216,7 +220,7 @@ ls .harness/
 |---|---|---|
 | `.harness/agents/owner.md` | Owner Agent 定义："这个应用是谁、怎么工作、怎么决策" | ✅ **必须进** |
 | `.harness/rules/` | 通用规则 + 语言编码规范 / 工程结构（含数据库命名等） | ✅ **必须进** |
-| `.harness/skills/` | 30+ 个技能定义（流水线 + 通用辅助 + 场景辅助 + 组件） | ✅ **必须进** |
+| `.harness/skills/` | 当前语言技能定义：非 Java 47 个，Java 51 个 | ✅ **必须进** |
 | `.harness/scripts/`、`.harness/hooks/` | 确定性门禁脚本与宿主触发器 | ✅ **必须进** |
 | `.harness/CONTEXT.md` | 领域语言词典（AI 与人类之间的共享术语表） | ✅ **必须进** |
 | `.harness/wiki/` | 领域知识库（业务模型 / 接口协议 / 数据模型 / 架构决策 ADR） | ✅ **必须进** |
@@ -243,7 +247,7 @@ ls .harness/
 
 **第二，增量接入。**
 
-存量代码统一标成"已接入基线"，只有新功能才走完整 6 阶段流水线。不要求你先把历史债还清。
+存量代码统一标成"已接入基线"，只有新功能才走完整流水线。不要求你先把历史债还清。
 
 第二条是命门中的命门。我见过太多流程工具死在第一天——一接入就报出几百个存量不合规，人一看这个数字就放弃了。把存量圈起来放过，只管新增，流程才有活到第二天的可能。
 
@@ -299,7 +303,7 @@ Owner Agent 是一段定义"这个应用是谁、怎么工作、怎么决策"的
 - **你的构建命令**：`go build ./...` / `go test ./...` / `go vet ./...`
 - **你的架构分层**：`handler → logic → rpc → 存储`，依赖单向
 - **你的规则**：`.harness/rules/` 下的全部规则
-- **你的技能**：`.harness/skills/` 下的 30+ 个技能
+- **你的技能**：`.harness/skills/` 下当前语言的技能（非 Java 47 个，Java 51 个）
 - **你的开发协议**：SDD-TDD、垂直切片、战争迷雾、变更状态机
 
 以后每次在 AI 对话里敲一个斜杠命令，AI 都会先读 Owner Agent——"哦，我在 `tayama-go-im` 项目里，用 Go 1.25 + go-zero，架构是 api → rpc 微服务，lint 用 go vet"——然后按这个约束去工作。
@@ -328,10 +332,10 @@ Owner Agent 是一段定义"这个应用是谁、怎么工作、怎么决策"的
    ```bash
    npx skills@latest add https://github.com/404notfoundf/TayamaHarness.git
    ```
-2. **验目录**：`ls .harness/`，确认 `agents/`、`rules/`、`skills/`、`wiki/`、`CONTEXT.md` 都在
-3. **起手**：在 AI 对话里敲 `/apply-harness`，让它自动识别语言和框架、生成规范
-4. **立地基**：确认 `/harnessing ` 能弹出命令 → 如果弹不出，跑 `/install-skill` —— **这一步别跳，它决定后面所有斜杠命令是真能用还是死的**
-5. **开工**：`/harnessing` 写一句话需求，然后 6 阶段自动往下走
+2. **起手**：在 AI 对话里敲 `/apply-harness`，让它自动识别语言和框架、生成规范
+3. **验目录**：`ls .harness/`，确认 `agents/`、`rules/`、`skills/`、`wiki/`、`CONTEXT.md`、`scripts/`、`hooks/` 都在
+4. **立地基**：确认 `/harnessing` 能弹出命令 → 如果弹不出，跑 `/install-skill` —— **这一步别跳，它决定后面所有斜杠命令是真能用还是死的**
+5. **开工**：`/harnessing` 写一句话需求，再跑 `/impact-analysis`、`/tech-design`，方案确认后才进入编码，评审后先跑 `/human-review-guide`
 6. **看进展**：`/harness-status` 随时看走到哪了
 7. **提交**：把 `.harness/agents/`、`.harness/rules/`、`.harness/skills/`、`.harness/CONTEXT.md`、`.harness/wiki/` 一起 commit 进去
 

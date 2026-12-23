@@ -3,3 +3,4 @@ dist
 *.local
 coverage
 .DS_Store
+*.tsbuildinfo

@@ -25,7 +25,15 @@ tayama-harness-skills/
 ├── .claude-plugin/          # Claude Code 插件配置
 │   ├── plugin.json
 │   └── marketplace.json
-├── scripts/                 # 工具脚本
+├── docs/                    # 文档中心
+│   ├── harness-usage.md     # 真项目接入与日常推进
+│   ├── harness-principles/  # 门禁脚本原理
+│   ├── harness-bot.md       # Harness Bot 启动与接入
+│   ├── install-dsh-skills.md
+│   ├── gate-layer.md
+│   ├── skills/              # 各技能文档
+│   └── languages/           # 各语言规范文档
+├── scripts/                 # 本仓库开发脚本（不是业务项目里的 .harness/scripts/）
 │   ├── list-skills.sh
 │   ├── sync-version.mjs
 │   ├── fix-hook-settings.mjs
@@ -33,9 +41,12 @@ tayama-harness-skills/
 │   ├── install-dsh-skills.mjs
 │   ├── start-harness-bot.mjs
 │   ├── start-openmausbot-harness-bot.mjs
-│   └── install-dev-profile.mjs
+│   ├── install-dev-profile.mjs
+│   └── docs-tools/          # 专栏 / SVG / PRD 示意图辅助脚本
 ├── apps/
 │   └── harness-bot/         # 聊天宿主入口：MCP + DSH 插件，驱动同一套流水线
+├── prd-ingestion-front/     # Harness Flow 前端参考实现
+├── prd-ingestion-server/    # Harness Flow 后端参考实现
 ├── skills/
 │   ├── apply-harness/       # 入口技能（/apply-harness）
 │   ├── install-skill/       # 技能注册（/install-skill）

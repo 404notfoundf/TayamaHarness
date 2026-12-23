@@ -1,4 +1,4 @@
-# 门禁底层依赖体检/自举 — `scripts/bootstrap-tools.sh`
+# 门禁底层依赖体检/自举 — `.harness/scripts/bootstrap-tools.sh`
 
 ## 一、用途
 

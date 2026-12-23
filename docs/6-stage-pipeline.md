@@ -150,3 +150,10 @@ PRD 导入 → 文档校验 → 设计评审 → 已完成
 ```
 
 详见 [PRD 平台变更管理](change-management-prd.md)。
+
+## 相关文档
+
+- [确定性门禁层](gate-layer.md) — `.harness/scripts/` 与 `.harness/hooks/`
+- [门禁体系原理](harness-principles/00-overview.md) — 每个脚本一篇
+- [实际项目落地使用手册](harness-usage.md) — 真项目接入与日常推进
+- [Harness Bot](harness-bot.md) — 聊天宿主怎么驱动同一套流水线

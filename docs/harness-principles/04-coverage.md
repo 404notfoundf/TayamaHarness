@@ -1,4 +1,4 @@
-# 覆盖率门禁 — `scripts/coverage.sh`
+# 覆盖率门禁 — `.harness/scripts/coverage.sh`
 
 ## 一、用途
 

@@ -1,6 +1,6 @@
 # 宿主 hooks：OpenCode（12）
 
-> 对应实现：`hooks/opencode/harness-plugin.ts`（渲染为 `.opencode/plugins/harness-plugin.ts`，
+> 对应实现：模板 `skills/harness-core/templates/hooks/opencode/harness-plugin.ts`（渲染为 `.opencode/plugins/harness-plugin.ts`，
 > OpenCode 启动时自动加载）
 >
 > OpenCode 也是 **TS 插件体系**：`Plugin` 函数返回事件处理器映射，宿主按阶段回调。
@@ -86,7 +86,7 @@ console.log），且多一个 `session.idle` 挂点（现已收口为状态机�
 
 ## 四、与其他文件的关系
 
-- 调用的脚本：`scripts/check-style.sh`（增量）；机器门禁已收口到 ⑤ `unit-test-ci`（经 `harness-gate.sh`）
+- 调用的脚本：`.harness/scripts/check-style.sh`（增量）；机器门禁已收口到 ⑤ `unit-test-ci`（经 `.harness/scripts/harness-gate.sh`）
 - 守卫配置区白名单：与其余宿主同一份路径集合
 - 规范流程豁免：`.harness/.applying` 标记
 - 与 Cline 版的关系：同设计模式、不同宿主事件名与日志通道（对照 [11-hooks-cline.md](11-hooks-cline.md)）

@@ -12,7 +12,8 @@
 - [6 阶段流水线](6-stage-pipeline.md) — 从需求到交付
 - [确定性门禁层](gate-layer.md) — scripts / hooks 与 ②③⑤ 出口
 - [实际项目落地使用手册](harness-usage.md) — 真项目接入、日常开发、发布收口、故障排查
-- [门禁体系原理](harness-principles/00-overview.md) — 每个脚本一篇：用途、原理、调用链、报错
+- [真项目体验式说明](article-harness-in-real-project.md) — 从图纸到落地的一次跑通
+- [门禁体系原理](harness-principles/00-overview.md) — 每个脚本一篇：用途、原理、调用链、报错（含 `review-check`）
 - [变更管理](change-management.md) — 状态机与文档模板
 - [技能升级操作手册](upgrade-harness.md) — npx 更新源 + 脚本灌进 `.harness/`，并新建或合并宿主 hooks
 - [Harness Bot](harness-bot.md) — 聊天宿主入口，MCP 为主，驱动同一套流水线
@@ -45,6 +46,7 @@ Harness 方法论与技术实践的深度拆解系列（共 51 篇，图文并�
 | [6 阶段流水线](6-stage-pipeline.md) | 从需求到交付的完整流水线，阶段门禁与状态机 |
 | [确定性门禁层](gate-layer.md) | scripts / hooks 怎么跑，和 ② V6、③ 覆盖率、⑤ gate 的关系 |
 | [实际项目落地使用手册](harness-usage.md) | 真项目接入、hooks 自测、日常推进与卸载 |
+| [真项目体验式说明](article-harness-in-real-project.md) | 从图纸到落地的一次跑通，和使用手册互补 |
 | [门禁体系原理](harness-principles/00-overview.md) | 每个脚本一篇，和实现对账 |
 | [变更管理](change-management.md) | 变更状态机、文档模板、追踪机制 |
 | [技能升级操作手册](upgrade-harness.md) | 已有项目如何 `npx skills update` 后再灌 `.harness/`，并处理宿主 hooks |

@@ -44,7 +44,7 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 
 聊天宿主（Kettu / Cursor / OpenMausBot / DS Bot）走 **[Harness Bot](docs/harness-bot.md)**：MCP 为主入口，按同一套 `change.md` 状态机推进。真项目接入清单见 **[使用手册](docs/harness-usage.md)**。
 
-安装完成后，在 `.harness/` 目录下已注册 30+ 个技能，通过斜杠命令驱动 6 阶段流水线：
+`/apply-harness` 之后，`.harness/skills/` 里是当前语言的技能：非 Java 47 个，Java 51 个。Step 5.5 会尝试注册到当前 AI 工具；斜杠命令弹不出来时再跑 `/install-skill`。Bot / DSH 全局安装看到的是 91 个渲染技能。流水线命令如下：
 
 ```bash
 # ① 需求分析 — 打磨需求，生成规格说明书
@@ -78,7 +78,7 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 AI 自动检测项目语言与框架（Java / Python / Go / Rust / Frontend，支持 Spring Boot / Spring Cloud Alibaba / Dubbo / Quarkus / Django / FastAPI / TensorFlow / PyTorch / LangChain / Gin / Beego / GoFrame / Kitex / Axum / Actix Web / React / Vue / Angular / Next.js 等 80+ 主流框架和构建工具），生成 `.harness/` 目录：
 - **Owner Agent** — 应用负责人智能体（灵魂，定义你是谁、怎么工作）
 - **Rules** — 通用规则（SDD-TDD / 开发流程 / 变更定位 / 知识库治理 / 数据库命名 / 运行时可靠性）+ 语言 **编码规范** / **工程结构**
-- **Skills** — 30+ 个技能（6 流水线 + 编码前/评审后技能 + 通用辅助 + 3 场景辅助 + 18 封装组件 + 2 领域专家）
+- **Skills** — 业务项目内非 Java 47 个、Java 51 个（37 个跨语言通用 + 10 个语言模板；Java 另有 4 个框架专属）。Bot 渲染资产是 91 个技能
 - **Changes** — 变更追踪模板
 - **Wiki** — 领域知识库模板
 - **CONTEXT.md** — 共享语言机制（AI 与人类间的术语表）
@@ -167,10 +167,13 @@ tayama-harness-skills/
 │   ├── harness-principles/        # 门禁脚本原理
 │   ├── harness-bot.md             # Harness Bot 启动与接入
 │   ├── install-dsh-skills.md      # 全局技能安装脚本
+│   ├── article-harness-in-real-project.md  # 真项目体验式说明
 │   ├── owner-agent.md             # Owner Agent 概念
 │   ├── sdd-tdd.md                 # SDD-TDD 方法论
 │   ├── 6-stage-pipeline.md        # 6 阶段流水线
 │   ├── change-management.md       # 变更管理
+│   ├── figures/                   # 文档示意图
+│   ├── articles/                  # 专栏文章
 │   ├── skills/                    # 各技能文档
 │   └── languages/                 # 各语言规范文档
 ├── scripts/
@@ -181,7 +184,8 @@ tayama-harness-skills/
 │   ├── install-dsh-skills.mjs     # 把渲染技能拍平装进 DSH / Codex / Claude Code
 │   ├── start-harness-bot.mjs      # DSH / DS Bot 一键启动
 │   ├── start-openmausbot-harness-bot.mjs  # OpenMausBot 一键启动
-│   └── install-dev-profile.mjs    # 写入 DSH dev profile
+│   ├── install-dev-profile.mjs    # 写入 DSH dev profile
+│   └── docs-tools/                # 专栏 / SVG / PRD 示意图辅助脚本
 ├── skills/
 │   ├── apply-harness/             # ★ 入口技能（/apply-harness）
 │   │   └── scripts/upgrade-harness.py   # 已有项目的保守升级（随 npx 分发）
@@ -231,6 +235,8 @@ tayama-harness-skills/
 │   ├── harness-rust/              # Rust 语言规范包（同上）
 │   └── harness-front/             # Frontend 语言规范包（同上）
 ├── apps/harness-bot/              # 聊天宿主入口（MCP + DSH 插件）
+├── prd-ingestion-front/           # Harness Flow 前端参考实现
+├── prd-ingestion-server/          # Harness Flow 后端参考实现
 ├── CONTEXT.md                     # 项目共享上下文
 ├── CHANGELOG.md                   # 变更日志
 ├── LICENSE                        # MIT 许可证
@@ -247,12 +253,14 @@ tayama-harness-skills/
 3. **[SDD-TDD 方法论](docs/sdd-tdd.md)** — 了解规格驱动 + 测试驱动开发
 4. **[6 阶段流水线](docs/6-stage-pipeline.md)** — 了解完整流水线
 5. **[确定性门禁层](docs/gate-layer.md)** — scripts / hooks 与 ②③⑤ 出口
-6. **[实际项目落地使用手册](docs/harness-usage.md)** — 真项目接入与日常推进
-7. **[变更管理](docs/change-management.md)** — 了解变更状态机
-8. **[技能升级操作手册](docs/upgrade-harness.md)** — 已有项目如何更新技能包
-9. **[Harness Bot](docs/harness-bot.md)** — 聊天宿主如何用 MCP 驱动同一套流水线
-10. **语言规范** — 选择你的语言：[Java](docs/languages/java.md) / [Python](docs/languages/python.md) / [Go](docs/languages/golang.md) / [Rust](docs/languages/rust.md) / [Frontend](docs/languages/frontend.md)
-11. **各技能文档** — 在 `docs/skills/` 目录下
+6. **[门禁体系原理](docs/harness-principles/00-overview.md)** — 每个脚本一篇，和实现对账
+7. **[实际项目落地使用手册](docs/harness-usage.md)** — 真项目接入与日常推进
+8. **[变更管理](docs/change-management.md)** — 了解变更状态机
+9. **[技能升级操作手册](docs/upgrade-harness.md)** — 已有项目如何更新技能包
+10. **[Harness Bot](docs/harness-bot.md)** — 聊天宿主如何用 MCP 驱动同一套流水线
+11. **[技能安装脚本](docs/install-dsh-skills.md)** — DSH / Codex / Claude Code 全局技能安装
+12. **语言规范** — 选择你的语言：[Java](docs/languages/java.md) / [Python](docs/languages/python.md) / [Go](docs/languages/golang.md) / [Rust](docs/languages/rust.md) / [Frontend](docs/languages/frontend.md)
+13. **各技能文档** — 在 `docs/skills/` 目录下
 
 > 📖 **完整文档中心**: [docs/README.md](docs/README.md)
 >

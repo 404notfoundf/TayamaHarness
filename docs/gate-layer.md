@@ -39,7 +39,7 @@ bash .harness/scripts/harness-gate.sh <gate> [file|all] [change-id]
 | ② `coding-skill` | 收尾 **V6**：build / lint / 核心测试 / 格式。有 `check-style.sh` 则用它，**不要**传 change-id | 否 |
 | ③ `unit-test-write` | 测试通过 + 核心覆盖率 ≥80% + 阶段出口 lint/测试复核。有 `check-style.sh` 则用它，不传 change-id | 否 |
 | ④ `expert-reviewer` | 双轴评审，不跑机器门禁 | 否 |
-| ⑤ `unit-test-ci` | 有 `harness-gate.sh` 时跑 6 项 gate（含 `review-check`），并保留编译 / 竞态 / 全量测试 / 覆盖率 ≥80% | **是**，6 份 |
+| ⑤ `unit-test-ci` | 有 `harness-gate.sh` 时跑 6 项 gate（含 `review-check`，原理见 [13-review-check.md](harness-principles/13-review-check.md)），并保留编译 / 竞态 / 全量测试 / 覆盖率 ≥80% | **是**，6 份 |
 
 ② 的 V6 与 ③ 的覆盖率**不能**替代 ⑤。⑤ 仍要重跑全量。
 
@@ -54,7 +54,8 @@ hooks 是触发器，检测深度由 scripts 承载。
 | Claude Code | `.claude/settings.json` 的 hooks **对象** |
 | Gemini CLI | `.gemini/settings.json` |
 | Codex CLI | `.codex/hooks.json` |
-| Cline / OpenCode | 对应 plugin |
+| Cline | `.cline/plugins/harness-plugin.ts` |
+| OpenCode | `.opencode/plugins/harness-plugin.ts` |
 | Cursor 等无动作级 hooks | 只装 scripts，由技能文本调用 |
 
 默认 `GATE_STRICT=0`：写源码前只提示。直改 `.harness/{hooks,scripts,rules,gate-config.json}` 仍硬拦截。需要整体硬拦截时设 `GATE_STRICT=1`。

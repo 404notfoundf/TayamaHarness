@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **对齐体验文章、注册口径、技能数量与脚本路径**：`article-harness-in-real-project.md` 补上当前流水线；`apply-harness` Step 5.5 先尝试注册，弹不出再跑 `install-skill`；业务项目技能数改为非 Java 47 / Java 51，Bot 渲染仍为 91；专栏辅助脚本迁到 `scripts/docs-tools/`；补 `review-check` 原理篇；不再跟踪 `prd-ingestion-front` 的 `*.tsbuildinfo`
+
+- **整理文档与门禁路径**：原理文档改指向业务项目内 `.harness/scripts/` 与模板源 `skills/harness-core/templates/`；OpenCode 落点统一为 `.opencode/plugins/harness-plugin.ts`；README / CONTEXT / 文档索引补上 `docs/`、使用手册、原理目录与参考实现路径
+
 - **按本仓库口径合入使用手册、门禁原理、Bot 启动脚本与全局技能安装器**：`docs/harness-usage.md`、`docs/harness-principles/`、`docs/harness-bot.md`、`docs/install-dsh-skills.md` 改成 TayamaHarness 品牌、当前流水线和 Java / Python / Go / Rust / Frontend。新增 `install-dsh-skills`、`start-harness-bot`、`start-openmausbot-harness-bot`、`install-dev-profile`。不合宣传稿，不恢复 PHP
 
 - **对齐 Owner Agent、流水线文档与 Bot 宿主说明**：`owner.md`、README 快速开始、6 阶段文档、开发流程规范、`harness-status` 待办建议和学习路径补上 `impact-analysis` / `tech-design` / `human-review-guide`。Bot 补 Kettu / Cursor / Claude Code 可复制的 MCP 配置与通用 MCP 规则；语言检测改走 `assets/detect.json`；`harness_apply` 写明不跑 `install-skill`

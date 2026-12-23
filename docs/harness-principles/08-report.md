@@ -1,4 +1,4 @@
-# 门禁证据落盘 — `scripts/report.sh`
+# 门禁证据落盘 — `.harness/scripts/report.sh`
 
 ## 一、用途
 

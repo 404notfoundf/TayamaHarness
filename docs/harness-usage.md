@@ -50,9 +50,9 @@
 /apply-harness
 ```
 
-它会检测语言/框架（Java / Python / Go / Rust / Frontend 及各主流框架）→ 生成 `.harness/agents/owner.md` → 复制规则 → 渲染技能模板 → 检测宿主 → 初始化变更追踪 → 初始化领域知识库 → 初始化确定性门禁层（scripts + hooks）→ 输出摘要卡片。技能**注册**由 1.3② 的 `/install-skill` 完成。
+它会检测语言/框架（Java / Python / Go / Rust / Frontend 及各主流框架）→ 生成 `.harness/agents/owner.md` → 复制规则 → 渲染技能模板 → Step 5.5 尝试把技能注册到当前 AI 工具 → 检测宿主 → 初始化变更追踪 → 初始化领域知识库 → 初始化确定性门禁层（scripts + hooks）→ 输出摘要卡片。斜杠命令弹不出来时，再跑 1.3② 的 `/install-skill`。
 
-> 宿主检测：Claude Code / Gemini CLI / Codex CLI / Cline / OpenCode。检测到哪个生成哪个配置（`.claude/settings.json` / `.gemini/settings.json` / `.codex/hooks.json` / `.cline/plugins/` / `.opencode/plugin/`）；未检测到的宿主按技能文本兜底。Cursor 等无动作级 hooks 的宿主只装 scripts。
+> 宿主检测：Claude Code / Gemini CLI / Codex CLI / Cline / OpenCode。检测到哪个生成哪个配置（`.claude/settings.json` / `.gemini/settings.json` / `.codex/hooks.json` / `.cline/plugins/harness-plugin.ts` / `.opencode/plugins/harness-plugin.ts`）；未检测到的宿主按技能文本兜底。Cursor 等无动作级 hooks 的宿主只装 scripts。
 
 ### 1.3 落地确认清单（3 项，一项都别省）
 
@@ -196,7 +196,7 @@ echo '.harness/clone/' >> .gitignore
 |---|---|---|
 | 改门禁/规则内容 | `/harness-standard` | 规范库管理流程，重大约束留人审批 |
 | 重新生成整套规范 | `/apply-harness` | 流程开始自动挂 `.harness/.applying` 豁免标记，结束删除 |
-| 已有项目升级技能 | `npx skills update` 后再跑 `upgrade-harness.py` | 默认不覆盖 `rules/`，见 [升级手册](upgrade-harness.md) |
+| 已有项目升级技能 | `npx skills update` 后再跑升级脚本 | 默认不覆盖 `rules/`。Cursor 项目级：`python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes`；Claude Code 项目级：`python .claude/skills/apply-harness/scripts/upgrade-harness.py --yes`。见 [升级手册](upgrade-harness.md) |
 | 基线被旧快照卡住 | `rm -rf .harness/clone/` | 下次对配置区的写入会触发 hook 自举复制 |
 
 ---
@@ -220,7 +220,7 @@ echo '.harness/clone/' >> .gitignore
 
 ```bash
 rm -f .claude/settings.json .gemini/settings.json .codex/hooks.json
-rm -rf .cline/plugins/harness-plugin.ts .opencode/plugin/harness.ts
+rm -rf .cline/plugins/harness-plugin.ts .opencode/plugins/harness-plugin.ts
 rm -rf .harness/
 ```
 

@@ -1,4 +1,4 @@
-# 代码风格门禁 — `scripts/check-style.sh`
+# 代码风格门禁 — `.harness/scripts/check-style.sh`
 
 ## 一、用途
 

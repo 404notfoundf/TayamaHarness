@@ -1,6 +1,6 @@
 # 宿主 hooks：Cline（11）
 
-> 对应实现：`hooks/cline/harness-plugin.ts`（渲染为 `.cline/plugins/harness-plugin.ts`，
+> 对应实现：模板 `skills/harness-core/templates/hooks/cline/harness-plugin.ts`（渲染为 `.cline/plugins/harness-plugin.ts`，
 > 需在 Cline 内 `plugin install` / 或按官方 SDK 加载）
 >
 > Cline 是 **TS 插件体系而非 shell hooks**：没有 stdin JSON、没有 hooks JSON 回执协议。
@@ -62,6 +62,6 @@ insert_content / replace_in_file`（兼容 Claude 系与 Cline 自身写工具�
 
 ## 四、与其他文件的关系
 
-- 调用的脚本：`scripts/check-style.sh`（增量）；机器门禁统一由 ⑤ `unit-test-ci` 承担
+- 调用的脚本：`.harness/scripts/check-style.sh`（增量）；机器门禁统一由 ⑤ `unit-test-ci` 承担
 - 守卫配置区白名单：与 Claude/Gemini 版同一份路径集合
 - 规范流程豁免：`.harness/.applying` 标记（与其余宿主语义一致）

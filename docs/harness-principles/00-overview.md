@@ -9,20 +9,20 @@
 ## 一、分层模型：三层，一层只管一件事
 
 ```
-┌─ 宿主层（触发配置）─────────────────────────────────────────────┐
-│ .claude/settings.json   .gemini/settings.json   .codex/hooks.json │
-│ .cline/plugins/harness-plugin.ts  .opencode/plugins/harness.ts      │
-│ 职责：把宿主工具事件（write/stop/会话结束…）映射到 hooks 命令       │
-├─ hooks 层（触发器 + 守卫）────────────────────────────────────────┤
-│ .harness/hooks/pre-tool-use.sh   post-tool-use.sh   stop.sh         │
-│ .harness/hooks/gemini/{before,after,session-end}-tool.sh           │
-│ 职责：解析宿主事件 JSON → 决定「放行/阻断/提示」→ 调 scripts 检测   │
-├─ scripts 层（确定性检测，唯一的事实来源）────────────────────────┤
-│ .harness/scripts/harness-gate.sh（总入口，参数转发）                │
-│ check-style / static-analysis / coverage / arch-check /             │
-│ security-scan / bootstrap-tools / report                            │
-│ 职责：跑真实检测命令 → 归一退出码 → 证据落盘，与宿主无关            │
-└───────────────────────────────────────────────────────────────────┘
+┌─ 宿主层（触发配置）──────────────────────────────────────────────────┐
+│ .claude/settings.json   .gemini/settings.json   .codex/hooks.json    │
+│ .cline/plugins/harness-plugin.ts  .opencode/plugins/harness-plugin.ts │
+│ 职责：把宿主工具事件（write/stop/会话结束…）映射到 hooks 命令          │
+├─ hooks 层（触发器 + 守卫）───────────────────────────────────────────┤
+│ .harness/hooks/pre-tool-use.sh   post-tool-use.sh   stop.sh            │
+│ .harness/hooks/gemini/{before,after,session-end}-tool.sh              │
+│ 职责：解析宿主事件 JSON → 决定「放行/阻断/提示」→ 调 scripts 检测      │
+├─ scripts 层（确定性检测，唯一的事实来源）─────────────────────────────┤
+│ .harness/scripts/harness-gate.sh（总入口，参数转发）                   │
+│ check-style / static-analysis / coverage / arch-check /                │
+│ security-scan / bootstrap-tools / report                               │
+│ 职责：跑真实检测命令 → 归一退出码 → 证据落盘，与宿主无关               │
+└──────────────────────────────────────────────────────────────────────┘
 ```
 
 关键原则：**检测逻辑全部收敛在 scripts 层（一处实现），hooks 只是触发器**。
@@ -117,17 +117,20 @@
 
 ## 八、目录对应（本文档 → 实现文件）
 
-| 文档 | 对应实现 |
-|---|---|
-| [01-bootstrap-tools.md](01-bootstrap-tools.md) | `scripts/bootstrap-tools.sh` |
-| [02-check-style.md](02-check-style.md) | `scripts/check-style.sh` |
-| [03-static-analysis.md](03-static-analysis.md) | `scripts/static-analysis.sh` |
-| [04-coverage.md](04-coverage.md) | `scripts/coverage.sh` |
-| [05-arch-check.md](05-arch-check.md) | `scripts/arch-check.sh` |
-| [06-security-scan.md](06-security-scan.md) | `scripts/security-scan.sh` |
-| [07-harness-gate.md](07-harness-gate.md) | `scripts/harness-gate.sh`（总入口） |
-| [08-report.md](08-report.md) | `scripts/report.sh`（证据落盘） |
-| [09-hooks-claude-codex.md](09-hooks-claude-codex.md) | `hooks/{pre,post}-tool-use.sh` `stop.sh` + `settings.json.tpl` `codex/hooks.json.tpl` |
-| [10-hooks-gemini.md](10-hooks-gemini.md) | `hooks/gemini/*.sh` + `gemini/settings.json.tpl` |
-| [11-hooks-cline.md](11-hooks-cline.md) | `hooks/cline/harness-plugin.ts` |
-| [12-hooks-opencode.md](12-hooks-opencode.md) | `hooks/opencode/harness-plugin.ts` |
+模板源在本仓库 `skills/harness-core/templates/`。`apply-harness` 渲染后，业务项目里跑的是 `.harness/scripts/` 与 `.harness/hooks/`。仓库根的 `scripts/` 是本仓库开发脚本，不是门禁实现。
+
+| 文档 | 模板源 | 业务项目内路径 |
+|---|---|---|
+| [01-bootstrap-tools.md](01-bootstrap-tools.md) | `skills/harness-core/templates/scripts/bootstrap-tools.sh` | `.harness/scripts/bootstrap-tools.sh` |
+| [02-check-style.md](02-check-style.md) | `skills/harness-core/templates/scripts/check-style.sh` | `.harness/scripts/check-style.sh` |
+| [03-static-analysis.md](03-static-analysis.md) | `skills/harness-core/templates/scripts/static-analysis.sh` | `.harness/scripts/static-analysis.sh` |
+| [04-coverage.md](04-coverage.md) | `skills/harness-core/templates/scripts/coverage.sh` | `.harness/scripts/coverage.sh` |
+| [05-arch-check.md](05-arch-check.md) | `skills/harness-core/templates/scripts/arch-check.sh` | `.harness/scripts/arch-check.sh` |
+| [06-security-scan.md](06-security-scan.md) | `skills/harness-core/templates/scripts/security-scan.sh` | `.harness/scripts/security-scan.sh` |
+| [07-harness-gate.md](07-harness-gate.md) | `skills/harness-core/templates/scripts/harness-gate.sh` | `.harness/scripts/harness-gate.sh`（总入口） |
+| [08-report.md](08-report.md) | `skills/harness-core/templates/scripts/report.sh` | `.harness/scripts/report.sh`（证据落盘） |
+| [13-review-check.md](13-review-check.md) | `skills/harness-core/templates/scripts/review-check.sh` | `.harness/scripts/review-check.sh`（评审报告结构） |
+| [09-hooks-claude-codex.md](09-hooks-claude-codex.md) | `skills/harness-core/templates/hooks/{pre,post}-tool-use.sh` `stop.sh` + `settings.json.tpl` `codex/hooks.json.tpl` | `.harness/hooks/` + `.claude/settings.json` / `.codex/hooks.json` |
+| [10-hooks-gemini.md](10-hooks-gemini.md) | `skills/harness-core/templates/hooks/gemini/*.sh` + `gemini/settings.json.tpl` | `.harness/hooks/gemini/` + `.gemini/settings.json` |
+| [11-hooks-cline.md](11-hooks-cline.md) | `skills/harness-core/templates/hooks/cline/harness-plugin.ts` | `.cline/plugins/harness-plugin.ts` |
+| [12-hooks-opencode.md](12-hooks-opencode.md) | `skills/harness-core/templates/hooks/opencode/harness-plugin.ts` | `.opencode/plugins/harness-plugin.ts` |

@@ -41,6 +41,12 @@
 
 - 从 `harness-core/skills/` 渲染 10 个流水线/辅助技能模板
 - 复制语言包专属技能（如 `java-code-review`、`spring-api-convention` 等）
+- 复制跨语言通用技能到 `.harness/skills/common/`
+- 业务项目落地后：非 Java 为 47 个技能，Java 为 51 个（多 4 个框架专属技能）
+
+### Step 5.5: 检测当前 AI 工具并注册技能
+
+把 `.harness/skills/` 下的技能注册到当前 AI 工具可识别的技能目录，使斜杠命令可用。检测失败或命令仍弹不出来时，再跑 `/install-skill`。Bot 的 `harness_apply` 只写 `.harness/`，不跑这一步。
 
 ### Step 6: 创建变更追踪目录
 
@@ -80,6 +86,6 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 
 ## 相关文档
 
-- [安装技能](install-skill.md) — `/apply-harness` 后注册斜杠命令
+- [安装技能](install-skill.md) — Step 5.5 没把斜杠命令注册成功时再跑一次
 - [技能升级操作手册](../upgrade-harness.md) — npx 用户日常升级
 - [门禁层](../gate-layer.md) — scripts / hooks 怎么跑、和 ②③⑤ 出口的关系
