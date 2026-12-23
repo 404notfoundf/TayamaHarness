@@ -88,6 +88,8 @@ AI 自动检测项目语言，生成 `.harness/` 目录并应用完整规范体�
 ### 相关文档
 
 - [PRD 平台架构详解](prd-platform-architecture.md)
+- [平台 vs Skill 边界](platform-vs-skill-boundary.md)
+- [技能缺口清单](skill-development-roadmap.md)
 - [PRD 平台变更管理](change-management-prd.md)
 - [PRD 平台 API 文档](prd-platform-api.md)
 - [使用教程](prd-usage-tutorial.md)

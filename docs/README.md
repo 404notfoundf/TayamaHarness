@@ -17,6 +17,8 @@
 - [学习路径](learning-path.md) — 学习目标与方法（知识星球专栏版）
 - [吸收清单](absorb-list.md) — 《AI 驱动研发体系的实践和思考》→ 脚手架的吸收规划与实施清单
 - [吸收落地使用指南](absorb-usage-guide.md) — 新资产怎么用、如何与 6 阶段流水线联动
+- [平台 vs Skill 边界](platform-vs-skill-boundary.md) — 能力归 Harness Flow 还是技能包
+- [技能缺口清单](skill-development-roadmap.md) — 对照后仍缺什么；本轮不落地新技能
 
 ## 专栏文章
 
@@ -139,6 +141,8 @@ Harness 方法论与技术实践的深度拆解系列（共 51 篇，图文并�
 | [4 文档拆分算法详解](4-document-split-algorithm.md) | 章节树构建、分类器加权评分、提取器实现细节 |
 | [Change 算法详解](change-core-algorithm.md) | ChangeComposer 8 模块、流水线推进、看板映射 |
 | [平台架构详解](prd-platform-architecture.md) | 架构设计文档（文字版） |
+| [平台 vs Skill 边界](platform-vs-skill-boundary.md) | 可行性、审批、度量归平台；仓库内流水线归技能包 |
+| [端到端能力对照清单](ok-platform-feature-list.md) | 《别只盯着 AI Coding》摘录，不是已实现功能表 |
 
 ### 使用指南
 
