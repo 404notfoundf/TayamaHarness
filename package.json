@@ -17,7 +17,13 @@
     "fix:hooks": "node scripts/fix-hook-settings.mjs",
     "bot:build": "npm --prefix apps/harness-bot run build:assets",
     "bot:test": "npm --prefix apps/harness-bot test && npm --prefix apps/harness-bot run test:mcp",
-    "bot:mcp": "node apps/harness-bot/mcp/server.mjs"
+    "bot:mcp": "node apps/harness-bot/mcp/server.mjs",
+    "start:bot": "node scripts/start-harness-bot.mjs",
+    "start:bot:openmaus": "node scripts/start-openmausbot-harness-bot.mjs",
+    "install:dsh-skills": "node scripts/install-dsh-skills.mjs",
+    "uninstall:dsh-skills": "node scripts/install-dsh-skills.mjs --remove",
+    "install:openmausbot-skills": "node apps/harness-bot/scripts/install-openmausbot-skills.mjs",
+    "check": "npm --prefix apps/harness-bot run check"
   },
   "packageManager": "npm@10.9.4"
 }

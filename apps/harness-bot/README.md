@@ -39,6 +39,18 @@ draft → analyzing → coding → testing → reviewing → ci → verifying �
 
 ---
 
+一键启动见仓库根：
+
+```bash
+npm run start:bot                 # DSH / DS Bot
+npm run start:bot:openmaus        # OpenMausBot
+npm run install:dsh-skills        # 把渲染技能拍平装进 DSH / Codex / Claude Code
+```
+
+完整说明见 [docs/harness-bot.md](../../docs/harness-bot.md)。
+
+---
+
 ## 2. 构建
 
 要求 Node ≥ 22。Windows 跑门禁需要 Git Bash。

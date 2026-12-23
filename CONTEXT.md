@@ -29,7 +29,11 @@ tayama-harness-skills/
 │   ├── list-skills.sh
 │   ├── sync-version.mjs
 │   ├── fix-hook-settings.mjs
-│   └── upgrade-harness.py
+│   ├── upgrade-harness.py
+│   ├── install-dsh-skills.mjs
+│   ├── start-harness-bot.mjs
+│   ├── start-openmausbot-harness-bot.mjs
+│   └── install-dev-profile.mjs
 ├── apps/
 │   └── harness-bot/         # 聊天宿主入口：MCP + DSH 插件，驱动同一套流水线
 ├── skills/

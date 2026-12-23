@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <title>安装流程</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="1100" fill="url(#bg)" rx="12"/>
+
+  <text x="600" y="38" text-anchor="middle" font-size="23" font-weight="bold" fill="#1e293b">npm run install:dsh-skills 安装流程</text>
+  <text x="600" y="62" text-anchor="middle" font-size="12" fill="#64748b">自动构建 → 收集技能 → 逐目标安装 → 写清单；全部步骤幂等</text>
+
+  <!-- start -->
+  <rect x="390" y="90" width="420" height="48" rx="24" fill="#4f46e5" filter="url(#shadow)"/>
+  <text x="600" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">npm run install:dsh-skills</text>
+  <line x1="600" y1="138" x2="600" y2="164" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- parse -->
+  <rect x="360" y="168" width="480" height="60" rx="9" fill="#eef2ff" stroke="#a5b4fc" filter="url(#shadow)"/>
+  <text x="600" y="192" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#3730a3">解析参数与目标</text>
+  <text x="600" y="212" text-anchor="middle" font-size="9.5" fill="#475569">--lang · --project · --target · --source · --build · --no-build</text>
+  <line x1="600" y1="228" x2="600" y2="254" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- ensureAssets diamond -->
+  <polygon points="600,258 760,320 600,382 440,320" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="600" y="312" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">技能资产最新？</text>
+  <text x="600" y="332" text-anchor="middle" font-size="9" fill="#a16207">check:assets 退出码 0</text>
+
+  <!-- 是 -->
+  <line x1="600" y1="382" x2="600" y2="410" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="612" y="400" font-size="9.5" fill="#059669">是</text>
+
+  <!-- 否 → build -->
+  <line x1="760" y1="320" x2="866" y2="320" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <text x="810" y="308" text-anchor="middle" font-size="9.5" fill="#d97706">否 / --build</text>
+  <rect x="870" y="284" width="290" height="72" rx="9" fill="#fef3c7" stroke="#fcd34d" filter="url(#shadow)"/>
+  <text x="1015" y="309" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">build:assets</text>
+  <text x="1015" y="329" text-anchor="middle" font-size="9.5" fill="#78350f">失败则 [FAIL] 中止</text>
+  <path d="M1015 356 V410 H840" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow-green)"/>
+  <text x="1025" y="388" font-size="9" fill="#059669">构建后继续</text>
+
+  <!-- collect -->
+  <rect x="360" y="414" width="480" height="70" rx="9" fill="#eef2ff" stroke="#a5b4fc" filter="url(#shadow)"/>
+  <text x="600" y="440" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#3730a3">collectSkills()</text>
+  <text x="600" y="460" text-anchor="middle" font-size="9.5" fill="#475569">扫描 &lt;source&gt;/&lt;lang&gt;/&lt;bundle&gt;/SKILL.md</text>
+  <text x="600" y="476" text-anchor="middle" font-size="9" fill="#64748b">校验 name / description / kebab-case / 重名 · 计算 hashTree</text>
+  <line x1="600" y1="484" x2="600" y2="510" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- validate diamond -->
+  <polygon points="600,514 750,572 600,630 450,572" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="600" y="566" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">全部校验通过？</text>
+  <text x="600" y="585" text-anchor="middle" font-size="9" fill="#a16207">name / description / 重名</text>
+
+  <!-- 否 → fail -->
+  <line x1="750" y1="572" x2="866" y2="572" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="810" y="560" text-anchor="middle" font-size="9.5" fill="#dc2626">否</text>
+  <rect x="870" y="534" width="290" height="76" rx="9" fill="#fef2f2" stroke="#fca5a5" filter="url(#shadow)"/>
+  <text x="1015" y="559" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">[FAIL] 中止</text>
+  <text x="1015" y="579" text-anchor="middle" font-size="9.5" fill="#7f1d1d">退出码 1，不写入任何目标</text>
+  <text x="1015" y="597" text-anchor="middle" font-size="9" fill="#b91c1c">修复源技能后重跑</text>
+
+  <!-- 是 → per target -->
+  <line x1="600" y1="630" x2="600" y2="658" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="612" y="648" font-size="9.5" fill="#059669">是</text>
+
+  <!-- per target box -->
+  <rect x="250" y="662" width="700" height="356" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="600" y="690" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5b21b6">对每个 target 执行 installInto()</text>
+  <text x="600" y="708" text-anchor="middle" font-size="9.5" fill="#6d28d9">目标默认：~/.agents/skills（DSH / Codex） + ~/.claude/skills（Claude Code）</text>
+
+  <rect x="290" y="724" width="620" height="44" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text x="600" y="743" text-anchor="middle" font-size="11" font-weight="bold" fill="#4c1d95">1. 读取 &lt;target&gt;/.harness-dsh-skills.json</text>
+  <text x="600" y="759" text-anchor="middle" font-size="9" fill="#64748b">清单损坏 → 按空清单处理并 WARN</text>
+
+  <rect x="290" y="778" width="620" height="44" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text x="600" y="797" text-anchor="middle" font-size="11" font-weight="bold" fill="#4c1d95">2. cleanLegacy() 清理无清单旧安装</text>
+  <text x="600" y="813" text-anchor="middle" font-size="9" fill="#64748b">只删顶层 · 保留 find-skills / .system / 用户技能</text>
+
+  <rect x="290" y="832" width="620" height="44" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text x="600" y="851" text-anchor="middle" font-size="11" font-weight="bold" fill="#4c1d95">3. 逐技能处理同名冲突</text>
+  <text x="600" y="867" text-anchor="middle" font-size="9" fill="#64748b">清单内覆盖 · 受管 symlink 替换 · 同名技能覆盖 · 否则跳过（--force）</text>
+
+  <rect x="290" y="886" width="620" height="44" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text x="600" y="905" text-anchor="middle" font-size="11" font-weight="bold" fill="#4c1d95">4. cpSync 复制技能 + 更新清单条目</text>
+  <text x="600" y="921" text-anchor="middle" font-size="9" fill="#64748b">name → { lang, hash, source }；资源文件随 SKILL.md 一起复制</text>
+
+  <rect x="290" y="940" width="620" height="44" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text x="600" y="959" text-anchor="middle" font-size="11" font-weight="bold" fill="#4c1d95">5. 完整安装删除源中已不存在的清单技能</text>
+  <text x="600" y="975" text-anchor="middle" font-size="9" fill="#64748b">--lang 模式跳过此步，避免误删其它语言</text>
+
+  <!-- 冲突分支 -->
+  <path d="M910 854 H1010 V820" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow-amber)"/>
+  <rect x="1000" y="760" width="170" height="58" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="1085" y="782" text-anchor="middle" font-size="10" font-weight="bold" fill="#9a3412">无法确认</text>
+  <text x="1085" y="800" text-anchor="middle" font-size="9" fill="#c2410c">默认跳过；--force 覆盖</text>
+
+  <!-- done -->
+  <line x1="600" y1="1018" x2="600" y2="1044" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="360" y="1048" width="480" height="40" rx="20" fill="#059669" filter="url(#shadow)"/>
+  <text x="600" y="1073" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">写回 manifest → 完成</text>
+</svg>

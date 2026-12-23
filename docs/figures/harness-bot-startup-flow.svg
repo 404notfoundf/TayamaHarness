@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <title>harness-bot 启动脚本流程</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="1200" fill="url(#bg)" rx="12"/>
+
+  <text x="600" y="40" text-anchor="middle" font-size="23" font-weight="bold" fill="#1e293b">一键启动脚本流程</text>
+  <text x="600" y="62" text-anchor="middle" font-size="12" fill="#64748b">npm run start:bot · 按需构建资产、安装 profile，然后启动 dsh --profile dev</text>
+
+  <!-- 开始 -->
+  <rect x="420" y="80" width="360" height="50" rx="25" fill="#4f46e5" filter="url(#shadow)"/>
+  <text x="600" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">npm run start:bot</text>
+  <text x="600" y="119" text-anchor="middle" font-size="9.5" fill="#c7d2fe">scripts/start-harness-bot.mjs</text>
+  <line x1="600" y1="130" x2="600" y2="150" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- 解析参数 -->
+  <rect x="300" y="154" width="600" height="62" rx="8" fill="#eef2ff" stroke="#a5b4fc" filter="url(#shadow)"/>
+  <text x="600" y="177" text-anchor="middle" font-size="12" font-weight="bold" fill="#3730a3">解析参数 / 环境变量</text>
+  <text x="600" y="196" text-anchor="middle" font-size="9.5" fill="#475569">--check · --rebuild · --no-build · --reinstall-profile · --clone-ds-bot · 其余透传 dsh</text>
+  <text x="600" y="210" text-anchor="middle" font-size="9" fill="#64748b">DS_BOT_PATH · HARNESS_BOT_PATH · DSH_HOME · DSH_BIN</text>
+  <line x1="600" y1="216" x2="600" y2="240" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- 1 检查环境 -->
+  <rect x="330" y="244" width="540" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd" filter="url(#shadow)"/>
+  <text x="600" y="268" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">1 检查运行环境</text>
+  <text x="600" y="287" text-anchor="middle" font-size="9.5" fill="#475569">Node ≥ 22.19 · DS-Bot 的 plugin.js / client.js / link.js · dsh 命令</text>
+  <text x="600" y="303" text-anchor="middle" font-size="9" fill="#64748b">dsh 版本偏离 0.2.2 只警告，不阻断</text>
+  <line x1="600" y1="312" x2="600" y2="332" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- D1 -->
+  <polygon points="470,386 600,336 730,386 600,436" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="600" y="382" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">DS-Bot 存在？</text>
+  <text x="600" y="400" text-anchor="middle" font-size="9" fill="#a16207">docs 检查</text>
+
+  <text x="612" y="454" font-size="9.5" fill="#059669">是</text>
+  <line x1="600" y1="436" x2="600" y2="456" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+
+  <text x="748" y="380" font-size="9.5" fill="#dc2626">否</text>
+  <line x1="730" y1="386" x2="812" y2="386" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="816" y="346" width="310" height="80" rx="8" fill="#fef2f2" stroke="#fca5a5" filter="url(#shadow)"/>
+  <text x="971" y="369" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">git clone DS-Bot</text>
+  <text x="971" y="388" text-anchor="middle" font-size="9.5" fill="#7f1d1d">仅当指定 --clone-ds-bot</text>
+  <text x="971" y="407" text-anchor="middle" font-size="9" fill="#b91c1c">clone 失败 / 未指定 → 退出 1</text>
+
+  <path d="M971 426 V494 H880" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow-green)"/>
+  <text x="982" y="474" font-size="9" fill="#059669">clone 成功后继续</text>
+
+  <!-- 2 检查资产 -->
+  <rect x="330" y="460" width="540" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd" filter="url(#shadow)"/>
+  <text x="600" y="484" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">2 检查技能资产</text>
+  <text x="600" y="503" text-anchor="middle" font-size="9.5" fill="#475569">registry.json 存在 + check-assets.mjs（sha256）</text>
+  <text x="600" y="519" text-anchor="middle" font-size="9" fill="#64748b">校验 assets/ 与 skills/ 是否一致</text>
+  <line x1="600" y1="528" x2="600" y2="548" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- D2 -->
+  <polygon points="470,602 600,552 730,602 600,652" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="600" y="598" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">资产一致？</text>
+  <text x="600" y="616" text-anchor="middle" font-size="9" fill="#a16207">--rebuild 时强制重建</text>
+
+  <text x="612" y="670" font-size="9.5" fill="#059669">是</text>
+  <line x1="600" y1="652" x2="600" y2="672" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+
+  <text x="748" y="596" font-size="9.5" fill="#dc2626">否</text>
+  <line x1="730" y1="602" x2="812" y2="602" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="816" y="562" width="310" height="80" rx="8" fill="#fffbeb" stroke="#fcd34d" filter="url(#shadow)"/>
+  <text x="971" y="585" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">构建技能资产</text>
+  <text x="971" y="604" text-anchor="middle" font-size="9.5" fill="#78350f">build-assets.mjs</text>
+  <text x="971" y="623" text-anchor="middle" font-size="9.5" fill="#78350f">npm run check</text>
+
+  <path d="M971 642 V710 H880" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow-green)"/>
+  <text x="982" y="692" font-size="9" fill="#059669">构建成功后继续</text>
+
+  <!-- 3 检查 profile -->
+  <rect x="330" y="676" width="540" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd" filter="url(#shadow)"/>
+  <text x="600" y="700" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">3 检查 DSH dev profile</text>
+  <text x="600" y="719" text-anchor="middle" font-size="9.5" fill="#475569">~/.dsh/profiles/dev 链接是否指向本仓库与本地 DS-Bot</text>
+  <text x="600" y="735" text-anchor="middle" font-size="9" fill="#64748b">defaultPreset: workspace-write 是否存在</text>
+  <line x1="600" y1="744" x2="600" y2="764" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- D3 -->
+  <polygon points="470,818 600,768 730,818 600,868" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="600" y="814" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">profile 就绪？</text>
+  <text x="600" y="832" text-anchor="middle" font-size="9" fill="#a16207">--reinstall-profile 强制重装</text>
+
+  <text x="612" y="886" font-size="9.5" fill="#059669">是</text>
+  <line x1="600" y1="868" x2="600" y2="888" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+
+  <text x="748" y="812" font-size="9.5" fill="#dc2626">否</text>
+  <line x1="730" y1="818" x2="812" y2="818" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="816" y="778" width="310" height="80" rx="8" fill="#f5f3ff" stroke="#ddd6fe" filter="url(#shadow)"/>
+  <text x="971" y="801" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">安装 / 修复 profile</text>
+  <text x="971" y="820" text-anchor="middle" font-size="9.5" fill="#6d28d9">pnpm install</text>
+  <text x="971" y="839" text-anchor="middle" font-size="9.5" fill="#6d28d9">install-dev-profile.mjs</text>
+
+  <path d="M971 858 V926 H880" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow-green)"/>
+  <text x="982" y="908" font-size="9" fill="#059669">安装成功后继续</text>
+
+  <!-- D4 -->
+  <polygon points="470,942 600,892 730,942 600,992" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="600" y="938" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">--check？</text>
+  <text x="600" y="956" text-anchor="middle" font-size="9" fill="#a16207">只检查，不启动</text>
+
+  <text x="612" y="1010" font-size="9.5" fill="#059669">否</text>
+  <line x1="600" y1="992" x2="600" y2="1012" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+
+  <text x="748" y="936" font-size="9.5" fill="#dc2626">是</text>
+  <line x1="730" y1="942" x2="812" y2="942" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="816" y="907" width="310" height="70" rx="8" fill="#f8fafc" stroke="#94a3b8" filter="url(#shadow)"/>
+  <text x="971" y="930" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">输出 OK / NOT READY</text>
+  <text x="971" y="949" text-anchor="middle" font-size="9.5" fill="#475569">exit 0 / 1</text>
+  <text x="971" y="966" text-anchor="middle" font-size="9" fill="#64748b">列出缺失项与修复建议</text>
+
+  <!-- 启动 -->
+  <rect x="330" y="1016" width="540" height="68" rx="8" fill="#ecfdf5" stroke="#6ee7b7" filter="url(#shadow)"/>
+  <text x="600" y="1040" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">4 启动 dsh --profile dev</text>
+  <text x="600" y="1059" text-anchor="middle" font-size="9.5" fill="#475569">透传 --port / --host / --no-open / --trusted-host / --public-url</text>
+  <text x="600" y="1075" text-anchor="middle" font-size="9" fill="#64748b">宿主加载 dsh-web-app + ds-bot + harness-bot</text>
+  <line x1="600" y1="1084" x2="600" y2="1104" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+
+  <!-- 结果 -->
+  <rect x="330" y="1108" width="540" height="68" rx="8" fill="#eef2ff" stroke="#a5b4fc" filter="url(#shadow)"/>
+  <text x="600" y="1132" text-anchor="middle" font-size="12" font-weight="bold" fill="#3730a3">DSH Web 就绪</text>
+  <text x="600" y="1151" text-anchor="middle" font-size="9.5" fill="#475569">http://127.0.0.1:3080/?token=…</text>
+  <text x="600" y="1167" text-anchor="middle" font-size="9" fill="#64748b">默认自动打开浏览器；--no-open 关闭</text>
+
+  <text x="600" y="1196" text-anchor="middle" font-size="10" fill="#64748b">所有检查幂等：已就绪即跳过；任一步失败以非 0 退出码结束，不进入下一步</text>
+</svg>

@@ -29,3 +29,6 @@ target/
 # Environment
 .env
 !.env.example
+
+# Local Bot host checkouts (DS-Bot / OpenMausBot)
+.dev-deps/

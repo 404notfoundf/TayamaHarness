@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **按本仓库口径合入使用手册、门禁原理、Bot 启动脚本与全局技能安装器**：`docs/harness-usage.md`、`docs/harness-principles/`、`docs/harness-bot.md`、`docs/install-dsh-skills.md` 改成 TayamaHarness 品牌、当前流水线和 Java / Python / Go / Rust / Frontend。新增 `install-dsh-skills`、`start-harness-bot`、`start-openmausbot-harness-bot`、`install-dev-profile`。不合宣传稿，不恢复 PHP
+
 - **对齐 Owner Agent、流水线文档与 Bot 宿主说明**：`owner.md`、README 快速开始、6 阶段文档、开发流程规范、`harness-status` 待办建议和学习路径补上 `impact-analysis` / `tech-design` / `human-review-guide`。Bot 补 Kettu / Cursor / Claude Code 可复制的 MCP 配置与通用 MCP 规则；语言检测改走 `assets/detect.json`；`harness_apply` 写明不跑 `install-skill`
 
 - **修正待办口径与语言检测**：`analyzing` 待办先跑 `harnessing`；README 技能清单按主链排序。Python 识别 `uv.lock` / `poetry.lock` 与单独的 `manage.py`；根目录只有弱信号时再看一层子目录，多语言混合则要求显式传入 `language`；`harness_apply` 的 `language` 覆盖自动检测

@@ -69,4 +69,4 @@ Windows 跑 shell hooks 需要 Git Bash。缺 bash/node 时保留 scripts，hook
 
 升级还会按 apply Step 7.3 处理宿主 hooks：检测到的 Claude Code / Gemini / Codex / Cline / OpenCode 多宿主并存；没有配置就新建，已有则按事件名合并。Codex 只认 `.codex/` 目录。合并前备份宿主配置，校验失败则恢复并让升级失败。Cursor 只更新 scripts。
 
-详见 [技能升级操作手册](upgrade-harness.md)、[apply-harness](skills/apply-harness.md)。
+详见 [技能升级操作手册](upgrade-harness.md)、[apply-harness](skills/apply-harness.md)、[实际项目落地使用手册](harness-usage.md)、[门禁体系原理](harness-principles/00-overview.md)。

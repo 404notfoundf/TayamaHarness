@@ -42,7 +42,7 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 
 完整步骤、会覆盖什么、找不到脚本怎么办：见 **[技能升级操作手册](docs/upgrade-harness.md)**。
 
-聊天宿主（Kettu / Cursor / OpenMausBot / DS Bot）走 **[Harness Bot](apps/harness-bot/README.md)**：MCP 为主入口，按同一套 `change.md` 状态机推进。
+聊天宿主（Kettu / Cursor / OpenMausBot / DS Bot）走 **[Harness Bot](docs/harness-bot.md)**：MCP 为主入口，按同一套 `change.md` 状态机推进。真项目接入清单见 **[使用手册](docs/harness-usage.md)**。
 
 安装完成后，在 `.harness/` 目录下已注册 30+ 个技能，通过斜杠命令驱动 6 阶段流水线：
 
@@ -163,6 +163,10 @@ tayama-harness-skills/
 │   ├── harness-overview.md        # Harness Engineering 总览
 │   ├── upgrade-harness.md         # 技能升级操作手册
 │   ├── gate-layer.md              # 确定性门禁层
+│   ├── harness-usage.md           # 实际项目落地使用手册
+│   ├── harness-principles/        # 门禁脚本原理
+│   ├── harness-bot.md             # Harness Bot 启动与接入
+│   ├── install-dsh-skills.md      # 全局技能安装脚本
 │   ├── owner-agent.md             # Owner Agent 概念
 │   ├── sdd-tdd.md                 # SDD-TDD 方法论
 │   ├── 6-stage-pipeline.md        # 6 阶段流水线
@@ -173,7 +177,11 @@ tayama-harness-skills/
 │   ├── list-skills.sh             # 列出所有技能
 │   ├── sync-version.mjs           # 把 package.json 版本同步到 plugin.json
 │   ├── fix-hook-settings.mjs      # 把旧版 hooks 数组配置改成按事件名分组的对象
-│   └── upgrade-harness.py         # 转发到 apply-harness/scripts（本仓库开发用）
+│   ├── upgrade-harness.py         # 转发到 apply-harness/scripts（本仓库开发用）
+│   ├── install-dsh-skills.mjs     # 把渲染技能拍平装进 DSH / Codex / Claude Code
+│   ├── start-harness-bot.mjs      # DSH / DS Bot 一键启动
+│   ├── start-openmausbot-harness-bot.mjs  # OpenMausBot 一键启动
+│   └── install-dev-profile.mjs    # 写入 DSH dev profile
 ├── skills/
 │   ├── apply-harness/             # ★ 入口技能（/apply-harness）
 │   │   └── scripts/upgrade-harness.py   # 已有项目的保守升级（随 npx 分发）
@@ -239,11 +247,12 @@ tayama-harness-skills/
 3. **[SDD-TDD 方法论](docs/sdd-tdd.md)** — 了解规格驱动 + 测试驱动开发
 4. **[6 阶段流水线](docs/6-stage-pipeline.md)** — 了解完整流水线
 5. **[确定性门禁层](docs/gate-layer.md)** — scripts / hooks 与 ②③⑤ 出口
-6. **[变更管理](docs/change-management.md)** — 了解变更状态机
-7. **[技能升级操作手册](docs/upgrade-harness.md)** — 已有项目如何更新技能包
-8. **[Harness Bot](apps/harness-bot/README.md)** — 聊天宿主如何用 MCP 驱动同一套流水线
-9. **语言规范** — 选择你的语言：[Java](docs/languages/java.md) / [Python](docs/languages/python.md) / [Go](docs/languages/golang.md) / [Rust](docs/languages/rust.md) / [Frontend](docs/languages/frontend.md)
-10. **各技能文档** — 在 `docs/skills/` 目录下
+6. **[实际项目落地使用手册](docs/harness-usage.md)** — 真项目接入与日常推进
+7. **[变更管理](docs/change-management.md)** — 了解变更状态机
+8. **[技能升级操作手册](docs/upgrade-harness.md)** — 已有项目如何更新技能包
+9. **[Harness Bot](docs/harness-bot.md)** — 聊天宿主如何用 MCP 驱动同一套流水线
+10. **语言规范** — 选择你的语言：[Java](docs/languages/java.md) / [Python](docs/languages/python.md) / [Go](docs/languages/golang.md) / [Rust](docs/languages/rust.md) / [Frontend](docs/languages/frontend.md)
+11. **各技能文档** — 在 `docs/skills/` 目录下
 
 > 📖 **完整文档中心**: [docs/README.md](docs/README.md)
 >
