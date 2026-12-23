@@ -18,7 +18,7 @@
 | **C. 实时事实入口** | `动态事实来源.md` + `skill-dependencies.json` | `.harness/` |
 | **D. 治理与冷启动** | `legacy-bootstrap`、`knowledge-health` 两个新技能 + 归档回流机制 | `.harness/skills/` |
 
-同时，**6 个流水线技能被焊入了对新资产的消费点**（见 §4），这是"联动"的核心。
+同时，**流水线技能被焊入了对新资产的消费点**（见 §4），这是"联动"的核心。编码前还有 `impact-analysis`、`tech-design`，评审后还有 `human-review-guide`。
 
 ---
 
@@ -110,9 +110,12 @@ prd.md (REQ/AC)
 | 阶段 | 技能 | 消费的新资产 | 门禁变化 |
 |------|------|-------------|---------|
 | ① 需求分析 | `harnessing` | 读 `wiki/*`（业务规则）+ `tech/*`（技术链路）；复杂需求落 `prd.md` | 规格明确、AC 可测试、≥3 边界 |
+| 编码前 | `impact-analysis` | 扫调用点、配置、测试夹具 | 写出 `impact.md` |
+| 编码前 | `tech-design` | 读影响面与 `prd.md`，写 `solution.md` | `solution.md` 为 `confirmed` 后才编码 |
 | ② 编码实现 | `coding-skill` | 读 `tech/*`；**iterations 门禁**（solution/design 未确认禁编码） | 失败测试转绿 + V6 + 独立复核 + 符合规范 |
 | ③ 单测编写 | `unit-test-write` | 从 `test/design.md` 提取 AC/边界建测试点映射 | 覆盖率 ≥80% + AC/边界/降级全覆盖 + 阶段出口复核 |
 | ④ 专家评审 | `expert-reviewer` | **对账 REQ/AC/TC**（每条 REQ 有任务、每条 AC 有 TC、无孤立 TC） | 双轴报告落盘且 0 个 🔴 |
+| 评审后 | `human-review-guide` | 给人 3～5 条意图级核查 | 人确认放行后才进入 CI |
 | ⑤ CI 门禁 | `unit-test-ci` | **证据门禁**（`test/report.md` 无真实执行证据 → 退回 ③） | 全量 CI 全绿；有脚本时落盘 `gate-*.md` |
 | ⑥ 部署验证 | `deploy-verify` | 读 `动态事实来源.md` 回查真实状态；通过后同步 `wiki/`+`tech/` | 冒烟 + 健康检查 + 回滚预案 |
 
@@ -131,9 +134,14 @@ graph LR
     F[动态事实来源.md] -.实时查询.-> DV
 
     H[① harnessing] -->|读 W/T, 产出 P| P
-    COD[② coding-skill] -->|读 T, 门禁 S/D| S
+    IA[impact-analysis] --> TD[tech-design]
+    TD -->|确认 S| COD[② coding-skill]
+    H --> IA
+    COD -->|读 T, 门禁 S/D| S
     UT[③ unit-test-write] -->|读 D| C2
     ER[④ expert-reviewer] -.对账 P/S/C2.-> P
+    HR[human-review-guide] --> CI
+    ER --> HR
     CI[⑤ unit-test-ci] -.证据门禁 R.-> R
     DV[⑥ deploy-verify] -.读 F, 回流 W/T.-> F
 

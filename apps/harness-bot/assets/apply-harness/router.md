@@ -1,17 +1,17 @@
 # apply-harness 路由索引
 
-> 由构建脚本从源 `apply-harness/SKILL.md`（113936 字符）自动拆分。
+> 由构建脚本从源 `apply-harness/SKILL.md`（113956 字符）自动拆分。
 > Bot 初始化项目时先读本索引，再按步骤读取 `references/steps/*.md` 与对应框架参数块，**不要整体加载源技能**。
 
 ## 步骤索引
 
 | # | 步骤 | 文件 | 字符 |
 |---|---|---|---|
-| 1 | Step 1: 检测项目语言与框架 | `references/steps/step-1.md` | 7702 |
+| 1 | Step 1: 检测项目语言与框架 | `references/steps/step-1.md` | 7690 |
 | 2 | Step 2: 读取项目名称 | `references/steps/step-2.md` | 415 |
 | 3 | Step 3: 渲染 owner.md（灵魂生成） | `references/steps/step-3.md` | 696 |
 | 4 | Step 4: 复制规则文件 | `references/steps/step-4.md` | 1077 |
-| 5 | Step 5: 渲染技能模板 + 复制技能文件 | `references/steps/step-5.md` | 9397 |
+| 5 | Step 5: 渲染技能模板 + 复制技能文件 | `references/steps/step-5.md` | 9429 |
 | 6 | Step 5.5: 检测当前 AI 工具并生成技能目录 | `references/steps/step-5-5.md` | 3241 |
 | 7 | Step 6: 初始化变更追踪 | `references/steps/step-6.md` | 336 |
 | 8 | Step 6.1: 初始化机器可读迭代协议（可选增强） | `references/steps/step-6-1.md` | 660 |

@@ -104,6 +104,14 @@ test('applyProject refuses php', () => {
   assert.match(result.reason, /java\|python\|go\|rust\|frontend/)
 })
 
+test('applyProject language override wins over a mismatched detection', () => {
+  const root = makeProject({ files: { 'package.json': '{"name":"workspace"}' } })
+  const result = applyProject(root, { language: 'java' })
+  assert.equal(result.ok, true)
+  assert.match(result.project, /java \/ unknown/)
+  assert.ok(existsSync(join(root, '.harness', 'skills', 'java')))
+})
+
 function seedCodingReady(root, changeId = 'C-001') {
   const changeDir = join(root, '.harness', 'changes', changeId)
   mkdirSync(changeDir, { recursive: true })

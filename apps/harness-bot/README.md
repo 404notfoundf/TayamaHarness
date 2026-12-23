@@ -62,17 +62,82 @@ npm run check
 node apps/harness-bot/mcp/server.mjs --project <项目绝对路径>
 ```
 
-也可以设 `HARNESS_PROJECT=<项目绝对路径>`。
+也可以设 `HARNESS_PROJECT=<项目绝对路径>`。路径必须是绝对路径。Windows 上把示例里的路径换成实际盘符路径。
+
+把 `<repo>` 换成本仓库绝对路径，把 `<项目绝对路径>` 换成要推进的业务仓库。
+
+### Cursor
+
+项目级写 `.cursor/mcp.json`：
+
+```json
+{
+  "mcpServers": {
+    "harness": {
+      "command": "node",
+      "args": [
+        "<repo>/apps/harness-bot/mcp/server.mjs",
+        "--project",
+        "<项目绝对路径>"
+      ]
+    }
+  }
+}
+```
+
+若宿主支持 Standing instructions，粘贴 [`templates/mcp/soul.md`](templates/mcp/soul.md)。
+
+### Claude Code
+
+项目根写 `.mcp.json`：
+
+```json
+{
+  "mcpServers": {
+    "harness": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "<repo>/apps/harness-bot/mcp/server.mjs",
+        "--project",
+        "<项目绝对路径>"
+      ]
+    }
+  }
+}
+```
+
+也可以：
+
+```bash
+claude mcp add harness -- node <repo>/apps/harness-bot/mcp/server.mjs --project <项目绝对路径>
+```
+
+Claude Code 会给工具名加前缀，例如 `mcp__harness__harness_status`。
+
+### Kettu
+
+Kettu 走 MCP，不加载 DSH 插件。可在项目根放 `.mcp.json`（与上面 Claude Code 相同），或在 Kettu 的 MCP 库里加一条 stdio server：command 为 `node`，args 指向 `mcp/server.mjs` 并带 `--project`。Kettu 会先询问是否启动该 server。Standing instructions 用 [`templates/mcp/soul.md`](templates/mcp/soul.md)。
+
+### 其他宿主
 
 | 宿主 | 怎么接 |
 |---|---|
-| Kettu / Cursor / Claude Code | 把上面的 command MCP 配进宿主，并提供项目路径 |
 | OpenMausBot | 见 [`templates/openmausbot/README.md`](templates/openmausbot/README.md)；单 Bot 时可自动解析 working folder |
 | DSH / DS Bot | 加载 `plugin.js`，由宿主注入 `tools` 与 `systemPrompt` |
 
 七个工具：`harness_status`、`harness_route`、`harness_skill`、`harness_apply`、`harness_change_new`、`harness_change_set`、`harness_gate_run`。
 
+`harness_apply` 只把模板写进 `.harness/`，不跑 `install-skill`，也不往宿主注册斜杠命令。阶段说明用 `harness_skill` 加载。
+
 `analyzing` 阶段按顺序跑 `harnessing` → `impact-analysis` → `tech-design`。`reviewing` 在专家评审 0 个 🔴 之后跑 `human-review-guide`。
+
+通用 MCP 规则由 `prompt.js` 生成：
+
+```bash
+node scripts/build-mcp-template.mjs
+node scripts/build-mcp-template.mjs --check
+```
 
 ---
 
@@ -84,6 +149,7 @@ apps/harness-bot/
 ├── mcp/server.mjs         # MCP stdio 入口
 ├── src/plugin/            # 无宿主依赖的状态机、路由、写操作、提示词
 ├── assets/                # 由 build:assets 从 ../../skills 渲染
-├── scripts/               # 资产构建、OpenMausBot 技能安装与 SOUL 生成
+├── scripts/               # 资产构建、MCP / OpenMausBot 技能安装与 SOUL 生成
+├── templates/mcp/         # Kettu / Cursor / Claude Code 的通用 MCP SOUL
 └── templates/openmausbot/ # OpenMausBot 的 SOUL 与接入说明
 ```

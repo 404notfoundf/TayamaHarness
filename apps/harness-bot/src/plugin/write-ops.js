@@ -26,6 +26,11 @@ const ASSETS = join(PLUGIN_ROOT, 'assets')
 const STAGES = ['analyzing', 'coding', 'testing', 'reviewing', 'ci', 'verifying', 'done']
 
 const SUPPORTED_LANGUAGES = new Set(['java', 'python', 'go', 'rust', 'frontend'])
+const DEFAULT_BUILD_TOOL = { java: 'maven', python: 'pip', go: 'go', rust: 'cargo', frontend: 'npm' }
+
+function defaultBuildTool(language) {
+  return DEFAULT_BUILD_TOOL[language] ?? 'unknown'
+}
 
 // Stage transitions that require a recorded human approval before they are allowed.
 // Mirrors prompt.js: analyzing needs sign-off before coding, reviewing needs it
@@ -68,7 +73,14 @@ export function applyProject(cwd = process.cwd(), { language, framework, buildTo
   const root = resolve(cwd)
   const harness = join(root, '.harness')
 
-  const fingerprint = detectProject(root) ?? { language, framework, buildTool }
+  const detected = detectProject(root)
+  const fingerprint = language
+    ? {
+        language,
+        framework: framework ?? (detected?.language === language ? detected.framework : 'unknown'),
+        buildTool: buildTool ?? (detected?.language === language ? detected.buildTool : defaultBuildTool(language)),
+      }
+    : detected
   if (!fingerprint?.language) {
     return { ok: false, reason: 'Could not detect the project language. Pass `language` (java|python|go|rust|frontend) or add a manifest (pom.xml, go.mod, package.json, ...).' }
   }

@@ -22,6 +22,7 @@ function renderApply(args = {}, cwd = process.cwd()) {
     result.alreadyApplied ? 'Harness already applied — refreshed (existing files kept).' : 'Harness applied.',
     `Project: ${result.project}`,
     `Written to ${result.harness}/: ${result.filesWritten} file(s)${result.filesSkipped ? `, ${result.filesSkipped} already present and kept` : ''}.`,
+    'Skills are under `.harness/skills/`. This tool does not run `install-skill` and does not register slash commands in the host; load a stage with `harness_skill`.',
     '',
     'Next: describe a requirement and I will create a change for it at `analyzing`.',
   ]
@@ -122,7 +123,7 @@ export function defineTools(ctx) {
       name: 'harness_apply',
       description: 'Scaffold this project\'s `.harness/` from the harness templates: detect the language, write owner.md, rules, stage skills, gate scripts (harness-gate.sh), change templates, wiki/iterations skeletons, and CONTEXT.md. Call this when the project has no `.harness/` yet (harness_status says so). Idempotent: existing files are kept unless you pass overwrite.',
       parameters: {
-        language: { type: 'string', description: 'Optional language override (java|python|go|rust|frontend) if auto-detection fails' },
+        language: { type: 'string', description: 'Optional language override (java|python|go|rust|frontend). Wins over auto-detection when the scan is wrong or the repo mixes languages.' },
         overwrite: { type: 'boolean', description: 'Set true to re-render files that already exist; default keeps existing ones' },
       },
       output: text(),

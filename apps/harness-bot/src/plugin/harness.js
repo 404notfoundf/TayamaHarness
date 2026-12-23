@@ -1,7 +1,7 @@
 // Pure harness logic: no DSH dependency, so it runs under `node --test` outside a
 // DSH profile. Each `render*` returns the text a tool hands back to the model; the
 // tool definitions in tools.js are thin `defineTool` wrappers over these.
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -126,27 +126,91 @@ export function readChange(harnessRoot, changeId) {
 
 // --- project fingerprint -----------------------------------------------------
 // Which language / framework the project uses, so the router can filter skills.
-// Reads the same signals `assets/detect.json` names, in priority order.
-export function detectProject(harnessRoot) {
-  const signals = [
-    { file: 'pom.xml', contains: 'spring-boot', language: 'java', framework: 'spring-boot', buildTool: 'maven', priority: 100 },
-    { file: 'build.gradle', contains: 'springframework', language: 'java', framework: 'spring-boot', buildTool: 'gradle', priority: 100 },
-    { file: 'pom.xml', language: 'java', framework: 'unknown', buildTool: 'maven', priority: 10 },
-    { file: 'pyproject.toml', contains: 'fastapi', language: 'python', framework: 'fastapi', buildTool: 'uv', priority: 100 },
-    { file: 'pyproject.toml', language: 'python', framework: 'unknown', buildTool: 'uv', priority: 10 },
-    { file: 'go.mod', language: 'go', framework: 'unknown', buildTool: 'go', priority: 10 },
-    { file: 'Cargo.toml', language: 'rust', framework: 'unknown', buildTool: 'cargo', priority: 10 },
-    { file: 'package.json', contains: 'next', language: 'frontend', framework: 'next', buildTool: 'npm', priority: 90 },
-    { file: 'package.json', language: 'frontend', framework: 'unknown', buildTool: 'npm', priority: 10 },
-  ]
-  for (const signal of signals.sort((a, b) => b.priority - a.priority)) {
-    const file = join(harnessRoot, signal.file)
-    if (!existsSync(file)) continue
-    const content = readFileSync(file, 'utf8')
-    if (signal.contains && !content.includes(signal.contains)) continue
-    return { language: signal.language, framework: signal.framework, buildTool: signal.buildTool }
+// Rules come from `assets/detect.json` (the same table apply-harness uses):
+// any listed file may hit; contentAny / contentAll are checked against the
+// concatenated contents of the files that exist; higher priority wins.
+const SUPPORTED_LANGUAGES = new Set(['java', 'python', 'go', 'rust', 'frontend'])
+
+function loadDetectRules(assetsDir = join(PLUGIN_ROOT, 'assets')) {
+  const file = join(assetsDir, 'detect.json')
+  if (!existsSync(file)) return []
+  try {
+    const parsed = JSON.parse(readFileSync(file, 'utf8'))
+    return Array.isArray(parsed?.rules) ? parsed.rules : []
+  } catch {
+    return []
+  }
+}
+
+function ruleMatches(harnessRoot, rule) {
+  const files = Array.isArray(rule?.files) ? rule.files : []
+  const existing = files.filter(name => existsSync(join(harnessRoot, name)))
+  if (existing.length === 0) return false
+  const needsContent = (rule.contentAny?.length ?? 0) > 0 || (rule.contentAll?.length ?? 0) > 0
+  if (!needsContent) return true
+  const content = existing.map(name => readFileSync(join(harnessRoot, name), 'utf8')).join('\n')
+  if (rule.contentAny?.length && !rule.contentAny.some(token => content.includes(token))) return false
+  if (rule.contentAll?.length && !rule.contentAll.every(token => content.includes(token))) return false
+  return true
+}
+
+const SKIP_DETECT_DIRS = new Set(['node_modules', 'dist', 'target', 'build', 'coverage', 'assets'])
+
+function detectAt(harnessRoot, assetsDir) {
+  const rules = [...loadDetectRules(assetsDir)].sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0))
+  for (const rule of rules) {
+    if (!SUPPORTED_LANGUAGES.has(rule.language)) continue
+    if (!ruleMatches(harnessRoot, rule)) continue
+    return { language: rule.language, framework: rule.framework, buildTool: rule.buildTool }
   }
   return undefined
+}
+
+function refinePythonBuildTool(harnessRoot, fingerprint) {
+  if (fingerprint?.language !== 'python') return fingerprint
+  if (existsSync(join(harnessRoot, 'uv.lock'))) return { ...fingerprint, buildTool: 'uv' }
+  if (existsSync(join(harnessRoot, 'poetry.lock'))) return { ...fingerprint, buildTool: 'poetry' }
+  return fingerprint
+}
+
+function detectChildren(harnessRoot, assetsDir) {
+  let names
+  try {
+    names = readdirSync(harnessRoot)
+  } catch {
+    return []
+  }
+  const hits = []
+  for (const name of names) {
+    if (name.startsWith('.') || SKIP_DETECT_DIRS.has(name)) continue
+    const child = join(harnessRoot, name)
+    try {
+      if (!statSync(child).isDirectory()) continue
+    } catch {
+      continue
+    }
+    const hit = refinePythonBuildTool(child, detectAt(child, assetsDir))
+    if (hit) hits.push(hit)
+  }
+  return hits
+}
+
+export function detectProject(harnessRoot, assetsDir = join(PLUGIN_ROOT, 'assets')) {
+  const rootHit = refinePythonBuildTool(harnessRoot, detectAt(harnessRoot, assetsDir))
+  const weak = !rootHit || rootHit.framework === 'unknown'
+  if (!weak) return rootHit
+
+  const childHits = detectChildren(harnessRoot, assetsDir)
+  if (childHits.length === 0) return rootHit
+
+  const languages = new Set(childHits.map(hit => hit.language))
+  if (languages.size > 1) return undefined
+
+  const strong = childHits.find(hit => hit.framework !== 'unknown') ?? childHits[0]
+  if (!rootHit || rootHit.language === strong.language) {
+    return strong.framework !== 'unknown' ? strong : (rootHit ?? strong)
+  }
+  return strong
 }
 
 // --- routing -----------------------------------------------------------------

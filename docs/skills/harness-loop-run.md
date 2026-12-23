@@ -18,14 +18,14 @@
 当前 status = change.md frontmatter 的 status 字段
 steps = 0
 loop:
-  if status == ci:           → 核 review.md 含 Spec / Standards；通过则成功停机
+  if status == reviewing 且 review.md 已有 0 个 🔴: → 核双轴后成功停机，等人跑 human-review-guide
   if status not in 收敛段:    → blocked 停机
   next_skill = 映射表[status]
   steps += 1
   if steps > max_steps:      → 预算耗尽，停机交还人类
   派发 next_skill → fresh subagent（--autonomous，必须跑完该阶段当前出口）
   重读 change.md 的 status（git diff 验证 status 行确实变了）
-  if status == ci 但 review.md 缺双轴 → blocked
+  if status == reviewing 且 review.md 缺双轴 → blocked
   if status 未前进（stuck）:  → stuck-stop，停机交还人类
 ```
 

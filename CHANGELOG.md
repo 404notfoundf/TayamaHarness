@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **对齐 Owner Agent、流水线文档与 Bot 宿主说明**：`owner.md`、README 快速开始、6 阶段文档、开发流程规范、`harness-status` 待办建议和学习路径补上 `impact-analysis` / `tech-design` / `human-review-guide`。Bot 补 Kettu / Cursor / Claude Code 可复制的 MCP 配置与通用 MCP 规则；语言检测改走 `assets/detect.json`；`harness_apply` 写明不跑 `install-skill`
+
+- **修正待办口径与语言检测**：`analyzing` 待办先跑 `harnessing`；README 技能清单按主链排序。Python 识别 `uv.lock` / `poetry.lock` 与单独的 `manage.py`；根目录只有弱信号时再看一层子目录，多语言混合则要求显式传入 `language`；`harness_apply` 的 `language` 覆盖自动检测
+
 - **新增 harness-bot**：MCP 为主入口，DSH 插件与 OpenMausBot 模板共用同一套状态机。语言仅 Java / Python / Go / Rust / Frontend。`analyzing` 走 harnessing → impact-analysis → tech-design；进入 coding 前检查 impact.md 与已确认的 solution.md；进入 ci 前检查放行的 human-review.md
 
 - **补齐技能包缺口并校正文档口径**：新增 `impact-analysis`、`tech-design`、`human-review-guide`、`knowledge-aging`、`repo-discovery`、`onboard-newbie`；方案确认后才编码，人工审查确认后才进 CI。技能状态机统一为 `draft → analyzing → … → done`，平台四阶段单独保留。总览补上 Rust

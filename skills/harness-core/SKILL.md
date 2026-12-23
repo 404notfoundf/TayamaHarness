@@ -17,9 +17,9 @@ description: Harness 核心骨架模板 — 参数化模板化技能（被 apply
     - `domain-modeling`（领域语言维护）/ `research`（外部事实查证）/ `resolving-merge-conflicts`（合并冲突解决）
     - **流水线机制**（harness-* 前缀）：
       - `harness-status` — 变更状态总览（聚合 changes 进度/待办）
-      - `harness-loop-run` — 自主收敛循环引擎（编码→测试→评审到 ci 停机交人）
+      - `harness-loop-run` — 自主收敛循环引擎（编码→测试→评审到 reviewing 停机，等人跑 human-review-guide）
       - `harness-quality` — 质量闸门与报告（真实 check + flow→test 对账 + 人签字放行）
-      - `harness-relate` — 变更关系链管理（六类关系 + impact 影响分析）
+      - `harness-relate` — 变更之间的事后关系链。开工前扫描走 impact-analysis
       - `impact-analysis` — 开工前影响面扫描
       - `tech-design` — 技术方案施工图
       - `human-review-guide` — 意图级人工审查

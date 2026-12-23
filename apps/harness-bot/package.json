@@ -25,6 +25,7 @@
     "mcp/",
     "scripts/install-openmausbot-skills.mjs",
     "scripts/build-openmausbot-template.mjs",
+    "scripts/build-mcp-template.mjs",
     "templates/"
   ],
   "scripts": {
@@ -33,11 +34,13 @@
     "build": "npm run build:assets",
     "build:openmausbot": "node scripts/build-openmausbot-template.mjs",
     "check:openmausbot": "node scripts/build-openmausbot-template.mjs --check",
+    "build:mcp-soul": "node scripts/build-mcp-template.mjs",
+    "check:mcp-soul": "node scripts/build-mcp-template.mjs --check",
     "mcp": "node mcp/server.mjs",
     "test": "node --test src/plugin/*.test.js",
-    "test:mcp": "node --test mcp/server.test.mjs scripts/install-openmausbot-skills.test.mjs scripts/build-openmausbot-template.test.mjs",
+    "test:mcp": "node --test mcp/server.test.mjs scripts/install-openmausbot-skills.test.mjs scripts/build-openmausbot-template.test.mjs scripts/build-mcp-template.test.mjs",
     "check": "node --check plugin.js && node --check src/plugin/entry.js && node --check src/plugin/host.js && node --check src/plugin/harness.js && node --check src/plugin/tools.js && node --check src/plugin/write-ops.js && node --check src/plugin/prompt.js && node scripts/check-assets.mjs",
-    "check:mcp": "node --check mcp/server.mjs && node --check scripts/install-openmausbot-skills.mjs && node --check scripts/build-openmausbot-template.mjs"
+    "check:mcp": "node --check mcp/server.mjs && node --check scripts/install-openmausbot-skills.mjs && node --check scripts/build-openmausbot-template.mjs && node --check scripts/build-mcp-template.mjs && node scripts/build-mcp-template.mjs --check"
   },
   "peerDependencies": {
     "@deepseek-ai/dsh-tools": "*"

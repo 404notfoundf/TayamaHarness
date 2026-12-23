@@ -24,9 +24,9 @@
     - `db-encrypt-toolkit` — 数据库敏感字段加密方案生成器
     - `eventbus-toolkit` — 事件总线工具封装
     - `harness-status` — 变更状态总览（聚合 changes 进度/待办）
-    - `harness-loop-run` — 自主收敛循环引擎（编码→测试→评审到 ci）
+    - `harness-loop-run` — 自主收敛循环引擎（编码→测试→评审到 reviewing 停机，等人跑 human-review-guide）
     - `harness-quality` — 质量闸门与报告（真实 check + flow→test + 人签字）
-    - `harness-relate` — 变更关系链管理（六类关系 + impact 影响分析）
+    - `harness-relate` — 变更之间的事后关系链。开工前扫描走 impact-analysis
     - `harness-e2e` — 端到端测试（主链路/降级链路）
     - `harness-db-design` — 数据库设计（表结构/索引/迁移设计）
     - `harness-api-mock` — API Mock 数据生成
@@ -131,9 +131,9 @@
     ├── db-encrypt-toolkit/        # 数据库敏感字段加密方案生成器
     └── eventbus-toolkit/          # 事件总线工具封装（同步/异步/事务事件）
     ├── harness-status/            # 变更状态总览（聚合 changes 进度/待办）
-    ├── harness-loop-run/          # 自主收敛循环引擎（编码→测试→评审到 ci）
+    ├── harness-loop-run/          # 自主收敛循环引擎（编码→测试→评审到 reviewing 停机）
     ├── harness-quality/           # 质量闸门与报告（真实 check + flow→test + 人签字）
-    ├── harness-relate/            # 变更关系链管理（六类关系 + impact 影响分析）
+    ├── harness-relate/            # 变更之间的事后关系链
     ├── harness-e2e/               # 端到端测试（主链路/降级链路）
     ├── harness-db-design/         # 数据库设计（表结构/索引/约束/迁移设计）
     ├── harness-api-mock/          # API Mock 数据生成（忠于契约）

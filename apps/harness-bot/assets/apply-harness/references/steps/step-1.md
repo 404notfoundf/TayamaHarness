@@ -55,7 +55,7 @@
 | `requirements.txt` + `openai-agents` | OpenAI Agents SDK | pip | 推断 Python 3.x |
 | `requirements.txt`（通用，未匹配） | 询问用户 | pip | 推断 Python 3.x |
 | `setup.py` / `setup.cfg` | 询问用户 | pip | 推断 Python 3.x |
-| `manage.py` + `django` 已安装 | Django | pip | 推断 Python 3.x |
+| `manage.py` 存在 | Django | pip | 推断 Python 3.x |
 
 #### Go 检测
 

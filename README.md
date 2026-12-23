@@ -50,6 +50,10 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 # ① 需求分析 — 打磨需求，生成规格说明书
 /harnessing
 
+# 编码前 — 扫影响面，写并确认技术方案
+/impact-analysis
+/tech-design
+
 # ② 编码实现 — 按 AC 列表逐个实现，垂直切片
 /coding-skill
 
@@ -58,6 +62,9 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 
 # ④ 专家评审 — 双轴评审（Spec 匹配 + 规范合规），0 个 🔴 才放行
 /expert-reviewer
+
+# 评审后 — 给人 3～5 条意图级核查，确认后才进入 CI
+/human-review-guide
 
 # ⑤ CI 门禁 — 机械化执行 review-check + 静态分析 + 竞态 + 架构 + 全量测试；有脚本时落盘 gate-*.md
 /unit-test-ci
@@ -94,9 +101,12 @@ AI 自动检测项目语言与框架（Java / Python / Go / Rust / Frontend，�
 | `/install-skill` | 技能注册 | 手动将 `.harness/skills/` 下的技能注册到当前 AI 工具（19+ 主流工具），使斜杠命令立即可用 |
 | `/harness-me` | 需求打磨 | 一场"灵魂拷问"式对话，帮你把模糊需求打磨到可落地                                  |
 | `/harnessing` | ① 需求分析 | 规格构建、AC 可测试、边界 ≥3；一次只问一个问题，沿决策树推进，输出需求总结卡片 |
+| `impact-analysis` | 编码前 | 开工前扫描调用点、配置和测试夹具，产出 impact.md |
+| `tech-design` | 编码前 | 写 solution.md。方案确认后才进入 coding-skill |
 | `/coding-skill` | ② 编码实现 | 先写失败测试 → 最小实现 → 重构，垂直切片不批量                                 |
 | `/unit-test-write` | ③ 单测编写 | 每条 AC 一个测试，覆盖率 ≥80%，不测 happy path                          |
 | `/expert-reviewer` | ④ 专家评审 | 双轴评审（Spec + Standards），0 个 🔴 才放行                          |
+| `human-review-guide` | 评审后 | 给人 3～5 条意图级核查，确认后才进入 CI |
 | `/unit-test-ci` | ⑤ CI 门禁 | 机械化执行，任一检查失败即红灯                                            |
 | `/deploy-verify` | ⑥ 部署验证 | "CI 绿"≠"线上可用"，确认健康检查+链路+回滚                                 |
 | `/domain-modeling` | 通用辅助 | 主动维护领域模型，术语敲定当场写 CONTEXT.md / ADR                          |
@@ -105,9 +115,6 @@ AI 自动检测项目语言与框架（Java / Python / Go / Rust / Frontend，�
 | `/diagnosing-bugs` | Bug 诊断 | 先建反馈循环再猜原因，6 阶段严谨流程                                        |
 | `/handoff` | 上下文交接 | 压缩对话上下文为交接文档，无缝续接                                          |
 | `/arch-review` | 架构体检 | 扫描浅模块，生成 Mermaid 报告，逐一打磨                                   |
-| `impact-analysis` | 编码前 | 开工前扫描调用点、配置和测试夹具，产出 impact.md |
-| `tech-design` | 编码前 | 写 solution.md。方案确认后才进入 coding-skill |
-| `human-review-guide` | 评审后 | 给人 3～5 条意图级核查，确认后才进入 CI |
 | `knowledge-aging` | 通用辅助 | 扫 TTL、置信度和与代码不符的知识 |
 | `repo-discovery` | 通用辅助 | 用仓库指纹判断需求该进哪个仓库 |
 | `onboard-newbie` | 通用辅助 | 用一条最小需求带新人走完流水线 |

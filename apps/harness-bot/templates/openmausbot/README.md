@@ -28,4 +28,4 @@ node scripts/build-openmausbot-template.mjs --check
 
 支持语言只有 Java / Python / Go / Rust / Frontend。
 
-Kettu、Cursor 等其他 MCP 宿主同样跑 `mcp/server.mjs`，但要把项目绝对路径通过 `--project` 或 `HARNESS_PROJECT` 传进去。
+Kettu、Cursor、Claude Code 等其他 MCP 宿主同样跑 `mcp/server.mjs`，但要把项目绝对路径通过 `--project` 或 `HARNESS_PROJECT` 传进去。可复制配置和通用规则见 [`../../README.md`](../../README.md) 与 [`../mcp/`](../mcp/)。`harness_apply` 不跑 `install-skill`。

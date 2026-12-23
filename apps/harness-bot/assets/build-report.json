@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "generatedAt": "2026-12-23T06:52:45.405Z",
-  "sourceDigest": "sha256:543ef581b0fe8cca56d43e12bdf873e9c99fbb9005edf03905dcc1b715a61b34",
+  "generatedAt": "2026-12-23T07:33:52.600Z",
+  "sourceDigest": "sha256:6b93fc0ab846dfe84e61546f9ac3a9f0f3978b60bf62f8e7c502f3c955ce2a8f",
   "stats": {
     "total": 136,
     "skills": 91,
@@ -9,7 +9,7 @@
     "commonSkills": 37
   },
   "applyHarness": {
-    "sourceChars": 113936,
+    "sourceChars": 113956,
     "routerChars": 1506,
     "steps": 13,
     "frameworks": 87

@@ -49,9 +49,12 @@ Harness 方法论与技术实践的深度拆解系列（共 51 篇，图文并�
 | 阶段 | 技能 | 文档 |
 |------|------|------|
 | ① 需求分析 | `harnessing` | [文档](skills/harnessing.md) |
+| 编码前 | `impact-analysis` | [文档](skills/impact-analysis.md) |
+| 编码前 | `tech-design` | [文档](skills/tech-design.md) |
 | ② 编码实现 | `coding-skill` | [文档](skills/coding-skill.md) |
 | ③ 单元测试编写 | `unit-test-write` | [文档](skills/unit-test-write.md) |
 | ④ 专家评审 | `expert-reviewer` | [文档](skills/expert-reviewer.md) |
+| 评审后 | `human-review-guide` | [文档](skills/human-review-guide.md) |
 | ⑤ CI 门禁 | `unit-test-ci` | [文档](skills/unit-test-ci.md) |
 | ⑥ 部署验证 | `deploy-verify` | [文档](skills/deploy-verify.md) |
 

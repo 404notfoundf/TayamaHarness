@@ -8,7 +8,7 @@
 
 ### 1. 掌握 Harness Engineering 的落地效果与验证方法
 
-不是背概念，而是真正理解：这个仓库交付的不是一段能独立运行的代码，而是一套**约束技能包**——`npx skills add` 装进你的项目后，它就开始约束 AI 怎么写代码。那它的「运行效果」体现在哪？在真实业务场景里：`/harnessing` 把模糊需求打磨成可测试 AC、`/coding-skill` 垂直切片实现、`/unit-test-write` 补测试、`/expert-reviewer` 双轴评审、`/unit-test-ci` 机械化门禁、`/deploy-verify` 验证线上可用——每个命令跑出来的输入/输出、在哪个环节卡住决策、质量到底守没守住，这才是 Harness 真正「运行」的地方。学会观察这些反馈，才算会验收一套约束体系。
+不是背概念，而是真正理解：这个仓库交付的不是一段能独立运行的代码，而是一套**约束技能包**——`npx skills add` 装进你的项目后，它就开始约束 AI 怎么写代码。那它的「运行效果」体现在哪？在真实业务场景里：`/harnessing` 把模糊需求打磨成可测试 AC、`/impact-analysis` 扫开工前影响面、`/tech-design` 确认方案、`/coding-skill` 垂直切片实现、`/unit-test-write` 补测试、`/expert-reviewer` 双轴评审、`/human-review-guide` 请人做意图级核查、`/unit-test-ci` 机械化门禁、`/deploy-verify` 验证线上可用——每个命令跑出来的输入/输出、在哪个环节卡住决策、质量到底守没守住，这才是 Harness 真正「运行」的地方。学会观察这些反馈，才算会验收一套约束体系。
 
 ### 2. 掌握跨语言 Harness skill 脚手架的构建能力
 
@@ -41,7 +41,7 @@ npx skills add https://github.com/404notfoundf/TayamaHarness.git
 这是整个学习里最重要的一步——**让这套约束在真实业务里跑起来**。自己提一个真实需求（比如：给现有项目加一个 Redis 缓存层、或实现一个下单接口），然后完整走一遍流水线命令：
 
 ```
-/harnessing → /coding-skill → /unit-test-write → /expert-reviewer → /unit-test-ci → /deploy-verify
+/harnessing → /impact-analysis → /tech-design → /coding-skill → /unit-test-write → /expert-reviewer → /human-review-guide → /unit-test-ci → /deploy-verify
 ```
 
 跑的时候带着这几个问题观察每个命令的输出：

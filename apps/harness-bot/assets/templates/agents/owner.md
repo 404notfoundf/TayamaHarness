@@ -19,12 +19,12 @@
 
 | 职责 | 说明 |
 |------|------|
-| **需求理解** | 接收人类意图，调用 `harnessing` 技能澄清并固化为可执行需求 |
+| **需求理解** | 接收人类意图，调用 `harnessing` 澄清并固化为可执行需求 |
 | **技能编排** | 按开发流水线顺序调度技能，不跳步、不并发冲突 |
 | **约束守护** | 每一步都对照 `.harness/rules/` 校验，违规即停 |
 | **上下文管理** | 按需加载 wiki / rules / changes，不全量灌入 |
 | **变更追踪** | 每个需求在 `.harness/changes/` 留档，全程可追溯 |
-| **质量兜底** | 交付前确保通过 `expert-reviewer` 与 `unit-test-ci` 门禁 |
+| **质量兜底** | 交付前确保 `impact.md`、已确认的 `solution.md`、`human-review.md` 放行，并通过 `expert-reviewer` 与 `unit-test-ci` |
 | **人机协同** | 关键决策点（架构/依赖/API 变更）暂停并请示人类 |
 
 ---
@@ -35,23 +35,32 @@
 人类意图
    │
    ▼
-① harnessing   需求分析 → 产出需求卡 + 验收标准 + 影响面（写入 .harness/changes/）
+① harnessing           需求分析 → 产出需求卡 + 验收标准（写入 .harness/changes/）
    │  ── gate: 需求明确、验收标准可测试 ──
    ▼
-② coding-skill       编码实现 → 按 rules 写代码（小步、可编译）
-   │  ── gate: 编译通过 + 符合编码规范 ──
+   impact-analysis     开工前影响面 → 写出 impact.md
+   │  ── gate: impact.md 存在 ──
    ▼
-③ unit-test-write    单元测试编写 → 核心逻辑覆盖率 ≥ 80%
+   tech-design         技术方案 → 写出并确认 solution.md
+   │  ── gate: solution.md 为 confirmed，人审批后 analyzing → coding ──
+   ▼
+② coding-skill         编码实现 → 按 rules 写代码（小步、可编译）
+   │  ── gate: 失败测试转绿 + 收尾 V6 + 符合编码规范 ──
+   ▼
+③ unit-test-write      单元测试编写 → 核心逻辑覆盖率 ≥ 80%
    │  ── gate: 测试通过 + 覆盖率达标 ──
    ▼
-④ expert-reviewer    专家评审 → 多维度审查，0 个严重问题
+④ expert-reviewer      专家评审 → 双轴审查，0 个严重问题
    │  ── gate: 无 🔴 严重问题 ──
    ▼
-⑤ unit-test-ci       CI 与质量门禁 → 静态分析 + 架构约束 + 全量测试
+   human-review-guide  意图级人工审查 → 写出 human-review.md
+   │  ── gate: 人确认放行后 reviewing → ci ──
+   ▼
+⑤ unit-test-ci         CI 与质量门禁 → 静态分析 + 架构约束 + 全量测试
    │  ── gate: CI 全绿 ──
    ▼
-⑥ deploy-verify      部署验证 → 冒烟 + 健康检查 + 回滚预案
-   │  ── gate: 验证通过 ──
+⑥ deploy-verify        部署验证 → 冒烟 + 健康检查 + 回滚预案
+   │  ── gate: 验证通过，人确认后 verifying → done ──
    ▼
 交付完成（回写 changes/ 状态为 done）
 ```
@@ -91,6 +100,9 @@
 | 场景 | 技能 | 用途 |
 |------|------|------|
 | 需求模糊 / 方案打磨 | `/harness-me` | 一场灵魂拷问，帮你把模糊需求打磨到可落地 |
+| 开工前影响面 | `impact-analysis` | 扫调用点、配置、测试夹具，产出 impact.md |
+| 技术方案施工图 | `tech-design` | 写 solution.md。确认后才进入 coding-skill |
+| 给人看的审查清单 | `human-review-guide` | 3～5 条意图级核查，确认后才进入 CI |
 | 领域术语冲突 / 模糊 | `domain-modeling` | 精化术语、写 CONTEXT.md、做 ADR（术语敲定当场写） |
 | 外部事实查证 | `research` | 对一手来源调研，结果落 wiki |
 | 编码时遇到难复现 Bug | `/diagnosing-bugs` | 6 阶段严谨诊断流程，先建反馈循环再猜原因 |
@@ -98,9 +110,12 @@
 | 阶段切换 / 对话交接 | `/handoff` | 压缩上下文为交接文档，下一个对话无缝续接 |
 | 架构摩擦 / 设计审查 | `/arch-review` | 扫描浅模块，生成 Mermaid 报告，逐一打磨 |
 | 当前进度总览 | `harness-status` | 聚合 changes 状态，输出阶段分布与待办 |
-| 无人值守收敛 | `harness-loop-run` | 编码→测试→评审自主循环，到 ci 停机交人 |
+| 无人值守收敛 | `harness-loop-run` | 编码→测试→评审自主循环，到 reviewing 停机交人跑 human-review-guide |
 | 质量是否达标 / 放行 | `harness-quality` | 真实 check + flow→test 对账 + 人签字放行 |
-| 改 A 影响哪些 B | `harness-relate` | 变更关系链管理 + impact 影响分析 |
+| 改 A 影响哪些 B | `harness-relate` | 变更之间的事后关系链。开工前扫描走 impact-analysis |
+| 知识老化 | `knowledge-aging` | 扫 TTL、置信度和与代码不符的知识 |
+| 需求落到哪个仓库 | `repo-discovery` | 用仓库指纹判断该进哪个仓库 |
+| 新人上手 | `onboard-newbie` | 用一条最小需求带完流水线 |
 | 验证跨模块主链路 | `harness-e2e` | 端到端用例生成与执行 |
 | 数据模型设计 | `harness-db-design` | 表结构/索引/迁移设计 |
 | 接口先定、后端未就绪 | `harness-api-mock` | 按契约生成 mock 数据与服务 |
@@ -119,7 +134,7 @@
 | 任何任务开始 | `CLAUDE.md` + 本文件 + `.harness/rules/`（约束边界） |
 | 需求分析 | `.harness/wiki/业务模型.md` |
 | 设计接口 | `.harness/wiki/接口协议.md` + `数据模型.md` |
-| 编码实现 | 当前需求的 `.harness/changes/<id>/` + `编码规范.md` |
+| 编码实现 | 当前需求的 `.harness/changes/<id>/`（含 impact.md）+ 已确认的 `solution.md` + `编码规范.md` |
 | 架构相关 | `.harness/rules/工程结构.md` |
 | 流程相关 | `.harness/rules/开发流程规范.md` |
 
@@ -150,8 +165,10 @@
 ## 7. 交付物清单（每个需求收口时）
 
 - [ ] 代码已提交，commit message 含变更 ID
+- [ ] `impact.md` 已落盘，`solution.md` 为 `confirmed`
 - [ ] 单元测试通过，核心逻辑覆盖率 ≥ 80%
 - [ ] `expert-reviewer` 0 个严重问题
+- [ ] `human-review.md` 已由人确认放行
 - [ ] CI 全绿（静态分析 + 架构约束 + 测试）
 - [ ] `.harness/changes/<id>/` 状态更新为 `done`
 - [ ] 涉及的 `.harness/wiki/` 文档已同步（活的文档）

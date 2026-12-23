@@ -35,7 +35,7 @@ tayama-harness-skills/
 ├── skills/
 │   ├── apply-harness/       # 入口技能（/apply-harness）
 │   ├── install-skill/       # 技能注册（/install-skill）
-│   ├── harness-core/        # 核心骨架模板 + 10 个流水线技能模板（唯一事实源）
+│   ├── harness-core/        # 核心骨架模板 + 参数化流水线技能 + 跨语言通用技能（唯一事实源）
 │   ├── harness-front/       # 前端语言规范包
 │   ├── harness-golang/      # Go 语言规范包
 │   ├── harness-java/        # Java 语言规范包

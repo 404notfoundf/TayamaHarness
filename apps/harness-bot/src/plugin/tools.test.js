@@ -127,9 +127,39 @@ test('detectProject reads language/framework/buildTool from the manifest', () =>
   const spring = makeProject({ files: { 'pom.xml': '<dependency>spring-boot-starter-web</dependency>' } })
   assert.deepEqual(detectProject(spring), { language: 'java', framework: 'spring-boot', buildTool: 'maven' })
   const fastapi = makeProject({ files: { 'pyproject.toml': '[project]\ndependencies = ["fastapi"]' } })
-  assert.deepEqual(detectProject(fastapi), { language: 'python', framework: 'fastapi', buildTool: 'uv' })
+  assert.deepEqual(detectProject(fastapi), { language: 'python', framework: 'fastapi', buildTool: 'pip' })
+  const fastapiReq = makeProject({ files: { 'requirements.txt': 'fastapi==0.115.0\n' } })
+  assert.deepEqual(detectProject(fastapiReq), { language: 'python', framework: 'fastapi', buildTool: 'pip' })
   const plain = makeProject({ files: { 'go.mod': 'module example.com/x' } })
   assert.deepEqual(detectProject(plain), { language: 'go', framework: 'unknown', buildTool: 'go' })
+  const gin = makeProject({ files: { 'go.mod': 'module example.com/x\nrequire github.com/gin-gonic/gin v1.10.0\n' } })
+  assert.deepEqual(detectProject(gin), { language: 'go', framework: 'gin', buildTool: 'go' })
+  const axum = makeProject({ files: { 'Cargo.toml': '[dependencies]\naxum = "0.7"\n' } })
+  assert.deepEqual(detectProject(axum), { language: 'rust', framework: 'axum', buildTool: 'cargo' })
+  const next = makeProject({ files: { 'package.json': '{"dependencies":{"next":"14.0.0"}}' } })
+  assert.deepEqual(detectProject(next), { language: 'frontend', framework: 'next', buildTool: 'npm' })
+  const fastapiUv = makeProject({ files: { 'pyproject.toml': '[project]\ndependencies = ["fastapi"]', 'uv.lock': '' } })
+  assert.deepEqual(detectProject(fastapiUv), { language: 'python', framework: 'fastapi', buildTool: 'uv' })
+  const fastapiPoetry = makeProject({ files: { 'pyproject.toml': '[project]\ndependencies = ["fastapi"]', 'poetry.lock': '' } })
+  assert.deepEqual(detectProject(fastapiPoetry), { language: 'python', framework: 'fastapi', buildTool: 'poetry' })
+  const djangoManage = makeProject({ files: { 'manage.py': '#!/usr/bin/env python\nprint(1)\n' } })
+  assert.deepEqual(detectProject(djangoManage), { language: 'python', framework: 'django', buildTool: 'pip' })
+  const mixed = makeProject({
+    files: {
+      'package.json': '{"name":"workspace"}',
+      'server/pom.xml': '<project><artifactId>spring-boot-starter-web</artifactId></project>',
+      'web/package.json': '{"dependencies":{"vue":"3.5.0"}}',
+      'web/vite.config.ts': 'import { defineConfig } from "vite"\nexport default defineConfig({})\n',
+    },
+  })
+  assert.equal(detectProject(mixed), undefined)
+  const nestedJava = makeProject({
+    files: {
+      'package.json': '{"name":"workspace"}',
+      'server/pom.xml': '<project><artifactId>spring-boot-starter-web</artifactId></project>',
+    },
+  })
+  assert.deepEqual(detectProject(nestedJava), { language: 'java', framework: 'spring-boot', buildTool: 'maven' })
   const none = makeProject()
   assert.equal(detectProject(none), undefined)
 })

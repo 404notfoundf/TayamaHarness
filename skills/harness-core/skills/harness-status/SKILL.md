@@ -59,10 +59,10 @@ description: 项目变更状态总览——扫描 .harness/changes/*/change.md�
 | 当前 status | 下一步 | 建议命令 |
 |-------------|--------|---------|
 | `draft` | 需求未启动 | `/harnessing` 细化或删除 |
-| `analyzing` | 需求卡待审批 | 提示人类审批后置为 `coding` |
+| `analyzing` | 规格、影响面、方案确认 | 先 `/harnessing`，再 `/impact-analysis`，再 `/tech-design`；`impact.md` 与已确认的 `solution.md` 齐了再请人审批进入 `coding` |
 | `coding` | 编码实现 | `/coding-skill <id>` |
 | `testing` | 单测编写 | `/unit-test-write <id>` |
-| `reviewing` | 专家评审 | `/expert-reviewer <id>` |
+| `reviewing` | 专家评审与人工审查 | 先 `/expert-reviewer <id>`；0 个 🔴 后跑 `/human-review-guide <id>`，人确认放行后才进入 `ci` |
 | `ci` | CI 门禁 | `/unit-test-ci <id>` |
 | `verifying` | 部署验证 | `/deploy-verify <id>` |
 

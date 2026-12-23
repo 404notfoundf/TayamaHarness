@@ -38,11 +38,17 @@ Owner Agent 知道"我是谁"：
                     ↓
              ① harnessing  →  规格卡
                     ↓
+             impact-analysis →  impact.md
+                    ↓
+             tech-design     →  已确认的 solution.md
+                    ↓
              ② coding-skill      →  实现代码
                     ↓
              ③ unit-test-write   →  测试套件
                     ↓
              ④ expert-reviewer   →  评审报告
+                    ↓
+             human-review-guide  →  人确认放行
                     ↓
              ⑤ unit-test-ci      →  门禁结果
                     ↓

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T06:52:45.405Z",
+  "generatedAt": "2026-12-23T07:33:52.600Z",
   "source": {
     "repo": "tayama-harness-skills",
     "skillsMaxChars": 64000
@@ -113,12 +113,12 @@
   ],
   "installer": {
     "router": "apply-harness/router.md",
-    "sourceChars": 113936,
+    "sourceChars": 113956,
     "steps": [
       {
         "title": "Step 1: 检测项目语言与框架",
         "file": "references/steps/step-1.md",
-        "chars": 7702
+        "chars": 7690
       },
       {
         "title": "Step 2: 读取项目名称",
@@ -138,7 +138,7 @@
       {
         "title": "Step 5: 渲染技能模板 + 复制技能文件",
         "file": "references/steps/step-5.md",
-        "chars": 9397
+        "chars": 9429
       },
       {
         "title": "Step 5.5: 检测当前 AI 工具并生成技能目录",
@@ -1383,7 +1383,7 @@
       ],
       "requires": [],
       "priority": 30,
-      "chars": 9121,
+      "chars": 9167,
       "path": "skills-rendered/java/_rules/开发流程规范.md"
     },
     {
@@ -1995,7 +1995,7 @@
       ],
       "requires": [],
       "priority": 30,
-      "chars": 9121,
+      "chars": 9167,
       "path": "skills-rendered/python/_rules/开发流程规范.md"
     },
     {
@@ -2657,7 +2657,7 @@
       ],
       "requires": [],
       "priority": 30,
-      "chars": 9121,
+      "chars": 9167,
       "path": "skills-rendered/go/_rules/开发流程规范.md"
     },
     {
@@ -3209,7 +3209,7 @@
       ],
       "requires": [],
       "priority": 30,
-      "chars": 9121,
+      "chars": 9167,
       "path": "skills-rendered/rust/_rules/开发流程规范.md"
     },
     {
@@ -3851,7 +3851,7 @@
       ],
       "requires": [],
       "priority": 30,
-      "chars": 9121,
+      "chars": 9167,
       "path": "skills-rendered/frontend/_rules/开发流程规范.md"
     },
     {
@@ -4363,7 +4363,7 @@
       ],
       "requires": [],
       "priority": 60,
-      "chars": 2018,
+      "chars": 2168,
       "path": "skills-rendered/common/harness-status/SKILL.md",
       "template": null,
       "installable": true,

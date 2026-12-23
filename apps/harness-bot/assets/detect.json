@@ -211,6 +211,15 @@
     },
     {
       "language": "python",
+      "framework": "django",
+      "buildTool": "pip",
+      "priority": 50,
+      "files": [
+        "manage.py"
+      ]
+    },
+    {
+      "language": "python",
       "framework": "flask",
       "buildTool": "pip",
       "priority": 97,
