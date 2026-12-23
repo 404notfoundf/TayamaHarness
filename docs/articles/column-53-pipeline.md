@@ -33,7 +33,7 @@
   <rect x="525" y="70" width="115" height="140" rx="8" fill="#ef4444" opacity="0.12" stroke="#ef4444" stroke-width="1.5" filter="url(#sh_p1)"/>
   <text x="582" y="95" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">⑤ unit-test-ci</text>
   <text x="582" y="118" text-anchor="middle" fill="#94a3b8" font-size="9">CI 门禁</text>
-  <text x="582" y="138" text-anchor="middle" fill="#94a3b8" font-size="8">四道门禁全绿</text>
+  <text x="582" y="138" text-anchor="middle" fill="#94a3b8" font-size="8">全量 CI 全绿</text>
   <rect x="650" y="70" width="115" height="140" rx="8" fill="#0ea5e9" opacity="0.12" stroke="#0ea5e9" stroke-width="1.5" filter="url(#sh_p1)"/>
   <text x="707" y="95" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">⑥ deploy-verify</text>
   <text x="707" y="118" text-anchor="middle" fill="#94a3b8" font-size="9">部署验证</text>
@@ -80,10 +80,10 @@
 | 阶段 | 技能 | 输入 | 产出 | 出口门禁 | 核心原则 |
 |------|------|------|------|---------|---------|
 | ① 需求分析 | `harnessing` | 一句话意图 | 规格卡 + AC + 设计约束 + 测试策略 | 规格明确、AC 可测试、≥3 边界、测试策略清晰 | 先搞清楚做什么 |
-| ② 编码实现 | `coding-skill` | 已确认的规格卡 | 失败测试 + 最小实现 | 失败测试先存在并转绿、构建/lint 通过 | 先写失败测试，垂直切片 |
-| ③ 单元测试 | `unit-test-write` | 实现代码 + change.md | 完整测试套件 | 测试通过、覆盖率 ≥80%、覆盖全部 AC 与边界 | 每条 AC 至少一个测试 |
-| ④ 专家评审 | `expert-reviewer` | 代码 + 单元测试 | review.md | 0 个 🔴 严重问题 | 逐项审查，0 个 🔴 才放行 |
-| ⑤ CI 门禁 | `unit-test-ci` | 通过评审的变更 | 门禁结果报告 | 所有 CI 阶段全绿 | 机械化执行 |
+| ② 编码实现 | `coding-skill` | `status: coding` 的规格卡 | 失败测试 + 最小实现 | 失败测试转绿、V6 通过、独立复核通过 | 先写失败测试，垂直切片 |
+| ③ 单元测试 | `unit-test-write` | 实现 + ② 的核心测试 | 完整测试套件 | 测试通过、覆盖率 ≥80%、覆盖全部 AC 与边界 | 核验 ② 的测试并补齐缺口 |
+| ④ 专家评审 | `expert-reviewer` | 代码 + 单元测试 | review.md | 双轴报告落盘且 0 个 🔴 | 有 subagent 时真实派发双轴 |
+| ⑤ CI 门禁 | `unit-test-ci` | 通过评审的变更 + review.md | 门禁报告 + gate-*.md | 全量 CI 全绿；有脚本时 6 项 gate 落盘 | 机械化执行 |
 | ⑥ 部署验证 | `deploy-verify` | 通过 CI 的产物 | 验证报告 | 主链路验证通过、回滚预案就绪 | 部署后验证，坏了能回滚 |
 
 ```svg
@@ -99,16 +99,16 @@
   <text x="210" y="98" text-anchor="middle" fill="#94a3b8" font-size="9">门禁：AC 可测试 · ≥3 边界 · 测试策略清晰</text>
   <rect x="420" y="50" width="340" height="65" rx="8" fill="#22c55e" opacity="0.12" stroke="#22c55e" stroke-width="1.5" filter="url(#sh_p2)"/>
   <text x="590" y="72" text-anchor="middle" fill="#86efac" font-size="12" font-weight="700">② 编码实现 → 最小实现</text>
-  <text x="590" y="98" text-anchor="middle" fill="#94a3b8" font-size="9">门禁：失败测试先存在并转绿 · 构建/lint 通过</text>
+  <text x="590" y="98" text-anchor="middle" fill="#94a3b8" font-size="9">门禁：失败测试转绿 · V6 · 独立复核</text>
   <rect x="40" y="130" width="340" height="65" rx="8" fill="#f59e0b" opacity="0.12" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh_p2)"/>
   <text x="210" y="152" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">③ 单元测试 → 测试套件</text>
   <text x="210" y="178" text-anchor="middle" fill="#94a3b8" font-size="9">门禁：覆盖率 ≥80% · 全部 AC 与边界</text>
   <rect x="420" y="130" width="340" height="65" rx="8" fill="#a855f7" opacity="0.12" stroke="#a855f7" stroke-width="1.5" filter="url(#sh_p2)"/>
   <text x="590" y="152" text-anchor="middle" fill="#d8b4fe" font-size="12" font-weight="700">④ 专家评审 → review.md</text>
-  <text x="590" y="178" text-anchor="middle" fill="#94a3b8" font-size="9">门禁：0 个 🔴 严重问题</text>
+  <text x="590" y="178" text-anchor="middle" fill="#94a3b8" font-size="9">门禁：双轴报告落盘 · 0 个 🔴</text>
   <rect x="40" y="210" width="340" height="65" rx="8" fill="#ef4444" opacity="0.12" stroke="#ef4444" stroke-width="1.5" filter="url(#sh_p2)"/>
   <text x="210" y="232" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">⑤ CI 门禁 → 门禁报告</text>
-  <text x="210" y="258" text-anchor="middle" fill="#94a3b8" font-size="9">门禁：编译/静态/架构/测试 全绿</text>
+  <text x="210" y="258" text-anchor="middle" fill="#94a3b8" font-size="9">门禁：全量 CI 全绿 · 有脚本则落盘 gate-*.md</text>
   <rect x="420" y="210" width="340" height="65" rx="8" fill="#0ea5e9" opacity="0.12" stroke="#0ea5e9" stroke-width="1.5" filter="url(#sh_p2)"/>
   <text x="590" y="232" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">⑥ 部署验证 → 验证报告</text>
   <text x="590" y="258" text-anchor="middle" fill="#94a3b8" font-size="9">门禁：主链路验证通过 · 回滚预案就绪</text>
@@ -134,10 +134,10 @@
 |------|------|
 | **输入** | 已确认的规格卡 |
 | **产出** | 失败测试 + 最小实现 |
-| **出口门禁** | 失败测试先存在并转绿、构建/lint 通过、符合编码规范 |
+| **出口门禁** | 失败测试转绿、逐 AC 通过 V1~V5、收尾 V6 通过、独立复核通过、符合编码规范 |
 | **核心原则** | 先写失败测试，再做最小实现，垂直切片 |
 
-这一阶段回答"怎么把规格变成代码"。铁律是**先写失败测试**——测试先于实现存在，证明需求可测；然后最小实现让它转绿，不猜未来需求。垂直切片保证每一个循环都是完整的 Red-Green-Refactor。
+这一阶段回答"怎么把规格变成代码"。铁律是**先写失败测试**——测试先于实现存在，证明需求可测；然后最小实现让它转绿，不猜未来需求。垂直切片保证每一个循环都是完整的 Red-Green-Refactor。收尾时对完整工作区重跑 V6（有 `check-style.sh` 则用它，不传 change-id），再由不共享本次编码上下文的子智能体做独立复核。
 
 ### ③ 单元测试编写 — `unit-test-write`
 
@@ -145,10 +145,10 @@
 |------|------|
 | **输入** | ② 阶段的实现代码 + change.md |
 | **产出** | 完整测试套件 |
-| **出口门禁** | 测试通过、核心逻辑覆盖率 ≥80%、覆盖全部 AC 与边界 |
-| **核心原则** | 每条 AC 至少一个测试，每条降级路径一个专门测试 |
+| **出口门禁** | 测试通过、核心逻辑覆盖率 ≥80%、覆盖全部 AC 与边界、阶段出口 lint/测试复核 |
+| **核心原则** | 核验 ② 的核心测试，补齐边界与降级 |
 
-这一阶段把"测试先行"补成"测试完整"。② 阶段有核心路径的失败测试，③ 阶段补全边界、降级路径、异常分支——覆盖率 ≥80% 是硬门槛，覆盖全部 AC 与边界是硬要求。测试不是点缀，是需求的证明。
+这一阶段把"测试先行"补成"测试完整"。② 阶段有核心路径的失败测试，③ 阶段核验这些测试仍绿，再补全边界、降级路径、异常分支——覆盖率 ≥80% 是硬门槛。③ 不跑 `harness-gate.sh`，也不落盘 `gate-*.md`。
 
 ### ④ 专家评审 — `expert-reviewer`
 
@@ -156,10 +156,10 @@
 |------|------|
 | **输入** | 代码 + 单元测试 |
 | **产出** | `.harness/changes/<id>/review.md` |
-| **出口门禁** | 0 个 🔴 严重问题 |
-| **核心原则** | 不手下留情，逐项审查，0 个 🔴 才放行 |
+| **出口门禁** | 双轴报告落盘且 0 个 🔴；有 subagent 时必须真实派发 |
+| **核心原则** | Spec / Standards 分开写；审查范围含未提交 + 已提交 |
 
-这一阶段引入**独立视角**。写代码的 AI 和评审的 AI 是两码事——写的人容易对隐藏假设熟视无睹，评审的人逐项对照规格卡和规范。双轴并行：Spec 需求匹配 + Standards 规范合规，任一维度出现 🔴，打回修改。
+这一阶段引入**独立视角**。写代码的 AI 和评审的 AI 是两码事——写的人容易对隐藏假设熟视无睹，评审的人逐项对照规格卡和规范。双轴并行：Spec 需求匹配 + Standards 规范合规。仅测试 🔴 退回 ③，实现或规范 🔴 退回 ②。④ 不跑机器门禁。
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" font-family="'SF Pro Display','Segoe UI','Microsoft YaHei',sans-serif">
@@ -187,10 +187,10 @@
 |------|------|
 | **输入** | 通过 ④ 评审的完整变更 |
 | **产出** | 门禁结果报告 |
-| **出口门禁** | 所有 CI 阶段全绿 |
-| **核心原则** | 机械化执行：编译 → 静态分析 → 架构约束 → 测试 → 安全扫描 |
+| **出口门禁** | 编译 + 竞态 + 静态分析 + 架构约束 + 全量测试 + 覆盖率 ≥80% + 安全扫描全绿；有脚本时再加 review-check |
+| **核心原则** | 机械化执行；有 `harness-gate.sh` 时经它跑 gate 并落盘 `gate-*.md` |
 
-这一阶段回答"怎么客观证明没问题"。评审有主观成分，CI 没有——编译结果、静态分析告警、架构约束违规、测试失败，都是不可争辩的客观数据。门禁是四道：编译、静态分析、架构约束、全量测试。机械化执行意味着：**同样的变更，任何人在任何时候跑，结果都一样**。
+这一阶段回答"怎么客观证明没问题"。评审有主观成分，CI 没有——编译结果、静态分析告警、架构约束违规、测试失败，都是不可争辩的客观数据。② 的 V6 与 ③ 的覆盖率不能替代本阶段。机械化执行意味着：**同样的变更，任何人在任何时候跑，结果都一样**。详见 [门禁层](../gate-layer.md)。
 
 ### ⑥ 部署验证 — `deploy-verify`
 

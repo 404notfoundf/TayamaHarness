@@ -82,9 +82,9 @@ unit-test-write 的测试，不只是"质量保障"，还有"输出价值"：
 
 /unit-test-write 的输入输出契约非常清晰：
 
-- **输入**：实现代码 + change.md（需求卡片）
+- **输入**：`status: testing` 的 change.md + ② 交付的实现与核心失败测试
 - **输出**：补全的测试用例 + 更新后的 change.md（状态变为 reviewing）
-- **约束**：不修改实现代码、不覆盖 coding-skill 已写的测试、不为覆盖率而测
+- **约束**：不修改实现代码、不无故重写 coding-skill 已写的核心测试、不为覆盖率而测。本阶段不跑 `harness-gate.sh`，也不落盘 `gate-*.md`
 
 这个契约定义了 unit-test-write 的"职责边界"——它不碰实现代码，只负责"让测试覆盖得更完整"。
 

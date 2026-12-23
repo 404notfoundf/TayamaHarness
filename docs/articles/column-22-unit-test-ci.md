@@ -1,6 +1,8 @@
 # /unit-test-ci：机械化门禁的 6 步流水线
 
 > 命令深度拆解 · 第 22 篇 · 约 9000 字 · 8 个 SVG 图
+>
+> 当前技能在有 `.harness/scripts/harness-gate.sh` 时，会先跑 `review-check`，再经脚本执行 check-style / static-analysis / arch-check / coverage / security-scan，并落盘 6 份 `gate-*.md`。② 的 V6 与 ③ 的覆盖率不能替代本阶段。下文六步仍是机器检查的主干。
 
 ---
 

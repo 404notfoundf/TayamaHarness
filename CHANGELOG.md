@@ -11,6 +11,9 @@
   - ⑤ 有脚本时经 `harness-gate.sh` 跑 6 项 gate 并落盘 `gate-*.md`，同时保留编译 / 竞态 / 全量测试 / 覆盖率 ≥80%
   - `upgrade-harness.py` 默认更新 skills + scripts + hooks，仍不覆盖 rules
   - hooks 默认 `GATE_STRICT=0`；去掉模板中的 PHP / composer 探测
+  - 文档对齐合并后出口：新增 `docs/gate-layer.md`，更新 README、6 阶段流水线、技能说明与升级手册
+  - `upgrade-harness.py` 默认按宿主新建或合并 hooks 配置（多宿主并存；Codex 只认 `.codex/`）；合并前备份，校验失败则恢复
+  - `harness-loop-run` 遵守 ② V6 / 独立复核、③ 覆盖率 ≥80%、④ 双轴报告；进入 `ci` 前核 `review.md` 的 Spec / Standards
 
 - **移除 PHP 语言支持**：删除 `skills/harness-php/` 语言包、PHP 检测规则与框架参数块，以及 `docs/languages/php.md`；当前支持 Java / Python / Go / Rust / Frontend
 

@@ -26,15 +26,18 @@ expert-reviewer 的诞生，就是要解决这个焦虑——它把评审变成�
 
 /expert-reviewer 的输入输出契约非常清晰：
 
-- **输入**：代码 + 单元测试 + change.md + .harness/rules/
+- **输入**：`status: reviewing` 的 change.md + 实现代码 + 单元测试 + `.harness/rules/`
 - **输出**：.harness/changes/<id>/review.md 审查报告（**无论结果如何，都必须写入**）
-- **出口门禁**：0 个严重问题方可放行
+- **出口门禁**：完整报告已落盘，且 0 个严重问题。宿主有 subagent 时必须真实派发双轴子任务
 
-执行前先**锁定审查范围**：使用 `git diff HEAD`（含工作区未提交的变更）作为审查对象，在报告开头标注文件数、增减行数、分支名；若 `git diff HEAD` 为空则报错退回，绝不在含糊的"变更范围"上审查。
+执行前先**锁定审查范围**：同时包含未提交的 `git diff HEAD` 与相对默认基线的已提交 diff，在报告开头标注基线、分支、文件数、增减行数；两段都为空则报错，停下让用户确认范围。
 
 无论审查结果如何，**都必须先把完整报告写入 review.md**，再根据结果分支：
-- 有严重问题 -> 退回编码实现修复（review.md 作为修复参考依据）
+- 仅测试 🔴 -> 退回 ③ `unit-test-write` 补测
+- 实现 / 规范 🔴 -> 退回 ② `coding-skill` 修复（review.md 作为修复参考依据）
 - 0 个严重问题 -> 更新 change.md 状态 reviewing -> ci，进入 CI 门禁
+
+④ 不跑 `harness-gate.sh`。`review.md` 的双轴节头 / 审查范围 / 🔴 引用由 ⑤ 的 `review-check` 校验。
 
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" font-family="'SF Pro Display','Segoe UI','Microsoft YaHei',sans-serif">
@@ -493,7 +496,7 @@ expert-reviewer 的出口门禁是 0 个严重问题。这个门禁的意义在�
 
 ### 8.2 有严重问题 -> 退回，在源头修复
 
-有严重问题，expert-reviewer 会退回编码实现修复。这个退回的意义在于：**问题在源头修复，而不是在后期排查。**
+有严重问题，expert-reviewer 会退回对应阶段：仅测试 🔴 回 ③ 补测，实现或规范 🔴 回 ② 编码修复。这个退回的意义在于：**问题在源头修复，而不是在后期排查。**
 
 在编码阶段修复一个严重问题，成本是 1x；在 CI 阶段发现，成本是 10x；在生产环境发现，成本是 100x。expert-reviewer 的退回机制，就是把问题消灭在源头。
 

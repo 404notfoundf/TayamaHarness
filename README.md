@@ -57,7 +57,7 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 # ④ 专家评审 — 双轴评审（Spec 匹配 + 规范合规），0 个 🔴 才放行
 /expert-reviewer
 
-# ⑤ CI 门禁 — 机械化执行静态分析 + 竞态检测 + 架构约束 + 全量测试
+# ⑤ CI 门禁 — 机械化执行 review-check + 静态分析 + 竞态 + 架构 + 全量测试；有脚本时落盘 gate-*.md
 /unit-test-ci
 
 # ⑥ 部署验证 — 冒烟测试、健康检查、关键链路验证、回滚确认
@@ -69,10 +69,11 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 AI 自动检测项目语言与框架（Java / Python / Go / Rust / Frontend，支持 Spring Boot / Spring Cloud Alibaba / Dubbo / Quarkus / Django / FastAPI / TensorFlow / PyTorch / LangChain / Gin / Beego / GoFrame / Kitex / Axum / Actix Web / React / Vue / Angular / Next.js 等 80+ 主流框架和构建工具），生成 `.harness/` 目录：
 - **Owner Agent** — 应用负责人智能体（灵魂，定义你是谁、怎么工作）
 - **Rules** — 通用规则（SDD-TDD / 开发流程 / 变更定位 / 知识库治理 / 数据库命名 / 运行时可靠性）+ 语言 **编码规范** / **工程结构**
-- **Skills** — 30+ 个技能（6 流水线 + 3 通用辅助 + 3 场景辅助 + 17 封装组件 + 2 领域专家）
+- **Skills** — 30+ 个技能（6 流水线 + 3 通用辅助 + 3 场景辅助 + 18 封装组件 + 2 领域专家）
 - **Changes** — 变更追踪模板
 - **Wiki** — 领域知识库模板
 - **CONTEXT.md** — 共享语言机制（AI 与人类间的术语表）
+- **Scripts / Hooks** — 确定性门禁脚本与宿主触发器（详见 [门禁层](docs/gate-layer.md)）
 
 ## 支持的语言
 
@@ -146,6 +147,7 @@ tayama-harness-skills/
 │   ├── README.md                  # 文档索引
 │   ├── harness-overview.md        # Harness Engineering 总览
 │   ├── upgrade-harness.md         # 技能升级操作手册
+│   ├── gate-layer.md              # 确定性门禁层
 │   ├── owner-agent.md             # Owner Agent 概念
 │   ├── sdd-tdd.md                 # SDD-TDD 方法论
 │   ├── 6-stage-pipeline.md        # 6 阶段流水线
@@ -166,7 +168,9 @@ tayama-harness-skills/
 │   │   │   ├── changes/_TEMPLATE/ # 变更卡/评审/验证模板
 │   │   │   ├── wiki/              # 领域知识库模板（含 ADR-FORMAT）
 │   │   │   ├── CONTEXT.md         # 领域语言词典模板
-│   │   │   └── CONTEXT-FORMAT.md  # CONTEXT.md 编写规范
+│   │   │   ├── CONTEXT-FORMAT.md  # CONTEXT.md 编写规范
+│   │   │   ├── scripts/           # 确定性门禁脚本模板
+│   │   │   └── hooks/             # 宿主 hooks 模板
 │   │   └── skills/                # 技能模板 + 跨语言通用技能
 │   │       ├── domain-modeling/   # 领域语言维护
 │   │       ├── research/          # 外部事实查证
@@ -217,10 +221,11 @@ tayama-harness-skills/
 2. **[Owner Agent](docs/owner-agent.md)** — 了解应用负责人智能体
 3. **[SDD-TDD 方法论](docs/sdd-tdd.md)** — 了解规格驱动 + 测试驱动开发
 4. **[6 阶段流水线](docs/6-stage-pipeline.md)** — 了解完整流水线
-5. **[变更管理](docs/change-management.md)** — 了解变更状态机
-6. **[技能升级操作手册](docs/upgrade-harness.md)** — 已有项目如何更新技能包
-7. **语言规范** — 选择你的语言：[Java](docs/languages/java.md) / [Python](docs/languages/python.md) / [Go](docs/languages/golang.md) / [Rust](docs/languages/rust.md) / [Frontend](docs/languages/frontend.md)
-8. **各技能文档** — 在 `docs/skills/` 目录下
+5. **[确定性门禁层](docs/gate-layer.md)** — scripts / hooks 与 ②③⑤ 出口
+6. **[变更管理](docs/change-management.md)** — 了解变更状态机
+7. **[技能升级操作手册](docs/upgrade-harness.md)** — 已有项目如何更新技能包
+8. **语言规范** — 选择你的语言：[Java](docs/languages/java.md) / [Python](docs/languages/python.md) / [Go](docs/languages/golang.md) / [Rust](docs/languages/rust.md) / [Frontend](docs/languages/frontend.md)
+9. **各技能文档** — 在 `docs/skills/` 目录下
 
 > 📖 **完整文档中心**: [docs/README.md](docs/README.md)
 >

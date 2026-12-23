@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """把技能包新版本同步进已有项目的 .harness/，再注册到当前 AI 工具目录。
 
-默认更新 .harness/skills/、.harness/scripts/、.harness/hooks/，不覆盖已确认的 rules / wiki / change。
+默认更新 .harness/skills/、.harness/scripts/、.harness/hooks/，并按宿主新建或合并 hooks 配置；不覆盖已确认的 rules / wiki / change。
 
 用法（业务项目根目录，Cursor 项目级示例）::
 
@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -111,7 +112,7 @@ class Ctx:
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     p = argparse.ArgumentParser(
-        description="Harness 技能升级（默认覆盖 skills / scripts / hooks，不改 rules）",
+        description="Harness 技能升级（默认覆盖 skills / scripts / hooks，并合并宿主 hooks，不改 rules）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="已确认过的 rules、wiki、CONTEXT、changes/<id>、owner 一律不覆盖。",
     )
@@ -600,6 +601,233 @@ def render_tree(src_dir: Path, dest_dir: Path, params: dict[str, str], ctx: Ctx)
     walk(src_dir, dest_dir)
 
 
+HOST_JSON_HOOKS = (
+    {
+        "name": "Claude Code",
+        "config": (".claude", "settings.json"),
+        "tpl": ("hooks", "settings.json.tpl"),
+        "detect": "claude",
+    },
+    {
+        "name": "Gemini CLI",
+        "config": (".gemini", "settings.json"),
+        "tpl": ("hooks", "gemini", "settings.json.tpl"),
+        "detect": "gemini",
+    },
+    {
+        "name": "Codex",
+        "config": (".codex", "hooks.json"),
+        "tpl": ("hooks", "codex", "hooks.json.tpl"),
+        "detect": "codex",
+    },
+)
+
+HOST_PLUGIN_HOOKS = (
+    {
+        "name": "Cline",
+        "dir": ".cline",
+        "dest": (".cline", "plugins", "harness-plugin.ts"),
+        "src": ("hooks", "cline", "harness-plugin.ts"),
+    },
+    {
+        "name": "OpenCode",
+        "dir": ".opencode",
+        "dest": (".opencode", "plugins", "harness-plugin.ts"),
+        "src": ("hooks", "opencode", "harness-plugin.ts"),
+    },
+)
+
+
+def detect_hook_hosts(project: Path) -> tuple[list[dict], list[dict]]:
+    json_hosts = []
+    for host in HOST_JSON_HOOKS:
+        kind = host["detect"]
+        if kind == "claude" and ((project / ".claude").exists() or os.environ.get("CLAUDE_CODE")):
+            json_hosts.append(host)
+        elif kind == "gemini" and ((project / ".gemini").exists() or os.environ.get("GEMINI_CLI")):
+            json_hosts.append(host)
+        elif kind == "codex" and (project / ".codex").exists():
+            json_hosts.append(host)
+    plugin_hosts = [host for host in HOST_PLUGIN_HOOKS if (project / host["dir"]).exists()]
+    return json_hosts, plugin_hosts
+
+
+def host_hook_paths(project: Path) -> list[Path]:
+    paths = [project.joinpath(*host["config"]) for host in HOST_JSON_HOOKS]
+    paths.extend(project.joinpath(*host["dest"]) for host in HOST_PLUGIN_HOOKS)
+    return paths
+
+
+def backup_host_hooks(project: Path, backup: Path, ctx: Ctx) -> None:
+    host_backup = backup / "host"
+    for path in host_hook_paths(project):
+        rel = path.relative_to(project)
+        marker = host_backup / f"{rel.as_posix()}.absent"
+        dest = host_backup / rel
+        if path.is_file():
+            ctx.log(f"BACKUP {path} -> {dest}")
+            if not ctx.dry_run:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, dest)
+        else:
+            ctx.log(f"BACKUP absent {path}")
+            if not ctx.dry_run:
+                marker.parent.mkdir(parents=True, exist_ok=True)
+                marker.write_text("", encoding="utf-8")
+
+
+def restore_host_hooks(project: Path, backup: Path) -> None:
+    host_backup = backup / "host"
+    if not host_backup.exists():
+        return
+    for path in host_hook_paths(project):
+        rel = path.relative_to(project)
+        saved = host_backup / rel
+        marker = host_backup / f"{rel.as_posix()}.absent"
+        if saved.is_file():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(saved, path)
+        elif marker.is_file() and path.exists():
+            path.unlink()
+
+
+def load_json_object(path: Path) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"{path} 不是合法 JSON: {exc}") from exc
+    if not isinstance(data, dict):
+        raise SystemExit(f"{path} 顶层必须是对象")
+    return data
+
+
+def event_commands(groups: object) -> set[str]:
+    cmds: set[str] = set()
+    if not isinstance(groups, list):
+        return cmds
+    for group in groups:
+        if not isinstance(group, dict):
+            continue
+        handlers = group.get("hooks")
+        if not isinstance(handlers, list):
+            continue
+        for handler in handlers:
+            if isinstance(handler, dict) and isinstance(handler.get("command"), str):
+                cmds.add(handler["command"])
+    return cmds
+
+
+def merge_hook_config(existing: dict | None, template: dict, path: Path) -> dict:
+    if existing is None:
+        return template
+    hooks = existing.get("hooks")
+    if hooks is None:
+        merged = dict(existing)
+        merged["hooks"] = template["hooks"]
+        return merged
+    if isinstance(hooks, list) or not isinstance(hooks, dict):
+        raise SystemExit(
+            f"{path} 的 hooks 必须是对象，不能是数组。"
+            "请先运行 node scripts/fix-hook-settings.mjs <项目根> 再升级。"
+        )
+    merged = json.loads(json.dumps(existing))
+    tpl_hooks = template.get("hooks")
+    if not isinstance(tpl_hooks, dict):
+        raise SystemExit("hooks 模板缺少对象形态的 hooks")
+    for event, tpl_groups in tpl_hooks.items():
+        current = merged["hooks"].get(event)
+        if current is None:
+            merged["hooks"][event] = tpl_groups
+            continue
+        if not isinstance(current, list):
+            raise SystemExit(f"{path} 的 hooks.{event} 必须是数组")
+        present = event_commands(current)
+        if not isinstance(tpl_groups, list):
+            raise SystemExit(f"hooks 模板的 {event} 必须是数组")
+        for group in tpl_groups:
+            cmds = event_commands([group])
+            if cmds and cmds.issubset(present):
+                continue
+            current.append(group)
+            present |= cmds
+    return merged
+
+
+def wire_host_hooks(project: Path, harness: Path, core: Path, backup: Path, ctx: Ctx) -> None:
+    json_hosts, plugin_hosts = detect_hook_hosts(project)
+    if not json_hosts and not plugin_hosts:
+        ctx.log("HOST-HOOKS 未检测到 Claude/Gemini/Codex/Cline/OpenCode，跳过宿主配置")
+        return
+
+    bash_ok = bool(shutil.which("bash"))
+    node_ok = bool(shutil.which("node"))
+    if json_hosts and (not bash_ok or not node_ok):
+        missing = []
+        if not bash_ok:
+            missing.append("bash")
+        if not node_ok:
+            missing.append("node")
+        ctx.log(
+            "HOST-HOOKS 缺少 "
+            + "/".join(missing)
+            + "，跳过 JSON 宿主 hooks；.harness/scripts 与 .harness/hooks 仍会更新"
+        )
+        json_hosts = []
+
+    try:
+        written_json: list[Path] = []
+        for host in json_hosts:
+            dest = project.joinpath(*host["config"])
+            tpl_path = core / "templates" / Path(*host["tpl"])
+            if not tpl_path.is_file():
+                raise SystemExit(f"缺少 hooks 模板: {tpl_path}")
+            template = load_json_object(tpl_path)
+            existing = load_json_object(dest) if dest.is_file() else None
+            merged = merge_hook_config(existing, template, dest)
+            action = "MERGE" if existing is not None else "CREATE"
+            ctx.log(f"HOST-HOOKS {action} {host['name']} -> {dest}")
+            write_file(dest, json.dumps(merged, ensure_ascii=False, indent=2) + "\n", ctx)
+            written_json.append(dest)
+
+        for host in plugin_hosts:
+            src = harness / Path(*host["src"])
+            dest = project.joinpath(*host["dest"])
+            ctx.log(f"HOST-HOOKS COPY {host['name']} -> {dest}")
+            if not ctx.dry_run:
+                if not src.is_file():
+                    raise SystemExit(f"缺少已渲染插件: {src}")
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dest)
+
+        if not written_json or ctx.dry_run:
+            return
+        validator = harness / "hooks" / "validate-settings.mjs"
+        node = shutil.which("node")
+        if not validator.is_file() or not node:
+            raise SystemExit("无法校验宿主 hooks：缺少 node 或 validate-settings.mjs")
+        result = subprocess.run(
+            [node, str(validator), *[str(path) for path in written_json]],
+            cwd=str(project),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        if result.stdout:
+            print(result.stdout, end="")
+        if result.stderr:
+            print(result.stderr, end="", file=sys.stderr)
+        if result.returncode != 0:
+            raise SystemExit("宿主 hooks 校验失败")
+    except SystemExit as exc:
+        if ctx.dry_run:
+            raise
+        restore_host_hooks(project, backup)
+        msg = str(exc) if str(exc) else "宿主 hooks 处理失败"
+        if "已恢复宿主配置" not in msg:
+            msg = f"{msg}。已恢复宿主配置。.harness/ 内升级结果仍保留，请修好配置后重跑升级。"
+        raise SystemExit(msg) from exc
+
+
 def detect_tools(project: Path, all_tools: bool) -> list[dict]:
     hits = []
     for t in TOOL_TARGETS:
@@ -666,6 +894,7 @@ def main(argv: list[str] | None = None) -> None:
             f"占位符: {len(params)} 个（将写入 .harness/.apply-params.json）",
             f"工具注册: {', '.join(t['name'] for t in tools) if tools else '跳过'}",
             "更新 scripts/hooks: True",
+            "合并宿主 hooks: True",
             f"覆盖规则: {args.with_rules}  覆盖模板: {args.with_templates}  prune: {args.prune}",
             f"refresh-owner: {args.refresh_owner}  dry-run: {args.dry_run}",
         ]
@@ -686,6 +915,7 @@ def main(argv: list[str] | None = None) -> None:
                 if dest.exists():
                     shutil.rmtree(dest)
                 shutil.copytree(src, dest)
+    backup_host_hooks(project, backup, ctx)
 
     if args.with_rules:
         copy_dir(core / "rules", harness / "rules", ctx)
@@ -732,6 +962,7 @@ def main(argv: list[str] | None = None) -> None:
     hooks_src = core / "templates" / "hooks"
     if hooks_src.exists():
         render_tree(hooks_src, harness / "hooks", params, ctx)
+    wire_host_hooks(project, harness, core, backup, ctx)
     gate_cfg = harness / "gate-config.json"
     if not gate_cfg.is_file():
         write_file(gate_cfg, json.dumps({"coverage_threshold": 80}, ensure_ascii=False, indent=2) + "\n", ctx)
@@ -765,7 +996,8 @@ def main(argv: list[str] | None = None) -> None:
     print(
         f"\n升级完成。\n  备份: {backup}\n"
         "  下一步: 新开 AI 会话，确认 /harnessing 能弹出命令。\n"
-        "  若斜杠命令仍旧: 再跑 /install-skill，或本脚本去掉 --no-register 重跑。"
+        "  若斜杠命令仍旧: 再跑 /install-skill，或本脚本去掉 --no-register 重跑。\n"
+        "  宿主 hooks 已按检测到的 Claude/Gemini/Codex/Cline/OpenCode 新建或合并。"
     )
 
 

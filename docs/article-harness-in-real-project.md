@@ -184,10 +184,10 @@ ls .harness/
 展开说，每一步具体在干什么：
 
 - **① `/harnessing`** — 把"补齐群聊功能"从一句模糊的话打磨成规格说明书：20 项验收条件（AC）、明确的边界、Out of Scope（不做消息撤回/删除）、错误码、日志规范。比如：AC-1 "群主可在群成员列表中设置/取消管理员，user_role 实时生效"；AC-2 "扫码加群，二维码带 groupId + expireTime，后端校验有效性"；AC-3 "群聊发消息前校验群未解散、成员未退群、未被禁言，校验失败返回错误 ACK、消息不入 Kafka"。
-- **② `/coding-skill`** — 按 AC 列表逐个实现，**垂直切片**：一个 AC 一次 Red-Green-Refactor，不批量。先写失败测试、再写最小实现、再重构。
-- **③ `/unit-test-write`** — 每条 AC 一个测试，覆盖率 ≥80%，**不测 happy path**（happy path 测试是浪费）。功能 8 项每条 AC 一用例、Bug 5 个各一回归用例、边界用例（群主不可退群、被踢成员不可重入、bitmap 扩容）。
-- **④ `/expert-reviewer`** — 双轴评审：**Spec 轴**看代码是否满足全部 20 项 AC，**Standards 轴**看是否符合 `.harness/rules/` 下的编码规范（go-zero 的 handler → logic 分层、CodeError 统一错误处理、traceId 透传）。**0 个 🔴 才放行**——C-001 六轮复审，3 个 🔴（含 JOIN_MODE_SCAN 越权拉人逃生通道）全部闭环后才放行，有一个红点就必须返工。
-- **⑤ `/unit-test-ci`** — 机械化执行：`go test ./...`、`go build ./...`、`go vet ./...`，再加 `-race` 竞态检测、架构约束（比如"handler 不得直接依赖 model 层"）。任一检查失败即红灯。
+- **② `/coding-skill`** — 按 AC 列表逐个实现，**垂直切片**：一个 AC 一次 Red-Green-Refactor，不批量。先写失败测试、再写最小实现、再重构。收尾跑 V6，再做独立复核。
+- **③ `/unit-test-write`** — 核验 ② 的核心测试，补齐边界与降级，覆盖率 ≥80%。功能 8 项每条 AC 一用例、Bug 5 个各一回归用例、边界用例（群主不可退群、被踢成员不可重入、bitmap 扩容）。
+- **④ `/expert-reviewer`** — 双轴评审：**Spec 轴**看代码是否满足全部 20 项 AC，**Standards 轴**看是否符合 `.harness/rules/` 下的编码规范（go-zero 的 handler → logic 分层、CodeError 统一错误处理、traceId 透传）。审查范围含未提交 + 已提交 diff。**0 个 🔴 才放行**——C-001 六轮复审，3 个 🔴（含 JOIN_MODE_SCAN 越权拉人逃生通道）全部闭环后才放行。仅测试 🔴 退回 ③，实现/规范 🔴 退回 ②。
+- **⑤ `/unit-test-ci`** — 机械化执行：`go test ./...`、`go build ./...`、`go vet ./...`，再加 `-race` 竞态检测、架构约束（比如"handler 不得直接依赖 model 层"）。有脚本时经 `harness-gate.sh` 落盘 `gate-*.md`。任一检查失败即红灯。
 - **⑥ `/deploy-verify`** — "CI 绿"≠"线上可用"。跑冒烟测试（建群 → 邀请 → 禁言 → 审批 → 扫码 → 解散全链路端到端，冒烟中还抓到"被踢成员无法重新加入（1062）"缺陷并当场修复）、健康检查（8 个服务端口 OPEN + etcd 注册；go-zero 无默认 `/health` 端点，以端口 + 进程 + 注册为健康标准）、关键链路验证（群消息 → Kafka → MongoDB 消息记录）、回滚确认（`git reset --hard 7220ad47`）。
 
 <figure>
@@ -215,14 +215,15 @@ ls .harness/
 | 路径 | 内容 | 进 git？ |
 |---|---|---|
 | `.harness/agents/owner.md` | Owner Agent 定义："这个应用是谁、怎么工作、怎么决策" | ✅ **必须进** |
-| `.harness/rules/` | 5 条规则（SDD-TDD / 编码规范 / 工程结构 / 开发流程 / 运行时可靠性） | ✅ **必须进** |
-| `.harness/skills/` | 30+ 个技能定义（流水线 + 通用辅助 + 场景辅助 + 17 组件） | ✅ **必须进** |
+| `.harness/rules/` | 通用规则 + 语言编码规范 / 工程结构（含数据库命名等） | ✅ **必须进** |
+| `.harness/skills/` | 30+ 个技能定义（流水线 + 通用辅助 + 场景辅助 + 组件） | ✅ **必须进** |
+| `.harness/scripts/`、`.harness/hooks/` | 确定性门禁脚本与宿主触发器 | ✅ **必须进** |
 | `.harness/CONTEXT.md` | 领域语言词典（AI 与人类之间的共享术语表） | ✅ **必须进** |
 | `.harness/wiki/` | 领域知识库（业务模型 / 接口协议 / 数据模型 / 架构决策 ADR） | ✅ **必须进** |
 | `.harness/changes/` | 变更追踪模板 | ⚠️ 看团队习惯 |
 | `.harness/iterations/` | 机器可读迭代协议（PRD / 方案 / 测试设计） | ⚠️ 看团队习惯 |
 
-**前五项必须进 git，别加进 `.gitignore`。**
+**上表标了必须进的项都要进 git，别加进 `.gitignore`。**
 
 它们看着像脚手架生成的"缓存"——一目录点开头的机器产出，很容易让人顺手忽略。但它们**不是缓存，是交接物**。换个会话、换台机器、换个人接手，能说清"这个项目怎么用 Harness 工作的、术语怎么定、规则是什么"的，只有它们。
 
@@ -297,7 +298,7 @@ Owner Agent 是一段定义"这个应用是谁、怎么工作、怎么决策"的
 - **你的语言栈**：Go 1.25.4 + go-zero v1.9.3 + gorm + MongoDB + go test（标准库 testing）
 - **你的构建命令**：`go build ./...` / `go test ./...` / `go vet ./...`
 - **你的架构分层**：`handler → logic → rpc → 存储`，依赖单向
-- **你的规则**：`.harness/rules/` 下的 5 条规则
+- **你的规则**：`.harness/rules/` 下的全部规则
 - **你的技能**：`.harness/skills/` 下的 30+ 个技能
 - **你的开发协议**：SDD-TDD、垂直切片、战争迷雾、变更状态机
 

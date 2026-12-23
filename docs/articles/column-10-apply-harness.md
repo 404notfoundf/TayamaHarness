@@ -342,8 +342,13 @@ harness-java/         harness-python/       harness-golang/
 │   ├── wiki/                 ← ADR、业务模型、API 契约模板
 │   └── changes/              ← 变更卡、评审报告、验证报告模板
 ├── changes/                  ← 变更追踪（初始为空）
+├── scripts/                  ← 确定性门禁脚本
+├── hooks/                    ← 宿主 hooks 触发器
+├── gate-config.json          ← 覆盖率阈值，默认 80
 └── CONTEXT.md                ← 共享语言机制
 ```
+
+Step 7.3 还会按宿主合并 hooks 配置。Cursor 等无动作级 hooks 的工具只装 scripts。详见 [门禁层](../gate-layer.md)。
 
 ```svg
 ![安装后的 .harness/ 目录结构](images/harness-dir-structure.svg)

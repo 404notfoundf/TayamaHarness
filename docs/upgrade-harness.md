@@ -12,7 +12,7 @@
 | 层 | 落在哪 | 里面是什么 | 谁更新 |
 |----|--------|------------|--------|
 | **技能包源** | `.agents/skills/`、`.cursor/skills/`、`.claude/skills/` 等 | `apply-harness`、`harness-core`、`harness-golang`… 模板 | `npx skills update` |
-| **项目产物** | `.harness/` | 已按你语言/框架**渲染好**的规则、流水线技能、wiki、change | **升级脚本** |
+| **项目产物** | `.harness/` 与宿主 hooks 配置 | 已按你语言/框架**渲染好**的规则、流水线技能、scripts、hooks、wiki、change；以及 `.claude/settings.json` 等宿主配置 | **升级脚本** |
 
 `npx skills` **只更新第一层**。不跑脚本，项目里的 `/harnessing`、`/coding-skill` 仍读旧的 `.harness/skills/`。
 
@@ -106,6 +106,7 @@ python $UP --yes
 | 拷到 `.cursor/skills/` 等（注册斜杠命令） | ✅ | 同左 |
 | `.harness/.apply-params.json` | ✅ 写出，给下次升级用 | 同左 |
 | `.harness/scripts/`、`.harness/hooks/` | ✅ 按已有参数重新渲染 | 同左 |
+| 宿主 hooks 配置（`.claude/settings.json`、`.gemini/settings.json`、`.codex/hooks.json`、Cline/OpenCode plugin） | ✅ 检测到的宿主：没有则新建，已有则按事件名合并 | 同左 |
 | `.harness/gate-config.json` | ✅ 仅当文件不存在时写入默认阈值 80 | 同左 |
 | `.harness/rules/` | ❌ **保留你的规范** | `--with-rules` 或 `--full` 才覆盖 |
 | `changes/_TEMPLATE`、wiki/tech `_TEMPLATE`、`*-FORMAT.md` | ❌ | `--with-templates` 或 `--full` |
@@ -116,8 +117,11 @@ python $UP --yes
 - 你改过 `.harness/rules/编码规范.md` 等，却加了 `--with-rules`：改动被上游盖掉。默认不加则没事。
 - 你直接改过 `.harness/skills/**/SKILL.md`：默认升级**会**用新模板重渲染盖掉。定制应留在 rules / wiki，或升完从 `.upgrade-backups` 把改过的技能拣回来。
 - 上游改了规则你想跟进：显式 `--with-rules`，升完自己 `git diff .harness/rules`。
+- 升级会重渲染 `.harness/scripts/` 与 `.harness/hooks/`，并按 apply Step 7.3 处理宿主 hooks：多宿主并存；没有配置就新建，已有则按事件名合并；禁止把 `hooks` 写成数组。Codex 只认 `.codex/` 目录。Cursor 只更新 scripts。
+- 合并前会把将改动的宿主配置备份到 `.upgrade-backups/<时间戳>/host/`。有 node 时跑 `validate-settings.mjs`，失败则恢复宿主配置并让升级失败。
+- 若现有 `hooks` 已是数组，升级会停下来，先跑 `node scripts/fix-hook-settings.mjs <项目根>`。
 
-写盘前会把当时的 `rules/`、`skills/`、`agents/`、`scripts/`、`hooks/` 备份到：
+写盘前会把当时的 `rules/`、`skills/`、`agents/`、`scripts/`、`hooks/` 以及将改动的宿主 hooks 配置备份到：
 
 ```text
 .harness/.upgrade-backups/<时间戳>/
@@ -136,7 +140,7 @@ python $UP --yes
 | `--project <dir>` | 目标项目根（默认当前目录） |
 | `--source <dir>` | 技能包位置：仓库根，或 `.agents/skills` |
 | `--lang java\|python\|golang\|rust\|front` | 多语言目录并存时必须指定 |
-| `--no-register` | 只改 `.harness/`，不拷到工具目录 |
+| `--no-register` | 仍改 `.harness/` 与宿主 hooks，不拷技能到工具目录 |
 | `--all-tools` | 注册到检测到的全部工具（默认只装优先级最高的一个） |
 | `--with-rules` | 覆盖 `.harness/rules/`（会丢掉你改过的规范，先看 `git diff`） |
 | `--with-templates` | 更新 `_TEMPLATE` 与 `CONTEXT-FORMAT.md` / `ADR-FORMAT.md` |
@@ -201,6 +205,8 @@ python <脚本路径> --source .claude/skills --yes    # Claude Code 项目级
 | 自己加的技能目录没了 | 加了 `--prune`。从备份拷回 |
 | 改了 `.cursor/skills/coding-skill` 又没了 | 定制应改 `.harness/`，工具目录是副本，下次注册会覆盖 |
 | 命令名变成 `coding-skill-golang` | 以项目里原来的 `name:` 为准；参数在 `.apply-params.json` 的 `LANG_TAG` / `HARNESSING_CMD` |
+| 升级报 hooks 必须是对象 | 旧模板把 `hooks` 写成了数组。先跑 `node scripts/fix-hook-settings.mjs <项目根>`，再升级 |
+| 升级报宿主 hooks 校验失败 | 脚本已恢复宿主配置。看校验输出，修好后再升 |
 
 ---
 
@@ -210,7 +216,7 @@ python <脚本路径> --source .claude/skills --yes    # Claude Code 项目级
 |-------------|--------|
 | `npx skills add` / `npx skills update` | 拉/更新技能包源 |
 | `/apply-harness` | **第一次**生成 `.harness/` |
-| `upgrade-harness.py` | **以后**升级 `.harness/skills/`、`scripts/`、`hooks/`（默认不改 rules） |
+| `upgrade-harness.py` | **以后**升级 `.harness/skills/`、`scripts/`、`hooks/`，并新建或合并宿主 hooks（默认不改 rules） |
 | `/install-skill` | 斜杠命令没弹出来时，单独再注册一次 |
 
-相关：[apply-harness](skills/apply-harness.md) · [install-skill](skills/install-skill.md)
+相关：[apply-harness](skills/apply-harness.md) · [install-skill](skills/install-skill.md) · [门禁层](gate-layer.md)

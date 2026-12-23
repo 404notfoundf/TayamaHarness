@@ -47,7 +47,7 @@ Harness Python 语言规范包为 Python 项目提供完整的开发规范体系
 
 ## 技能
 
-9 个技能（6 流水线 + 3 辅助），与语言无关的通用技能直接复用 `harness-core` 的模板。
+10 个流水线/辅助技能由 `apply-harness` 从 `harness-core/skills/` 模板渲染（唯一事实源），Python 语言包不维护同名副本；语言特有内容承载在 `rules/` 中。
 
 ## 适用项目
 

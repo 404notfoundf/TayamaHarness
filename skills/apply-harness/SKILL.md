@@ -535,8 +535,9 @@ mkdir -p .claude/skills/
 ╠══════════════════════════════════════════╣
 ║  语言:   Java / Python / Go / Rust / Frontend        ║
 ║  框架:   Spring Boot 3.x / Django 5.x    ║
-║  规则:   5 个已就绪（3 通用 + 2 语言特有）   ║
-║  技能:   12 个已就绪（9 语言特有 + 3 通用）║
+║  规则:   已就绪（通用 + 语言特有）       ║
+║  技能:   已就绪                          ║
+║  门禁:   scripts / hooks 已生成          ║
 ║  Owner:  已就绪                          ║
 ╠══════════════════════════════════════════╣
 ║  下一步: 注册技能到当前工具              ║
@@ -2214,7 +2215,7 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 # Claude Code 项目级：.claude/skills/apply-harness/scripts/upgrade-harness.py
 ```
 
-脚本随本技能一起被 npx 拷进项目。**默认更新 `.harness/skills/`、`.harness/scripts/`、`.harness/hooks/`**，不改你已确认的 rules。需要连规则一起升时加 `--with-rules`，见 [docs/upgrade-harness.md](../../docs/upgrade-harness.md)。
+脚本随本技能一起被 npx 拷进项目。**默认更新 `.harness/skills/`、`.harness/scripts/`、`.harness/hooks/`**，并按 Step 7.3 新建或合并宿主 hooks；不改你已确认的 rules。需要连规则一起升时加 `--with-rules`，见 [docs/upgrade-harness.md](../../docs/upgrade-harness.md)。
 
 ## 约束
 

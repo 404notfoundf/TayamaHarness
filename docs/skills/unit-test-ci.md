@@ -2,7 +2,7 @@
 
 > **流水线阶段**: ⑤ 第五步
 > **技能标识**: `unit-test-ci`
-> **输入**: 通过 ④ 评审的完整变更
+> **输入**: 通过 ④ 评审的完整变更 + `.harness/changes/<id>/review.md`
 > **出口门禁**: 所有 CI 阶段全绿；有 `.harness/scripts/harness-gate.sh` 时 6 项 gate 落盘 `gate-*.md`
 
 ## 它做什么？
@@ -23,6 +23,8 @@ stage-6  安全扫描
 
 任一阶段失败即红灯，禁止放行。
 
+② 的 V6 与 ③ 的覆盖率出口**不能**替代本阶段；本阶段仍要重跑全量。无 `harness-gate.sh` 时退回直接命令，并在 change.md 注明「未安装门禁脚本」。
+
 ## 什么时候用？
 
 - 代码已通过专家评审，需要机器验证
@@ -34,9 +36,13 @@ stage-6  安全扫描
 
 确保代码可以编译通过，没有语法错误和类型错误。
 
+### 评审报告结构（有脚本时）
+
+先跑 `bash .harness/scripts/harness-gate.sh review-check <change-id>`，校验 `review.md` 的双轴节头、审查范围和 🔴 引用。未通过则退回 ④。
+
 ### 静态分析
 
-运行代码规范检查工具，确保符合编码规范。具体工具（`{{LINT_TOOL}}`）和配置因语言/框架而异，详见 `apply-harness` 参数表。
+有脚本时走 `harness-gate.sh check-style` / `static-analysis`；否则跑 `{{LINT_CMD}}` / `{{VET_CMD}}`。具体工具因语言/框架而异，详见 `apply-harness` 参数表。
 
 ### 架构约束
 

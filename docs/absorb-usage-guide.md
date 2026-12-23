@@ -110,10 +110,10 @@ prd.md (REQ/AC)
 | 阶段 | 技能 | 消费的新资产 | 门禁变化 |
 |------|------|-------------|---------|
 | ① 需求分析 | `harnessing` | 读 `wiki/*`（业务规则）+ `tech/*`（技术链路）；复杂需求落 `prd.md` | 规格明确、AC 可测试、≥3 边界 |
-| ② 编码实现 | `coding-skill` | 读 `tech/*`；**iterations 门禁**（solution/design 未确认禁编码） | 失败测试转绿 + 符合规范 |
-| ③ 单测编写 | `unit-test-write` | 从 `test/design.md` 提取 AC/边界建测试点映射 | 覆盖率 ≥80% + AC/边界/降级全覆盖 |
-| ④ 专家评审 | `expert-reviewer` | **对账 REQ/AC/TC**（每条 REQ 有任务、每条 AC 有 TC、无孤立 TC） | 0 个 🔴 |
-| ⑤ CI 门禁 | `unit-test-ci` | **证据门禁**（`test/report.md` 无真实执行证据 → 退回 ③） | 静态分析 + 架构约束 + 全量测试全绿 |
+| ② 编码实现 | `coding-skill` | 读 `tech/*`；**iterations 门禁**（solution/design 未确认禁编码） | 失败测试转绿 + V6 + 独立复核 + 符合规范 |
+| ③ 单测编写 | `unit-test-write` | 从 `test/design.md` 提取 AC/边界建测试点映射 | 覆盖率 ≥80% + AC/边界/降级全覆盖 + 阶段出口复核 |
+| ④ 专家评审 | `expert-reviewer` | **对账 REQ/AC/TC**（每条 REQ 有任务、每条 AC 有 TC、无孤立 TC） | 双轴报告落盘且 0 个 🔴 |
+| ⑤ CI 门禁 | `unit-test-ci` | **证据门禁**（`test/report.md` 无真实执行证据 → 退回 ③） | 全量 CI 全绿；有脚本时落盘 `gate-*.md` |
 | ⑥ 部署验证 | `deploy-verify` | 读 `动态事实来源.md` 回查真实状态；通过后同步 `wiki/`+`tech/` | 冒烟 + 健康检查 + 回滚预案 |
 
 **收口**：`archive.md` 知识回流 → `harness-retro` 统计知识回流率 → 触发 `/knowledge-health` 体检（知识漂移信号）。
