@@ -77,8 +77,16 @@
 | GET | `/pipeline/{changeId}` | 获取流水线状态 | `{ changeId, currentStage, stages: [...] }` |
 | GET | `/pipeline/{changeId}/logs` | 获取操作日志 | `[{ action, operator, detail, createdAt }]` |
 | POST | `/pipeline/{changeId}/advance` | 推进到下一阶段。可行性裁决为 `reject` 或目标阶段审批未通过时返回 409 | `{ changeId, newStage }` |
+
+## 需求追溯
+
+### RequirementController
+
+路径前缀：`/api/v1/requirements`
+
+| 方法 | 路径 | 说明 | 响应 |
+|------|------|------|------|
 | GET | `/requirements/{reqId}/trace` | 需求追溯树 | `{ tree }` |
-| GET | `/kanban/stats` | 看板统计数据 | `{ columns: [...] }` |
 
 ## 看板
 
@@ -122,7 +130,7 @@
 | 方法 | 路径 | 说明 | 请求体 | 响应 |
 |------|------|------|--------|------|
 | GET | `/approval/gates` | 门禁介入点配置列表 | - | `[ApprovalGate]` |
-| POST | `/approval/gates` | 新增门禁（DBA/发版/资金链路） | `{ name, targetType, triggerStage, requiredRole, ... }` | `ApprovalGate` |
+| POST | `/approval/gates` | 新增门禁（DBA/发版/资金链路）。`triggerStage` 只允许 `drafting` / `reviewing` / `approved` / `completed` | `{ name, targetType, triggerStage, requiredRole, ... }` | `ApprovalGate` |
 | PUT | `/approval/gates/{gateId}` | 更新门禁配置 | `ApprovalGateRequest` | - |
 | DELETE | `/approval/gates/{gateId}` | 停用门禁 | - | - |
 | GET | `/approval/tasks` | 审批任务列表 | `?status=pending\|approved\|rejected` | `[ApprovalTask]` |

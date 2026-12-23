@@ -44,6 +44,8 @@ const statusLabel: Record<string, string> = {
   cancelled: '已取消',
 }
 
+const PRD_STAGES = ['drafting', 'reviewing', 'approved', 'completed'] as const
+
 const stageLabel: Record<string, string> = {
   drafting: '起草',
   reviewing: '评审',
@@ -52,6 +54,10 @@ const stageLabel: Record<string, string> = {
   testing: '测试',
   verifying: '验证',
   completed: '完成',
+}
+
+function normalizeStage(stage: string) {
+  return (PRD_STAGES as readonly string[]).includes(stage) ? stage : 'approved'
 }
 
 async function load() {
@@ -91,7 +97,7 @@ function openEdit(g: ApprovalGate) {
     name: g.name,
     description: g.description ?? '',
     targetType: g.targetType,
-    triggerStage: g.triggerStage,
+    triggerStage: normalizeStage(g.triggerStage),
     requiredRole: g.requiredRole,
     enabled: g.enabled ?? true,
     sortOrder: g.sortOrder,
@@ -304,9 +310,6 @@ onMounted(load)
             <option value="drafting">起草</option>
             <option value="reviewing">评审</option>
             <option value="approved">已批准</option>
-            <option value="coding">编码</option>
-            <option value="testing">测试</option>
-            <option value="verifying">验证</option>
             <option value="completed">完成</option>
           </select>
         </div>

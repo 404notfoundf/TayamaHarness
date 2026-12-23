@@ -1,11 +1,13 @@
-import { get, post, put, del } from '@/utils/request'
+import { get, post, put, patch, del } from '@/utils/request'
 import type { BaseResponse } from '@/models/base'
 import type {
   FeasibilityAssessment,
   FeasibilityAssessmentSummary,
   FeasibilityDimension,
   FailureCase,
+  FailureCaseRequest,
   CapabilityBoundary,
+  CapabilityBoundaryRequest,
   ManualScorePayload,
 } from '@/models/feasibility'
 
@@ -55,10 +57,19 @@ export const listFailureCases = async () => {
 }
 
 /** ⑦ 上报失败案例 */
-export const createFailureCase = async (payload: Record<string, unknown>) => {
-  const res = await post<BaseResponse<FailureCase>>('/api/v1/feasibility/failures', { body: payload })
+export const createFailureCase = async (payload: FailureCaseRequest) => {
+  const res = await post<BaseResponse<FailureCase>>('/api/v1/feasibility/failures', {
+    body: payload as unknown as Record<string, unknown>,
+  })
   if (!res.data) throw new Error('上报失败')
   return res.data
+}
+
+/** ⑦b 更新失败案例状态（open/confirmed/closed） */
+export const updateFailureCaseStatus = async (caseId: string, status: string) => {
+  await patch<BaseResponse<void>>(`/api/v1/feasibility/failures/${caseId}/status`, {
+    body: { status },
+  })
 }
 
 /** ⑧ 能力边界清单 */
@@ -68,15 +79,19 @@ export const listBoundaries = async () => {
 }
 
 /** ⑨ 新增能力边界 */
-export const createBoundary = async (payload: Record<string, unknown>) => {
-  const res = await post<BaseResponse<CapabilityBoundary>>('/api/v1/feasibility/boundaries', { body: payload })
+export const createBoundary = async (payload: CapabilityBoundaryRequest) => {
+  const res = await post<BaseResponse<CapabilityBoundary>>('/api/v1/feasibility/boundaries', {
+    body: payload as unknown as Record<string, unknown>,
+  })
   if (!res.data) throw new Error('新增失败')
   return res.data
 }
 
 /** ⑩ 更新能力边界（版本 +1） */
-export const updateBoundary = async (boundaryId: string, payload: Record<string, unknown>) => {
-  await put<BaseResponse<void>>(`/api/v1/feasibility/boundaries/${boundaryId}`, { body: payload })
+export const updateBoundary = async (boundaryId: string, payload: CapabilityBoundaryRequest) => {
+  await put<BaseResponse<void>>(`/api/v1/feasibility/boundaries/${boundaryId}`, {
+    body: payload as unknown as Record<string, unknown>,
+  })
 }
 
 /** ⑪ 停用能力边界 */

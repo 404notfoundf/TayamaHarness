@@ -460,7 +460,7 @@ Harness 的解法是引入**变更上下文（Changes）**：`templates/changes/
 
 change 卡片不是一个空壳，`templates/changes/_TEMPLATE/change.md` 的骨架一眼就能看出它"为谁设计"：frontmatter 里是 `id: C-NNN`、`slug`、`status`（从 `analyzing` 起跳）、`created`；正文里是"用户故事"（作为&lt;角色&gt;，我想要&lt;功能&gt;，以便&lt;价值&gt;）、"非目标（Out of Scope）"——**明确写下不做什么**，这是对抗 AI 过度实现的第一个防线——然后是"验收标准 AC-1/2/3"和"边界情况"。这份骨架把"规格"从对话里捞出来、钉在文件上：任何技能读它，就能拿到一次开发的全部契约。
 
-状态机的完整流转（记录在 6 阶段流水线文档里）是：`drafting → reviewing → approved → coding → testing → reviewing → ci → verifying → done`。注意 `reviewing` 出现了两次——第一次审**规格**（approved 才允许进入实现），第二次审**代码**（0 个严重问题才允许进 CI）。配合状态机的消费规则：`/coding-skill` 只认 `status: coding` 的 change——恰好 1 个自动选中，0 个报错退回 ① harnessing，≥2 个**列出候选清单、停下请用户选择**。这条规则被写成技能里的硬约束，AI 不得擅自默认取第一个：
+状态机的完整流转（记录在 6 阶段流水线文档里）是：`draft → analyzing → coding → testing → reviewing → ci → verifying → done`。规格确认在 `analyzing`，方案确认后才进入 `coding`；`reviewing` 审代码，0 个严重问题且人确认后才进入 `ci`。配合状态机的消费规则：`/coding-skill` 只认 `status: coding` 的 change——恰好 1 个自动选中，0 个报错退回 ① harnessing，≥2 个**列出候选清单、停下请用户选择**。这条规则被写成技能里的硬约束，AI 不得擅自默认取第一个：
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="'SF Pro Display','Segoe UI','Microsoft YaHei',sans-serif">
@@ -470,14 +470,14 @@ change 卡片不是一个空壳，`templates/changes/_TEMPLATE/change.md` 的骨
   <rect width="900" height="340" fill="url(#bg_cs)" rx="10"/>
   <text x="450" y="34" text-anchor="middle" fill="#e2e8f0" font-size="28" font-weight="700">change 状态机：一次开发的一张卡片</text>
   <g font-size="11.5" text-anchor="middle">
-    <rect x="30" y="80" width="92" height="44" rx="7" fill="#475569"/><text x="76" y="106" fill="#e2e8f0">drafting</text>
-    <rect x="140" y="80" width="92" height="44" rx="7" fill="#7c3aed"/><text x="186" y="106" fill="#ede9fe">reviewing</text>
-    <rect x="250" y="80" width="92" height="44" rx="7" fill="#0e7490"/><text x="296" y="106" fill="#cffafe">approved</text>
-    <rect x="360" y="80" width="92" height="44" rx="7" fill="#14b8a6"/><text x="406" y="106" fill="#ccfbf1">coding</text>
-    <rect x="470" y="80" width="92" height="44" rx="7" fill="#8b5cf6"/><text x="516" y="106" fill="#ede9fe">testing</text>
-    <rect x="580" y="80" width="92" height="44" rx="7" fill="#7c3aed"/><text x="626" y="106" fill="#ede9fe">reviewing</text>
-    <rect x="690" y="80" width="92" height="44" rx="7" fill="#ef4444"/><text x="736" y="106" fill="#fee2e2">ci</text>
-    <rect x="795" y="80" width="86" height="44" rx="7" fill="#3b82f6"/><text x="838" y="106" fill="#dbeafe">verifying→done</text>
+    <rect x="30" y="80" width="92" height="44" rx="7" fill="#475569"/><text x="76" y="106" fill="#e2e8f0">draft</text>
+    <rect x="140" y="80" width="92" height="44" rx="7" fill="#7c3aed"/><text x="186" y="106" fill="#ede9fe">analyzing</text>
+    <rect x="250" y="80" width="92" height="44" rx="7" fill="#0e7490"/><text x="296" y="106" fill="#cffafe">coding</text>
+    <rect x="360" y="80" width="92" height="44" rx="7" fill="#14b8a6"/><text x="406" y="106" fill="#ccfbf1">testing</text>
+    <rect x="470" y="80" width="92" height="44" rx="7" fill="#8b5cf6"/><text x="516" y="106" fill="#ede9fe">reviewing</text>
+    <rect x="580" y="80" width="92" height="44" rx="7" fill="#7c3aed"/><text x="626" y="106" fill="#ede9fe">ci</text>
+    <rect x="690" y="80" width="92" height="44" rx="7" fill="#ef4444"/><text x="736" y="106" fill="#fee2e2">verifying</text>
+    <rect x="795" y="80" width="86" height="44" rx="7" fill="#3b82f6"/><text x="838" y="106" fill="#dbeafe">done</text>
   </g>
   <g stroke="#64748b" stroke-width="1.5">
     <line x1="122" y1="102" x2="140" y2="102"/>
@@ -489,16 +489,16 @@ change 卡片不是一个空壳，`templates/changes/_TEMPLATE/change.md` 的骨
     <line x1="782" y1="102" x2="795" y2="102"/>
   </g>
   <g font-size="10.5" fill="#94a3b8">
-    <text x="76" y="165" text-anchor="middle">harnessing 产出规格</text>
-    <text x="186" y="165" text-anchor="middle">第一次评审：审规格</text>
-    <text x="186" y="180" text-anchor="middle">通过才 approved</text>
+    <text x="76" y="165" text-anchor="middle">尚未进入流水线</text>
+    <text x="186" y="165" text-anchor="middle">harnessing 产出规格</text>
+    <text x="186" y="180" text-anchor="middle">方案确认后才编码</text>
     <text x="296" y="165" text-anchor="middle">coding-skill 消费</text>
     <text x="296" y="180" text-anchor="middle">读 AC 逐条实现</text>
     <text x="406" y="165" text-anchor="middle">unit-test-write</text>
     <text x="406" y="180" text-anchor="middle">覆盖率 ≥80%</text>
     <text x="516" y="165" text-anchor="middle">expert-reviewer</text>
     <text x="516" y="180" text-anchor="middle">双轴评审 0 严重</text>
-    <text x="626" y="165" text-anchor="middle">第二次评审：审代码</text>
+    <text x="626" y="165" text-anchor="middle">人确认后进入 CI</text>
     <text x="736" y="165" text-anchor="middle">unit-test-ci 门禁全绿</text>
     <text x="838" y="165" text-anchor="middle">deploy-verify</text>
     <text x="838" y="180" text-anchor="middle">冒烟+健康检查</text>
@@ -823,7 +823,7 @@ change 卡片不是一个空壳，`templates/changes/_TEMPLATE/change.md` 的骨
 
 第十二轮明确了"工具无关"和"install_skill 一键安装"，一切看起来都顺了——直到有人问了一个看似简单的问题：如果是并行开发的话，输入命令怎么确定该处理哪个 change？
 
-这一问直接戳中了脚手架最薄弱的一环：**所有技能都假设"当前只有一个 change"**。让编码技能就执行编码，让评审技能就执行评审——但同一个项目完全可能同时有多个 change 在推进：一个在 coding，一个在 reviewing，一个在 drafting。如果用户输入 `/coding-skill`，系统怎么知道该处理哪一个？
+这一问直接戳中了脚手架最薄弱的一环：**所有技能都假设"当前只有一个 change"**。让编码技能就执行编码，让评审技能就执行评审——但同一个项目完全可能同时有多个 change 在推进：一个在 coding，一个在 reviewing，一个在 analyzing。如果用户输入 `/coding-skill`，系统怎么知道该处理哪一个？
 
 答案回到第五章建立的 change 状态机，把它从"单线"升级为"多线"：`.harness/changes/` 目录下允许存在多个 change 目录，每个 change 维护自己的状态进度。技能的消费规则统一为三条：
 
@@ -855,7 +855,7 @@ change 卡片不是一个空壳，`templates/changes/_TEMPLATE/change.md` 的骨
     <rect x="330" y="70" width="240" height="100" rx="10" fill="#1e293b" stroke="#7c3aed" stroke-width="1.5" filter="url(#sh_par)"/>
     <text x="450" y="96" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">change-b · 下订单</text>
     <text x="450" y="118" text-anchor="middle" fill="#cbd5e1" font-size="10.5">⬡ 复杂业务逻辑</text>
-    <text x="450" y="136" text-anchor="middle" fill="#cbd5e1" font-size="10.5">状态：drafting</text>
+    <text x="450" y="136" text-anchor="middle" fill="#cbd5e1" font-size="10.5">状态：analyzing</text>
     <text x="450" y="156" text-anchor="middle" fill="#64748b" font-size="10.5">⏳ 待审批</text>
     <rect x="610" y="70" width="240" height="100" rx="10" fill="#1e293b" stroke="#0e7490" stroke-width="1.5" filter="url(#sh_par)"/>
     <text x="730" y="96" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">change-c · 订单管理</text>

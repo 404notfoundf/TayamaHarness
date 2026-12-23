@@ -31,8 +31,8 @@ description: 按已确认的需求卡与编码规范，小步实现可编译的 
    - 0 个 → 报错：无处于 `coding` 状态的 change，退回 ① harnessing
    - ≥ 2 个 → **列出候选清单（id + 标题 + 摘要），停下请用户选择**，不得擅自默认取第一个
 2. 加载上下文：`.harness/rules/变更定位规则.md` + `.harness/rules/工程结构.md` + `编码规范.md` + 相关 `.harness/wiki/*`（业务规则）+ 相关 `.harness/tech/*`（技术链路）
-3. **迭代协议门禁（若走 iterations）**：`solution.md` 与 `test/design.md` 未确认前，**禁止进入编码**（见 `开发流程规范.md §2.2` 阶段间接口）
-4. 缺前置 → 退回 ① harnessing
+3. **方案门禁**：`.harness/changes/<id>/impact.md` 必须已存在；change.md 的 `iteration` 必须指向 `.harness/iterations/<ITER-ID>/solution.md`，且该文件 `status: confirmed`，待确认问题池已关闭。任一不满足 → 禁止编码，退回 `impact-analysis` / `tech-design`。走 iterations 时，`test/design.md` 未确认同样禁止编码（见 `开发流程规范.md §2.2`）
+4. 缺前置 → 退回 ① harnessing 或 `tech-design`
 
 ---
 
@@ -68,6 +68,12 @@ description: 按已确认的需求卡与编码规范，小步实现可编译的 
 5. **配置 / 装配**（接线、依赖注入、入口）
 
 > 按 `工程结构.md` 的模块归属顺序落地（前端则为组件、store、API），保证每个子步骤可通过 lint。
+
+### Step 3.6: 简单优先与发现但不碰
+
+每个切片实现后自问：能不能更少？这个抽象值不值？三行重复是否好过一个过早抽象。过度设计写入 change.md 自检，能删就删。
+
+范围外的改进写入 change.md「发现但不碰」，不直接改。impact.md 已列出的「需同步修改」才允许改。
 
 ### Step 4: 实时自检（对照编码规范）
 - 命名、{{DOCSTYLE}}是否合规
@@ -154,7 +160,7 @@ description: 按已确认的需求卡与编码规范，小步实现可编译的 
 - ❌ **禁止硬编码生产环境地址/密钥** — 数据库连接串、API Token、Secret 必须通过环境变量或配置中心注入
 - ❌ **禁止直接连接生产数据库** — 涉及数据库操作必须走 Migrate 脚本或 SQL 审批流程
 - ❌ **禁止跳过需求卡直接写代码**
-- ❌ **禁止实现 change.md 范围外的功能**
+- ❌ **禁止实现 change.md 范围外的功能** — 范围外发现写入「发现但不碰」，不直接改
 - ❌ **禁止修改 public API / 架构而不请示**
 - ❌ **禁止引入未评审的依赖**
 - ❌ **禁止先写大段实现再回头补核心业务测试**

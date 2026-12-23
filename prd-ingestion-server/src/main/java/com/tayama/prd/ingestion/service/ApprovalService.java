@@ -26,7 +26,7 @@ import java.util.UUID;
 @Service
 public class ApprovalService {
 
-    private static final String[] STAGES = {"drafting", "reviewing", "approved", "coding", "testing", "verifying", "completed"};
+    private static final String[] STAGES = {"drafting", "reviewing", "approved", "completed"};
     private static final String[] ROLES = {"owner", "maintainer", "admin"};
 
     private final ApprovalRepository approvalRepository;

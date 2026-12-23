@@ -9,7 +9,7 @@ description: 双轴并行代码审查（Spec 需求匹配 + Standards 规范合�
 > **流水线阶段**: ④ 第四步
 > **输入**: `status: reviewing` 的 change.md + 实现代码 + 单元测试
 > **产出**: `.harness/changes/<id>/review.md`
-> **出口门禁**: 完整报告已落盘，且 0 个 🔴 严重问题。宿主有 subagent 时必须真实派发双轴子任务。
+> **出口门禁**: 完整报告已落盘，且 0 个 🔴 严重问题。宿主有 subagent 时必须真实派发双轴子任务。0 个 🔴 之后还要跑 `human-review-guide`，人确认放行才进入 `ci`。
 
 ### 核心规则（一句话摘要）
 
@@ -221,7 +221,7 @@ description: 双轴并行代码审查（Spec 需求匹配 + Standards 规范合�
 | 级别 | 定义 | 示例 |
 |------|------|------|
 | 🔴 严重 | 功能缺失或做错 / 安全漏洞 / 架构依赖打穿 / 测试未覆盖必测 AC·边界·降级或覆盖率不达标 | Missing AC；横切 AC 只改了清单内文件；模块穿透调用 |
-| 🟡 建议 | 不立即出错但影响可维护/性能 | 方法过长、缺 {{DOCSTYLE}}、味道基线、TDD 痕迹弱但行为已测 |
+| 🟡 建议 | 不立即出错但影响可维护/性能。**改善即批准**：风格差异、命名偏好只记 🟡，不得升成 🔴 | 方法过长、缺 {{DOCSTYLE}}、味道基线、TDD 痕迹弱但行为已测 |
 
 架构摩擦（浅模块、耦合过深等）本身默认 🟡，建议再跑 `{{ARCH_REVIEW_CMD}}` 做体检，不挡 ④ 除非已构成依赖打穿（那是 🔴）。
 领域语言不一致：调用 `domain-modeling` 修正术语；未定义核心术语且已写入代码 → 🔴。
@@ -233,7 +233,7 @@ description: 双轴并行代码审查（Spec 需求匹配 + Standards 规范合�
 无论审查结果如何，**必须先**写入 `review.md`（含 🟢），然后：
 
 1. 宿主有 subagent 却未真实派发双轴 → 停留 `reviewing`，不算完成
-2. **0 个 🔴** → `change.md` 状态 `reviewing → ci`，进入 ⑤ CI 门禁
+2. **0 个 🔴** → 先运行 `human-review-guide`。人在 `human-review.md` 确认放行且没有新的 🔴 后，才把状态改为 `reviewing → ci`，进入 ⑤ CI 门禁。风格和命名偏好不挡这一步
 3. **仅维度 7（及纯测试缺口的维度 8）有 🔴** → 状态 `reviewing → testing`，退回 ③；review.md 作补测依据
 4. **Spec / Standards（维度 1~6）或流程交付（维度 9）有 🔴** → 状态 `reviewing → coding`，退回 ②；若测试也有 🔴，在报告里写明 ② 修完后须再经 ③
 5. 未写 review.md → 停留 `reviewing`，不算本阶段完成

@@ -24,6 +24,15 @@ vi.mock('@/stores/pipeline', () => ({
   }),
 }))
 
+vi.mock('@/stores/document', () => ({
+  useDocumentStore: () => ({
+    docDetail: null,
+    loading: false,
+    error: '',
+    fetchDocumentDetail: vi.fn(),
+  }),
+}))
+
 const changeSummary = (changeId: string, title: string, status: string) => ({
   changeId,
   title,

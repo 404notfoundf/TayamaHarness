@@ -84,6 +84,27 @@ export interface CapabilityBoundary {
   createdAt: string
 }
 
+export interface FailureCaseRequest {
+  ingestionId?: string
+  changeId?: string
+  failureStage: string
+  failureType: string
+  title: string
+  description?: string
+  rootCause?: string
+  impact?: string
+  confidence?: number
+}
+
+export interface CapabilityBoundaryRequest {
+  itemType: string
+  category?: string
+  title: string
+  description?: string
+  reason?: string
+  enabled?: boolean
+}
+
 export interface ManualScorePayload {
   comment?: string
   clarityScore?: number

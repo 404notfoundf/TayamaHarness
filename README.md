@@ -11,7 +11,7 @@
 Harness 是一个**人类设计约束、AI 写代码、机器验证**的开发方法论。核心是 **Owner Agent**（应用负责人智能体），它编排 6 阶段流水线：
 
 ```
-① harnessing  →  ② coding-skill  →  ③ unit-test-write  →  ④ expert-reviewer  →  ⑤ unit-test-ci  →  ⑥ deploy-verify
+① harnessing → impact-analysis → tech-design → ② coding-skill → ③ unit-test-write → ④ expert-reviewer → human-review-guide → ⑤ unit-test-ci → ⑥ deploy-verify
 ```
 
 ## 快速开始
@@ -69,7 +69,7 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 AI 自动检测项目语言与框架（Java / Python / Go / Rust / Frontend，支持 Spring Boot / Spring Cloud Alibaba / Dubbo / Quarkus / Django / FastAPI / TensorFlow / PyTorch / LangChain / Gin / Beego / GoFrame / Kitex / Axum / Actix Web / React / Vue / Angular / Next.js 等 80+ 主流框架和构建工具），生成 `.harness/` 目录：
 - **Owner Agent** — 应用负责人智能体（灵魂，定义你是谁、怎么工作）
 - **Rules** — 通用规则（SDD-TDD / 开发流程 / 变更定位 / 知识库治理 / 数据库命名 / 运行时可靠性）+ 语言 **编码规范** / **工程结构**
-- **Skills** — 30+ 个技能（6 流水线 + 3 通用辅助 + 3 场景辅助 + 18 封装组件 + 2 领域专家）
+- **Skills** — 30+ 个技能（6 流水线 + 编码前/评审后技能 + 通用辅助 + 3 场景辅助 + 18 封装组件 + 2 领域专家）
 - **Changes** — 变更追踪模板
 - **Wiki** — 领域知识库模板
 - **CONTEXT.md** — 共享语言机制（AI 与人类间的术语表）
@@ -103,8 +103,14 @@ AI 自动检测项目语言与框架（Java / Python / Go / Rust / Frontend，�
 | `/diagnosing-bugs` | Bug 诊断 | 先建反馈循环再猜原因，6 阶段严谨流程                                        |
 | `/handoff` | 上下文交接 | 压缩对话上下文为交接文档，无缝续接                                          |
 | `/arch-review` | 架构体检 | 扫描浅模块，生成 Mermaid 报告，逐一打磨                                   |
+| `impact-analysis` | 编码前 | 开工前扫描调用点、配置和测试夹具，产出 impact.md |
+| `tech-design` | 编码前 | 写 solution.md。方案确认后才进入 coding-skill |
+| `human-review-guide` | 评审后 | 给人 3～5 条意图级核查，确认后才进入 CI |
+| `knowledge-aging` | 通用辅助 | 扫 TTL、置信度和与代码不符的知识 |
+| `repo-discovery` | 通用辅助 | 用仓库指纹判断需求该进哪个仓库 |
+| `onboard-newbie` | 通用辅助 | 用一条最小需求带新人走完流水线 |
 
-### 封装组件技能（17 个，即插即用）
+### 封装组件技能（18 个，即插即用）
 
 | 技能 | 领域 | 一句话摘要 |
 |------|------|------------|
@@ -156,7 +162,8 @@ tayama-harness-skills/
 │   └── languages/                 # 各语言规范文档
 ├── scripts/
 │   ├── list-skills.sh             # 列出所有技能
-│   ├── sync-version.mjs           # 同步版本号
+│   ├── sync-version.mjs           # 把 package.json 版本同步到 plugin.json
+│   ├── fix-hook-settings.mjs      # 把旧版 hooks 数组配置改成按事件名分组的对象
 │   └── upgrade-harness.py         # 转发到 apply-harness/scripts（本仓库开发用）
 ├── skills/
 │   ├── apply-harness/             # ★ 入口技能（/apply-harness）

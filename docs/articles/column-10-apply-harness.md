@@ -389,7 +389,7 @@ Owner Agent 的职责包括：
 变更管理的状态机如下：
 
 ```
-drafting → reviewing → approved → coding → testing → reviewing → ci → verifying → done
+draft → analyzing → coding → testing → reviewing → ci → verifying → done
 ```
 
 这个状态机保证了流水线不可跳步——每个状态对应一个阶段的出口门禁，未经门禁检查不能进入下一状态。

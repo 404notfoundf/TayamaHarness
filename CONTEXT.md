@@ -27,7 +27,9 @@ tayama-harness-skills/
 │   └── marketplace.json
 ├── scripts/                 # 工具脚本
 │   ├── list-skills.sh
-│   └── sync-version.mjs
+│   ├── sync-version.mjs
+│   ├── fix-hook-settings.mjs
+│   └── upgrade-harness.py
 ├── skills/
 │   ├── apply-harness/       # 入口技能（/apply-harness）
 │   ├── install-skill/       # 技能注册（/install-skill）
@@ -57,7 +59,7 @@ tayama-harness-skills/
 ## 6 阶段流水线
 
 ```
-① harnessing  →  ② coding-skill  →  ③ unit-test-write  →  ④ expert-reviewer  →  ⑤ unit-test-ci  →  ⑥ deploy-verify
+① harnessing → impact-analysis → tech-design → ② coding-skill → ③ unit-test-write → ④ expert-reviewer → human-review-guide → ⑤ unit-test-ci → ⑥ deploy-verify
 ```
 
 ---

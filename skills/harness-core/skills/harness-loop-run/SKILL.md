@@ -5,7 +5,7 @@ description: 自主收敛循环引擎——把机械收敛段（coding → testi
 
 # Harness Loop-Run — 自主收敛循环引擎
 
-把机械收敛段 `coding → testing → reviewing` 烧成一个自主循环：从 change 的当前 `status` 出发逐阶段自动推进，直到 `reviewing` 通过（状态置为 `ci`）或被 `blocked`。
+把机械收敛段 `coding → testing → reviewing` 烧成一个自主循环：从 change 的当前 `status` 出发逐阶段自动推进。`expert-reviewer` 写出 0 个 🔴 的 `review.md` 后停机，等人跑 `human-review-guide`。本引擎不把状态改成 `ci`。
 
 派发出去的技能必须跑完**当前出口**，不得因为无人值守而跳过：
 
@@ -15,7 +15,7 @@ description: 自主收敛循环引擎——把机械收敛段（coding → testi
 
 本引擎**不跑** ⑤ `unit-test-ci`，也**不跑** `harness-gate.sh`，不落盘 `gate-*.md`。
 
-> ⛔ **终态即 `ci`（设计如此）**：本引擎**只覆盖机械收敛段**。到达 `ci` 即**成功停机**，交人工决定是否进入 `/unit-test-ci` → `/deploy-verify`。**绝不**自动进入 CI / 部署 / 发布——这些是不可逆·外发操作，永远留人。PRD/设计的关键取舍同样不在本引擎范围内（归 `harnessing` / 人工）。
+> ⛔ **终态停在人工审查前**：本引擎只覆盖机械收敛段。`review.md` 落盘且 0 个 🔴 后成功停机，交人跑 `human-review-guide`。人确认放行后才进入 `ci`，再决定是否跑 `unit-test-ci` → `deploy-verify`。绝不自动进入 CI / 部署 / 发布。
 
 ---
 
@@ -32,7 +32,8 @@ description: 自主收敛循环引擎——把机械收敛段（coding → testi
 当前 status = change.md frontmatter 的 status 字段
 steps = 0
 loop:
-  if status == ci:           → 核 review.md 双轴（见下）；通过则成功停机 <<<HARNESS done stage=ci>>>
+  if status == reviewing 且 review.md 已有 0 个 🔴: → 核双轴后成功停机，等人跑 human-review-guide
+  if status == ci:           → 已由人确认，成功停机
   if status not in 收敛段:    → blocked 停机（见 §5）
   next_skill = 映射表[status]
   steps += 1
@@ -40,7 +41,7 @@ loop:
   # 派发 fresh subagent 执行该技能（带 --autonomous），执行后技能会更新 status
   派发 next_skill → fresh subagent（必须跑完该阶段当前出口）
   重读 change.md 的 status
-  if status == ci:           → 核 review.md 双轴；缺报告或缺 Spec/Standards 节 → blocked
+  if status == reviewing 且 review.md 已有 0 个 🔴: → 核双轴；缺报告或缺 Spec/Standards 节 → blocked；通过则停机等人
   if status 未前进（stuck）:  → stuck-stop，停机交还人类（见 §5）
 ```
 
@@ -50,7 +51,7 @@ loop:
 |-------------|---------|----------------|
 | `coding` | `/coding-skill <id>` | `testing` |
 | `testing` | `/unit-test-write <id>` | `reviewing` |
-| `reviewing` | `/expert-reviewer <id>` | `ci`（0 严重问题） |
+| `reviewing` | `/expert-reviewer <id>` | 仍为 `reviewing`（0 严重问题后停机，等人跑 `human-review-guide`） |
 
 ## 3. 派发纪律
 
@@ -58,7 +59,7 @@ loop:
 - 派发时带上完整上下文指针：`.harness/changes/<id>/change.md` + 相关 `.harness/wiki/*` + `.harness/rules/`，让 subagent 自行加载，不把内容塞进循环主进程。
 - 每个 subagent 任务描述用 `<技能名> <id>`，并声明 `--autonomous`（不暂停、不询问、只按技能流程执行到**当前出口门禁**）。② 不得跳过 V6 / 独立复核；③ 不得跳过覆盖率 ≥80%；④ 不得跳过双轴报告。
 - subagent 返回后**重读 change.md 的 status**，而不是信任其口头汇报——状态字段才是真相源（`git diff` 验证 status 行确实变了）。
-- 当 status 变为 `ci` 时，读取 `.harness/changes/<id>/review.md`：文件必须存在，且同时含 `## Spec 轴报告` 与 `## Standards 轴报告`。缺文件或缺任一节 → `blocked`，不得输出 `done stage=ci`。本步不跑 `harness-gate.sh review-check`（那是 ⑤ 的事）。
+- 当 `expert-reviewer` 跑完且 status 仍为 `reviewing` 时，读取 `.harness/changes/<id>/review.md`：文件必须存在，且同时含 `## Spec 轴报告` 与 `## Standards 轴报告`，🔴 为 0。缺文件或缺任一节 → `blocked`。通过后停机，等人跑 `human-review-guide`。本步不跑 `harness-gate.sh review-check`（那是 ⑤ 的事）。
 
 ## 4. 停机信号（机器可读）
 
@@ -66,7 +67,7 @@ loop:
 
 ```
 <<<HARNESS next=<coding|testing|reviewing> step=<n>/<max_steps> status=<当前status>>>>
-<<<HARNESS done stage=ci>>>                          # 成功停机：评审通过，交人工 /unit-test-ci
+<<<HARNESS done stage=reviewing>>>                   # 成功停机：AI 评审通过，交人跑 human-review-guide
 <<<HARNESS blocked reason="<原因>">>>                # 被阻塞：需要人类决策
 <<<HARNESS stuck  stage=<status> attempt=<n>>>       # 同阶段无进展，stuck-stop
 <<<HARNESS budget-exhausted steps=<n> max=<max_steps>>>  # 预算耗尽
@@ -89,7 +90,7 @@ loop:
 
 ## 完成标志
 
-- 成功停机：`reviewing` 通过，`status: ci`，`review.md` 含 Spec / Standards 两轴，已输出 `<<<HARNESS done stage=ci>>>` 并提示交人工
+- 成功停机：`review.md` 含 Spec / Standards 两轴且 🔴 为 0，`status` 仍为 `reviewing`，已输出 `<<<HARNESS done stage=reviewing>>>` 并提示交人跑 `human-review-guide`
 - 或被 blocked / stuck / 预算耗尽停机，已输出对应机器可读信号与人类可读原因
 - 全程未触碰 `ci → verifying → done` 及发布链路
 ---

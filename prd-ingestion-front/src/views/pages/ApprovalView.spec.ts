@@ -107,4 +107,16 @@ describe('ApprovalView', () => {
       expect.objectContaining({ name: '资金链路审批', targetType: 'change' }),
     )
   })
+
+  it('新增门禁只提供平台真实阶段', async () => {
+    const wrapper = mount(ApprovalView)
+    await flushPromises()
+
+    await wrapper.findAll('button').find((b) => b.text().includes('新增门禁'))!.trigger('click')
+    const options = wrapper.findAll('option').map((o) => o.attributes('value'))
+    expect(options).toEqual(expect.arrayContaining(['drafting', 'reviewing', 'approved', 'completed']))
+    expect(options).not.toContain('coding')
+    expect(options).not.toContain('testing')
+    expect(options).not.toContain('verifying')
+  })
 })

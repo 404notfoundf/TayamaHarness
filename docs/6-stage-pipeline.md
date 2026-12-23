@@ -6,7 +6,7 @@
                                    ┌──────────── 每一步都对照 .harness/rules/ 校验 ────────────┐
                                    │                                                          │
    人类意图                         ▼                                                          │
-      │   ① harnessing  ──▶ ② coding-skill ──▶ ③ unit-test-write ──▶ ④ expert-reviewer ──▶ ⑤ unit-test-ci ──▶ ⑥ deploy-verify ──▶ 交付
+      │   ① harnessing → impact-analysis → tech-design → ② coding-skill → ③ unit-test-write → ④ expert-reviewer → human-review-guide → ⑤ unit-test-ci → ⑥ deploy-verify → 交付
       │   规格构建                 测试先行实现       测试完善              专家评审             CI 门禁            部署验证
       ▼
    .harness/changes/<id>/   （全程留档，状态机驱动）
@@ -77,17 +77,23 @@
 | 技能 | 调用时机 | 说明 |
 |------|---------|------|
 | `harness-me` / `harnessing` | 需求不清晰时 | 需求拷问引擎，帮用户打磨需求 |
+| `impact-analysis` | 规格确认后、写方案前 | 扫调用点、配置、测试夹具，产出 `impact.md` |
+| `tech-design` | `impact.md` 已有 | 写 `solution.md`。确认后才进入编码 |
+| `human-review-guide` | `review.md` 的 🔴 为 0 之后 | 给人 3～5 条意图级核查，确认后才进入 CI |
 | `diagnosing-bugs` | 线上出 Bug 时 | 先建立稳定复现的反馈循环，再分析根因 |
 | `handoff` | 对话上下文快满时 | 将工作上下文压缩为交接文档 |
 | `arch-review` | 需要架构体检时 | 扫描代码库，发现架构摩擦点 |
+| `repo-discovery` / `onboard-newbie` / `knowledge-aging` | 按需 | 不插入六阶段主链。仓库匹配、新人带教、知识老化 |
 
 ## 状态机
 
 每个变更通过 `change.md` 的状态字段驱动流转：
 
 ```
-drafting → reviewing → approved → coding → testing → reviewing → ci → verifying → done
+draft → analyzing → coding → testing → reviewing → ci → verifying → done
 ```
+
+`analyzing` 期间先跑 `impact-analysis`，再由 `tech-design` 写出并确认 `solution.md`，然后才进入 `coding`。`reviewing` 的 🔴 为 0 之后，`human-review-guide` 由人确认，才进入 `ci`。
 
 详见 [变更管理](change-management.md)。
 
@@ -97,25 +103,16 @@ apply 会生成 `.harness/scripts/` 与 `.harness/hooks/`。② 收尾 V6、③ 
 
 ## 在 PRD 智能解析平台中的体现
 
-本仓库中的 PRD 智能解析平台（Harness Flow）实现了 6 阶段流水线的子集——一种**4 阶段流水线**，专门用于 PRD 文档的解析和变更管理：
+本仓库中的 PRD 智能解析平台（Harness Flow）用自己的四阶段管理文档和 Change，不替代技能包六阶段：
 
-| 阶段 | 对应技能 | 说明 |
-|------|---------|------|
-| ① 文档导入 | `prd-ingest` | 上传 PRD 文档 → 解析为 4 篇 Wiki 文档 |
-| ② 文档校验 | — | 人工校验 4 篇文档内容，确认候选条目 |
-| ③ 变更合成 | `change-composer` | 从 4 文档合成 Change.md，8 个模块正交推导 |
-| ④ 变更管理 | `pipeline` | 流水线：drafting → reviewing → approved → completed |
+| 平台阶段 | 说明 |
+|------|------|
+| 文档导入 | 上传 PRD，解析为 4 篇文档 |
+| 文档校验 | 人工确认候选条目 |
+| 生成 Change | 从 4 篇文档合成 Change 内容 |
+| 平台推进 | `drafting → reviewing → approved → completed` |
 
-### 与 Harness 方法论流水线的对应关系
-
-| Harness 流水线阶段 | PRD 平台阶段 | 说明 |
-|-------------------|-------------|------|
-| ① 需求分析 (`harnessing`) | ① 文档导入 + ② 文档校验 | 先写规格，AI 辅助解析，人工确认 |
-| ② 编码实现 (`coding-skill`) | ③ 变更合成 | ChangeComposer 生成 Change.md |
-| ③ 单元测试 (`unit-test-write`) | — | 当前人工编写测试策略 |
-| ④ 专家评审 (`expert-reviewer`) | ④ 变更管理 | 人工评审 Change 内容 |
-| ⑤ CI 门禁 (`unit-test-ci`) | — | 未来扩展 |
-| ⑥ 部署验证 (`deploy-verify`) | — | 未来扩展 |
+平台到 `completed` 只表示 Change 已生成并在平台内走完。要把 Change 拿去写代码，复制 `change.md` 到业务仓库的 `.harness/changes/`，再从 `harnessing` 或已有规格进入技能包：`impact-analysis` → `tech-design` → `coding-skill` → `unit-test-write` → `expert-reviewer` → `human-review-guide` → `unit-test-ci` → `deploy-verify`。平台阶段不对应 `coding-skill`。
 
 ### 看板映射
 

@@ -115,6 +115,9 @@ export const post = <T>(url: string, options: FetchOptionType = {}) =>
 export const put = <T>(url: string, options: FetchOptionType = {}) =>
   baseFetch<T>(url, { ...options, method: 'PUT' })
 
+export const patch = <T>(url: string, options: FetchOptionType = {}) =>
+  baseFetch<T>(url, { ...options, method: 'PATCH' })
+
 export const del = <T>(url: string, options: FetchOptionType = {}) =>
   baseFetch<T>(url, { ...options, method: 'DELETE' })
 

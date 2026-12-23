@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **补齐技能包缺口并校正文档口径**：新增 `impact-analysis`、`tech-design`、`human-review-guide`、`knowledge-aging`、`repo-discovery`、`onboard-newbie`；方案确认后才编码，人工审查确认后才进 CI。技能状态机统一为 `draft → analyzing → … → done`，平台四阶段单独保留。总览补上 Rust
+
+- **补齐 PRD 平台已落地能力的操作闭环**：可行性页可上报失败案例、改状态，并增改停用能力边界；审批门禁触发阶段收成平台四阶段 `drafting` / `reviewing` / `approved` / `completed`
+
+- **补齐合并后的测试、文档与仓库脚本**：看板测试补上文档 store mock，PRD 导入测试等待分块上传；架构与总览文档改成当前页面、控制器和服务；恢复 `sync-version.mjs` / `list-skills.sh`，并增加 `npm run fix:hooks`
+
 - **合入平台边界与缺口对照文档**：按本仓库品牌改写平台/Skill 边界、技能缺口和端到端能力摘录；可行性评估按已落地写法，不新建技能，不合宣传稿
 
 - **PRD 平台合入可行性评估、审批门禁与运营度量**：以本地 `com.tayama` 为底拣选代码、表结构和页面；推进时可行性 `reject` 与审批未通过仍返回 409；保留本地启动文档与 AI 环境变量

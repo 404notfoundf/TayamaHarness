@@ -61,6 +61,8 @@ description: 发布工作流——跑测试 → bump VERSION → 更新 CHANGELO
 
 > 接口成功 ≠ 异步链路完成。发现工作项状态滞后/协同未闭环 → 退回 `verifying` 补齐，不擅自标 `done`。
 
+发布准备中若发现 wiki/tech 与当前代码不符，把证据追加到 `.harness/retro/knowledge-feedback.md`，并建议发布前跑 `knowledge-aging`。不因此自动改知识文件。
+
 ## 3. 不可逆操作清单（每题必须人类 yes/no）
 
 | 操作 | 确认点 |

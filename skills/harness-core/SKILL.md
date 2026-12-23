@@ -20,6 +20,12 @@ description: Harness 核心骨架模板 — 参数化模板化技能（被 apply
       - `harness-loop-run` — 自主收敛循环引擎（编码→测试→评审到 ci 停机交人）
       - `harness-quality` — 质量闸门与报告（真实 check + flow→test 对账 + 人签字放行）
       - `harness-relate` — 变更关系链管理（六类关系 + impact 影响分析）
+      - `impact-analysis` — 开工前影响面扫描
+      - `tech-design` — 技术方案施工图
+      - `human-review-guide` — 意图级人工审查
+      - `knowledge-aging` — 知识老化扫描
+      - `repo-discovery` — 仓库匹配
+      - `onboard-newbie` — 新人上手
     - **工程能力**：
       - `harness-e2e` — 端到端测试（主链路/降级链路）
       - `harness-db-design` — 数据库设计（表结构/索引/约束/迁移设计）

@@ -44,7 +44,7 @@
 ## 6 阶段流水线
 
 ```
-① harnessing  →  ② coding-skill  →  ③ unit-test-write  →  ④ expert-reviewer  →  ⑤ unit-test-ci  →  ⑥ deploy-verify
+① harnessing → impact-analysis → tech-design → ② coding-skill → ③ unit-test-write → ④ expert-reviewer → human-review-guide → ⑤ unit-test-ci → ⑥ deploy-verify
 ```
 
 详见 [6 阶段流水线](6-stage-pipeline.md)。机器可执行的检测脚本见 [门禁层](gate-layer.md)。
@@ -56,6 +56,7 @@
 | **Java** | Alibaba Java 手册 | JUnit 5 + Mockito | Checkstyle + PMD |
 | **Python** | PEP 8 + Google Style | pytest + pytest-mock | flake8 + mypy + black |
 | **Go** | Go Code Review + Uber Style | go test + testify | golangci-lint + go vet |
+| **Rust** | Rust API Guidelines | cargo test + rstest | clippy + rustfmt |
 | **Frontend** | Vue 3 + TypeScript 严格模式 | Vitest + @vue/test-utils | ESLint + Prettier + vue-tsc |
 
 ## 快速开始
@@ -78,8 +79,8 @@ AI 自动检测项目语言，生成 `.harness/` 目录并应用完整规范体�
 
 | 维度 | 说明 |
 |------|------|
-| **前端** | Vue 3 + TypeScript + Pinia，7 个页面组件覆盖全部业务流程 |
-| **后端** | Spring Boot 3.4 + JDK 21，12 个 REST 控制器 + 8 个业务服务 |
+| **前端** | Vue 3 + TypeScript + Pinia，12 个页面组件覆盖登录、项目、校验、看板、流水线、可行性、审批与度量 |
+| **后端** | Spring Boot 3.4 + JDK 21，15 个 REST 控制器，含可行性评估、审批门禁与运营度量 |
 | **解析引擎** | 三层混合策略：模板匹配 → LLM 解析 → 章节层级算法（兜底） |
 | **Change 合成** | 8 个正交模块从 4 文档合成 Change.md，宁缺毋滥 |
 | **可开关组件** | AI 和 MinIO 可通过配置关闭，系统以降级模式运行 |

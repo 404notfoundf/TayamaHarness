@@ -171,7 +171,7 @@ Spec / Boundary / Failure / Regression 四层的设计模式。测试命名规�
 
 `docs/change-management.md` 定义的完整变更状态机：
 ```
-drafting → reviewing → approved → coding → testing → reviewing → ci → verifying → done
+draft → analyzing → coding → testing → reviewing → ci → verifying → done
 ```
 每个 change 对应 `.harness/changes/<id>/` 下的三个文件（change.md 规格卡、review.md 评审报告、verify.md 验证报告）。依赖 DAG 决定了 change 的执行顺序，状态机保证了流水线不可跳步。
 

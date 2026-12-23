@@ -5,27 +5,20 @@
 每个变更通过 `change.md` 中的 `status` 字段驱动流转。状态机如下：
 
 ```
-                        ┌──────────────────────────────────────┐
-                        │                                      │
-                        ▼                                      │
-   drafting ──▶ reviewing ──▶ approved ──▶ coding ──▶ testing ──┤
-                                                               │
-                    ┌──────────────────────────────────────────┘
-                    ▼
-              reviewing ◀── ci ◀── verifying ◀── done
+draft → analyzing → coding → testing → reviewing → ci → verifying → done
+                                      └─(打回)─┘
 ```
 
 | 状态 | 说明 | 所属阶段 |
 |------|------|---------|
-| `drafting` | 规格编写中 | ① 需求分析 |
-| `reviewing` | 规格评审中 | ① 需求分析 |
-| `approved` | 规格已确认，可以开始编码 | ① → ② 交接 |
-| `coding` | 编码实现中 | ② 编码实现 |
-| `testing` | 测试编写中 | ③ 单元测试 |
-| `reviewing` | 代码评审中 | ④ 专家评审 |
-| `ci` | CI 门禁执行中 | ⑤ CI 门禁 |
-| `verifying` | 部署验证中 | ⑥ 部署验证 |
-| `done` | 变更完成，已交付 | 交付 |
+| `draft` | 只有标题和一句话目标 | 尚未进入流水线 |
+| `analyzing` | 规格、影响面和方案确认中 | ①；`impact-analysis` 与 `tech-design` 在此完成 |
+| `coding` | 编码实现中 | ②；要求 `solution.md` 已确认 |
+| `testing` | 测试补全中 | ③ |
+| `reviewing` | 代码评审中 | ④；之后由 `human-review-guide` 请人确认 |
+| `ci` | CI 门禁执行中 | ⑤ |
+| `verifying` | 部署验证中 | ⑥ |
+| `done` | 变更完成 | 交付 |
 
 ## 变更文档模板
 
@@ -38,7 +31,7 @@
 ```
 - 变更标题
 - 变更描述
-- 状态（drafting / reviewing / ...）
+- 状态（draft / analyzing / coding / ...）
 - AC（验收条件，可测试）
 - 边界情况（≥3 个）
 - 设计约束
@@ -86,10 +79,11 @@
 
 ## 在 PRD 智能解析平台中的实现
 
-本仓库中的 PRD 智能解析平台（Harness Flow）实现了上述变更管理方法论的数据库驱动版本：
+本仓库中的 PRD 智能解析平台（Harness Flow）用数据库保存文档和 Change，状态机与技能包分开：
 
-- 使用 `prd_change`、`prd_pipeline_stage`、`prd_change_log` 等数据库表取代文件系统
-- 流水线状态：`drafting` → `reviewing` → `approved` → `completed`
+- 使用 `prd_change`、`prd_pipeline_stage`、`prd_change_log` 等数据库表
+- 平台流水线：`drafting` → `reviewing` → `approved` → `completed`
+- 这四阶段不替代技能包的 `draft → analyzing → coding → … → done`
 - 支持重新生成（覆盖，不创建新 ChangeId）
 - 操作日志记录每次变更操作，在需求看板弹窗中展示时间线
 

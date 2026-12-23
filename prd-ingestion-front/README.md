@@ -38,14 +38,18 @@ prd-ingestion-front/
 
 | 页面 | 路径 | 目标用户 | 功能 |
 |------|------|---------|------|
-| PRD 导入 | `/prd/import` | 产品经理 | 拖拽上传/粘贴 PRD → LLM 解析 → 展示提取结果 |
-| 校验面板 | `/review/:ingestionId` | 架构师/开发者 | 左右对比 PRD 原文 vs LLM 提取结果 → 行内编辑 → 审批 |
-| 需求看板 | `/kanban` | 产品经理/管理者 | Kanban 视图 + 需求追溯树 |
-| 模板管理 | `/templates` | 架构师 | 管理 4 类文档模板（业务模型/数据模型/接口协议/架构决策） |
-| 流水线详情 | `/pipeline/:changeId` | 开发者 | 流水线进度条 + 关联文档 + 变更日志 + 验收标准 |
-| 可行性评估 | `/feasibility` | 技术负责人 | 7 维评估卡、失败案例、能力边界清单 |
-| 审批门禁 | `/approval` | Owner / Maintainer | 门禁配置与审批任务处理 |
-| 运营度量 | `/metrics` | 所有人 | 吞吐、耗时、失败分布与审批周转 |
+| 登录 | `/login` | 所有人 | JWT 登录 |
+| 项目列表 | `/projects` | 所有人 | 创建/进入项目；`/` 重定向到这里 |
+| 用户管理 | `/users` | 管理员 | 启用/禁用用户、调整角色 |
+| PRD 导入 | `/project/:projectId/prd/import` | 产品经理 | 拖拽上传/粘贴 PRD → LLM 解析 → 展示提取结果 |
+| 校验面板 | `/project/:projectId/review` | 架构师/开发者 | 左右对比 PRD 原文 vs 提取结果 → 行内编辑 → 审批 |
+| 需求看板 | `/project/:projectId/kanban` | 产品经理/管理者 | Kanban 视图 + 需求追溯树 |
+| 模板管理 | `/project/:projectId/templates` | 架构师 | 管理 4 类文档模板（业务模型/数据模型/接口协议/架构决策） |
+| 流水线详情 | `/project/:projectId/pipeline/:changeId?` | 开发者 | 流水线进度条 + 关联文档 + 变更日志 + 验收标准 |
+| 成员管理 | `/project/:projectId/members` | 项目 Owner | 管理项目成员与角色 |
+| 可行性评估 | `/project/:projectId/feasibility` | 技术负责人 | 7 维评估卡、失败案例上报与状态、能力边界增改停用 |
+| 审批门禁 | `/project/:projectId/approval` | Owner / Maintainer | 门禁配置与审批任务处理；触发阶段仅限平台四阶段 |
+| 运营度量 | `/project/:projectId/metrics` | 所有人 | 吞吐、耗时、失败分布与审批周转 |
 
 ## 核心流程
 

@@ -3,7 +3,7 @@ id: C-NNN
 slug: <slug>
 status: analyzing
 created: <date>
-iteration: <ITER-ID>     # 可选：走 iterations 协议时填，指向 .harness/iterations/<ITER-ID>/
+iteration: <ITER-ID>     # tech-design 写入，指向 .harness/iterations/<ITER-ID>/；编码前 solution.md 必须 confirmed
 relations:
   # 六类关系（可选，由 harness-relate 维护，反向索引见 .harness/changes/_relations.json）
   # extends / depends_on / supersedes / resolves / conflicts_with / relates_to
@@ -47,9 +47,14 @@ relations:
 - 数据模型: …
 
 ## 影响面
+- 详见 `impact.md`。编码前必须已有这份清单。
 - 模块/服务: …
 - 外部 API: …
 - wiki: …
+
+## 发现但不碰
+- 范围外发现记在这里，不直接改。
+- …
 
 ## 变更关系（由 harness-relate 维护，反向索引见 .harness/changes/_relations.json）
 - 依赖（depends_on）: …

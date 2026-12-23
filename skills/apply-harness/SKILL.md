@@ -246,6 +246,12 @@ disable-model-invocation: true
     - `harness-standard` — 规范库管理（新增/修订/归档/审批）
     - `legacy-bootstrap` — 老系统冷启动（submodule 关联 src/、清洗 SKILL、采访稿）
     - `knowledge-health` — 知识健康检查（重复/冲突/失效链接/无来源结论）
+    - `knowledge-aging` — 知识老化扫描（TTL、置信度、与代码不符）
+    - `impact-analysis` — 开工前影响面（tech-design 步骤 0）
+    - `tech-design` — 技术方案施工图（产出 solution.md）
+    - `human-review-guide` — 意图级人工审查（expert-reviewer 之后）
+    - `repo-discovery` — 仓库匹配（指纹表，不进六阶段主链）
+    - `onboard-newbie` — 新人上手（一条最小需求带教）
 
 4. **清理残留技能目录**：删除 `.harness/skills/{lang}/` 下在本仓库中已不存在的旧技能目录（如旧版本语言包中的 `agents/`、旧版专属技能等），确保 `.harness/skills/` 仅包含当前渲染的技能，无残留文件干扰。
 
@@ -346,7 +352,13 @@ disable-model-invocation: true
     ├── harness-changelog/         # 变更日志（可追溯条目）
     ├── harness-standard/          # 规范库管理（新增/修订/归档/审批）
     ├── legacy-bootstrap/          # 老系统冷启动（submodule 关联 src/、清洗 SKILL、采访稿）
-    └── knowledge-health/          # 知识健康检查（重复/冲突/失效链接/无来源结论）
+    ├── knowledge-health/          # 知识健康检查（重复/冲突/失效链接/无来源结论）
+    ├── knowledge-aging/           # 知识老化扫描（TTL、置信度、与代码不符）
+    ├── impact-analysis/           # 开工前影响面
+    ├── tech-design/               # 技术方案施工图
+    ├── human-review-guide/        # 意图级人工审查
+    ├── repo-discovery/            # 仓库匹配
+    └── onboard-newbie/            # 新人上手
 ```
 
 ### Step 5.5: 检测当前 AI 工具并生成技能目录

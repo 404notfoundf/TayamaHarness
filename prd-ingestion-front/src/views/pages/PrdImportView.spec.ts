@@ -180,6 +180,12 @@ describe('PrdImportView 选择文件', () => {
     const wrapper = mount(PrdImportView)
     await pickFile(wrapper, new File(['%PDF-1.4 fake'], '文档.pdf', { type: 'application/pdf' }))
 
+    // 分块上传为异步流程（读文件头 + 分块循环），并行负载下耗时不定，轮询等待接口被调用
+    for (let i = 0; i < 40; i++) {
+      if (uploadChunkMock.mock.calls.length > 0) break
+      await new Promise((r) => setTimeout(r, 100))
+    }
+
     expect(uploadChunkMock).toHaveBeenCalled()
     expect(uploadChunkMock.mock.calls[0]?.[2]).toBe('文档.pdf')
   })

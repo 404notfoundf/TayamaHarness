@@ -1160,7 +1160,7 @@ Markdown / Python / Shell / 6 语言技能包 / GitHub Actions / ArchUnit（架�
 **🎯 面试官想考什么**：检验你理解的流程是不是“可执行、可验证”的，而不是嘴上说说的纪律。
 
 **🧭 答题框架（PREP）**
-- **P**：变更（Change）从需求到部署有 9 个合法状态（drafting → reviewing → approved → coding → testing → reviewing → ci → verifying → done），状态机保证**不可跳步**。
+- **P**：变更（Change）从需求到部署的合法状态是 `draft → analyzing → coding → testing → reviewing → ci → verifying → done`。规格确认在 `analyzing`，代码评审在 `reviewing`，状态机保证不可跳步。
 - **R**：跳步的后果是“没写测试就声称完成、没评审就上线”，质量问题全部后置。
 - **E**：每个技能启动时先做前置检查：扫描 `.harness/changes/*/change.md`，只处理处于自己对应状态的 change，找不到就报错退回上一阶段。
 - **P**：状态机把“流程纪律”变成“机器强制”，AI 只是执行者，关键节点由人裁决。
@@ -1196,9 +1196,9 @@ Markdown / Python / Shell / 6 语言技能包 / GitHub Actions / ArchUnit（架�
 <text x="843.0" y="164" text-anchor="middle" fill="#94a3b8" font-size="11">退回需求分析</text>
 </svg>
 
-**🗣️ 参考回答示范**：“状态机把‘流程纪律’变成了代码级的强制约束。每个 Change 有 9 个状态：drafting、reviewing、approved、coding、testing、reviewing、ci、verifying、done，注意 reviewing 出现两次——先评审规格，再评审代码。它的作用就四个字：**防跳步**。实现上不是靠 AI 自觉，而是每个技能启动时先做前置检查：扫描变更目录，只处理状态匹配的 change，比如 coding-skill 只认 status=coding 的变更，找不到就报错退回需求分析。所以 AI 在这个体系里只是执行者，不是决策者，真正的决策发生在人工评审和冲突确认这些节点上。”
+**🗣️ 参考回答示范**：“状态机把‘流程纪律’变成了代码级的强制约束。每个 Change 的合法状态是 draft、analyzing、coding、testing、reviewing、ci、verifying、done。规格确认在 analyzing，代码评审在 reviewing。它的作用就四个字：**防跳步**。实现上不是靠 AI 自觉，而是每个技能启动时先做前置检查：扫描变更目录，只处理状态匹配的 change，比如 coding-skill 只认 status=coding 的变更，找不到就报错退回需求分析。所以 AI 在这个体系里只是执行者，不是决策者，真正的决策发生在人工评审和冲突确认这些节点上。”
 
-**🌟 加分点**：指出“reviewing 两次”的细节（规格评审 vs 代码评审）；补一句“多个待处理变更时，技能会停下列出候选清单请用户选择，不擅自挑一个”。
+**🌟 加分点**：指出规格确认和代码评审不是同一个状态；补一句“多个待处理变更时，技能会停下列出候选清单请用户选择，不擅自挑一个”。
 
 **🛡️ 追问防御链**：追问“变更多时怎么定位目标？” → 按变更定位规则：用户指定 id 就校验状态；恰好 1 个自动选中；0 个报错退回；多个就停下来让用户选。
 
@@ -2297,14 +2297,14 @@ Markdown / Python / Shell / 6 语言技能包 / GitHub Actions / ArchUnit（架�
 
 ### 4.5 方向五：变更状态机与评审（7 题）
 
-**Q29. 变更状态机的完整状态流是什么样的？为什么 reviewing 会出现两次？（⚡状态机必考 · 完整展开）**
+**Q29. 变更状态机的完整状态流是什么样的？规格确认和代码评审为什么不是同一个状态？（⚡状态机必考 · 完整展开）**
 
 **🎯 面试官想考什么**：这是“流程到底跑没跑通过”的验金石——面试官会从你答的状态细节判断你是背了流程图，还是真写过状态推进逻辑。
 
 **🧭 答题框架（PREP）**
-- **P**：完整链路是 9 个状态：**drafting → reviewing → approved → coding → testing → reviewing → ci → verifying → done**，其中 reviewing 出现两次。
-- **R**：两次 reviewing 不是笔误——第一次评审“规格”（需求对不对），第二次评审“代码”（实现对不对），这是两种完全不同的评审对象。
-- **E**：规格评审在需求分析阶段（对应 drafting/reviewing/approved），代码评审在开发阶段（对应 coding/testing 后的 reviewing）；评审通过进 ci，部署验证过进 done。
+- **P**：完整链路是 **`draft → analyzing → coding → testing → reviewing → ci → verifying → done`**。
+- **R**：规格确认在 `analyzing`（含影响面和已确认的 `solution.md`），代码评审在 `reviewing`。两者对象不同，所以不用同一个状态名写两次。
+- **E**：`analyzing` 结束且方案确认后才进入 `coding`；`reviewing` 的 🔴 为 0 后，还要人确认 `human-review.md` 才进入 `ci`；部署验证过进入 `done`。
 - **P**：所以状态机不是一条直线，而是一条“先审规格、再审代码、最后机器门禁”的严谨链路。
 
 
@@ -2319,53 +2319,49 @@ Markdown / Python / Shell / 6 语言技能包 / GitHub Actions / ArchUnit（架�
     </marker>
   </defs>
   <rect width="980" height="382.0" fill="url(#bgq29)"/>
-  <text x="490" y="42" text-anchor="middle" fill="#e2e8f0" font-size="28" font-weight="700">图 29 · 变更状态机：9 个状态，reviewing 出现两次</text>
-  <text x="490" y="364" text-anchor="middle" fill="#475569" font-size="16">同一状态出现两次不是错误——它是"先过规格关、再过代码关"两道关的体现</text>
+  <text x="490" y="42" text-anchor="middle" fill="#e2e8f0" font-size="28" font-weight="700">图 29 · 变更状态机：规格确认与代码评审分开</text>
+  <text x="490" y="364" text-anchor="middle" fill="#475569" font-size="16">analyzing 过规格关，reviewing 过代码关，人确认后才进入 ci</text>
 <rect x="40" y="108" width="143" height="92" rx="10" fill="#0ea5e9" opacity="0.12" stroke="#38bdf8" stroke-width="1.6"/>
-<text x="111.5" y="135" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">drafting</text>
+<text x="111.5" y="135" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">draft</text>
 <text x="111.5" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">起草规格</text>
 <line x1="183" y1="154.0" x2="229" y2="154.0" stroke="#475569" stroke-width="3" marker-end="url(#arq29)"/>
 <rect x="229" y="108" width="143" height="92" rx="10" fill="#0ea5e9" opacity="0.12" stroke="#38bdf8" stroke-width="1.6"/>
-<text x="300.5" y="135" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">reviewing ①</text>
-<text x="300.5" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">规格评审</text>
+<text x="300.5" y="135" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">analyzing</text>
+<text x="300.5" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">规格与方案</text>
 <line x1="372" y1="154.0" x2="418" y2="154.0" stroke="#475569" stroke-width="3" marker-end="url(#arq29)"/>
 <rect x="418" y="108" width="143" height="92" rx="10" fill="#0ea5e9" opacity="0.12" stroke="#38bdf8" stroke-width="1.6"/>
-<text x="489.5" y="135" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">approved</text>
-<text x="489.5" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">规格通过</text>
+<text x="489.5" y="135" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">coding</text>
+<text x="489.5" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">写代码</text>
 <line x1="561" y1="154.0" x2="607" y2="154.0" stroke="#475569" stroke-width="3" marker-end="url(#arq29)"/>
 <rect x="607" y="108" width="143" height="92" rx="10" fill="#0ea5e9" opacity="0.12" stroke="#38bdf8" stroke-width="1.6"/>
-<text x="678.5" y="135" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">coding</text>
-<text x="678.5" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">写代码</text>
+<text x="678.5" y="135" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">testing</text>
+<text x="678.5" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">写测试</text>
 <line x1="750" y1="154.0" x2="796" y2="154.0" stroke="#475569" stroke-width="3" marker-end="url(#arq29)"/>
 <rect x="796" y="108" width="143" height="92" rx="10" fill="#0ea5e9" opacity="0.12" stroke="#38bdf8" stroke-width="1.6"/>
-<text x="867.5" y="135" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">testing</text>
-<text x="867.5" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">写测试</text>
+<text x="867.5" y="135" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">reviewing</text>
+<text x="867.5" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">代码评审</text>
 <rect x="40" y="252" width="190" height="92" rx="10" fill="#8b5cf6" opacity="0.12" stroke="#a78bfa" stroke-width="1.6"/>
-<text x="135.0" y="279" text-anchor="middle" fill="#c4b5fd" font-size="15" font-weight="700">reviewing ②</text>
-<text x="135.0" y="304" text-anchor="middle" fill="#94a3b8" font-size="11">代码评审</text>
+<text x="135.0" y="279" text-anchor="middle" fill="#c4b5fd" font-size="15" font-weight="700">ci</text>
+<text x="135.0" y="304" text-anchor="middle" fill="#94a3b8" font-size="11">人确认后进入</text>
 <line x1="230" y1="298.0" x2="276" y2="298.0" stroke="#475569" stroke-width="3" marker-end="url(#arq29)"/>
 <rect x="276" y="252" width="190" height="92" rx="10" fill="#8b5cf6" opacity="0.12" stroke="#a78bfa" stroke-width="1.6"/>
-<text x="371.0" y="279" text-anchor="middle" fill="#c4b5fd" font-size="15" font-weight="700">ci</text>
-<text x="371.0" y="304" text-anchor="middle" fill="#94a3b8" font-size="11">机器门禁</text>
+<text x="371.0" y="279" text-anchor="middle" fill="#c4b5fd" font-size="15" font-weight="700">verifying</text>
+<text x="371.0" y="304" text-anchor="middle" fill="#94a3b8" font-size="11">部署验证</text>
 <line x1="466" y1="298.0" x2="512" y2="298.0" stroke="#475569" stroke-width="3" marker-end="url(#arq29)"/>
-<rect x="512" y="252" width="190" height="92" rx="10" fill="#8b5cf6" opacity="0.12" stroke="#a78bfa" stroke-width="1.6"/>
-<text x="607.0" y="279" text-anchor="middle" fill="#c4b5fd" font-size="15" font-weight="700">verifying</text>
-<text x="607.0" y="304" text-anchor="middle" fill="#94a3b8" font-size="11">部署验证</text>
-<line x1="702" y1="298.0" x2="748" y2="298.0" stroke="#475569" stroke-width="3" marker-end="url(#arq29)"/>
-<rect x="748" y="252" width="190" height="92" rx="10" fill="#10b981" opacity="0.12" stroke="#34d399" stroke-width="1.6"/>
-<text x="843.0" y="279" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">done</text>
-<text x="843.0" y="304" text-anchor="middle" fill="#94a3b8" font-size="11">完成</text>
+<rect x="512" y="252" width="190" height="92" rx="10" fill="#10b981" opacity="0.12" stroke="#34d399" stroke-width="1.6"/>
+<text x="607.0" y="279" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">done</text>
+<text x="607.0" y="304" text-anchor="middle" fill="#94a3b8" font-size="11">完成</text>
 <path d="M 867.5 200 V 226 H 135 V 252" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arq29)"/>
 </svg>
 
-**🗣️ 参考回答示范**：“变更状态机一共 9 个状态：drafting、reviewing、approved、coding、testing、reviewing、ci、verifying、done。有个细节值得说：**reviewing 出现了两次**——第一次是规格评审，在需求分析阶段，评审的是 change.md 这份规格，‘需求对不对、边界全不全’；第二次是代码评审，在编码测试之后，评审的是实现，‘代码合不合规范、需求实现全了没有’。两轮评审对象完全不同，所以状态重复出现不是笔误，而是设计。整体归属上：drafting/reviewing/approved 属于需求分析，coding/testing 属于开发，第二个 reviewing 属于评审，ci 是门禁，verifying 是部署验证，done 才交付。进阶：每个阶段都有出口门禁，比如规格评审要求 AC 可测试、边界至少 3 个；代码评审要求 0 严重问题。”
+**🗣️ 参考回答示范**：“变更状态机的合法状态是 draft、analyzing、coding、testing、reviewing、ci、verifying、done。规格确认在 analyzing，这时会跑影响面扫描并确认 solution.md；代码评审在 reviewing。两者对象不同，所以不用同一个状态名写两次。整体归属上：analyzing 属于需求分析，coding/testing 属于开发，reviewing 属于评审，ci 是门禁，verifying 是部署验证，done 才交付。进阶：每个阶段都有出口门禁，比如规格要求 AC 可测试、边界至少 3 个；代码评审要求 0 严重问题，并且人确认后才进入 ci。”
 
 **🌟 加分点**：
-- 指出状态与阶段的映射（9 状态归入 6 阶段），证明你对两层模型都清楚。
-- 说出“规格可以先变”——状态机不是单向冻结，需求有变更就回到 drafting 重新评审，这体现演进思维。
+- 指出状态与阶段的映射，证明你对两层模型都清楚。
+- 说出“规格可以先变”——状态机不是单向冻结，需求有变更就回到 analyzing 重新确认，这体现演进思维。
 
 **🛡️ 追问防御链**：
-- **追问“规格评审不过会怎样？”** → 状态停在 reviewing，change.md 继续打磨；只有 approved 才允许进入编码，AI 拿不到 approved 状态就不开工。
+- **追问“规格评审不过会怎样？”** → 状态停在 analyzing，change.md 继续打磨；solution.md 未确认不得进入编码。
 - **追问“部署验证失败呢？”** → verifying 状态不推进，验证报告留档，按预案回滚；修复后重新走验证，不会假装做过。
 
 ---
@@ -2564,7 +2560,7 @@ Markdown / Python / Shell / 6 语言技能包 / GitHub Actions / ArchUnit（架�
 
 **🌟 加分点**：说“AC 先转测试”这条闭环——规格不是给人看的文档，是直接转成机器能跑的测试，这是它区别于普通需求文档的本质。
 
-**🛡️ 追问防御链**：追问“需求变了怎么办？” → 不硬改代码：回到需求分析改 change.md、状态回 drafting 重新评审，评审过了再改实现——变更是规格先变，代码跟着变。
+**🛡️ 追问防御链**：追问“需求变了怎么办？” → 不硬改代码：回到需求分析改 change.md、状态回 analyzing 重新确认，确认过了再改实现——变更是规格先变，代码跟着变。
 
 ---
 
@@ -2990,7 +2986,7 @@ Markdown / Python / Shell / 6 语言技能包 / GitHub Actions / ArchUnit（架�
 **🗣️ 参考回答示范**：“PRD 解析平台处理的是一个很现实的问题：文档质量参差不齐。所以我设计了三层混合策略，按序回退。第一层**模板匹配**：先用文档结构和关键词特征做判定——如果文档来自标准 PRD 模板，直接按模板字段解析，这一层最快最准，零 AI 成本。第二层**LLM 语义解析**：模板匹配不中的，说明文档结构不标准，交给 LLM 理解语义抽结构化字段。第三层**章节层级算法兜底**：LLM 不可用（超时/限流/关闭）时，退到基于章节标题层级和关键词的算法解析——准确率不如前两层，但保证核心链路不断。平台还配套了‘4 文档拆分’：用加权评分算法把解析结果分到功能/技术/测试/操作四类文档，每个文档类型一组关键词权重，得分最高的类型获胜。这个三层设计最得意的地方是：**文档越规范，走的路径越便宜越可靠；文档越野，代价越高但兜得住**——把不可控的 AI 风险，收敛成了可控的成本分级。”
 
 **🌟 加分点**：
-- 说出后端的工程细节（Spring Boot 3.4 + JDK21、12 个 REST 控制器 + 8 个业务服务、前端 Vue3+TS+Pinia 7 页面），证明是真实现不是 PPT。
+- 说出后端的工程细节（Spring Boot 3.4 + JDK21、15 个 REST 控制器、前端 Vue3+TS+Pinia 12 个页面，含可行性评估 / 审批门禁 / 运营度量），证明是真实现不是 PPT。
 - 点出“三层回退”与“AI 可关闭”是同一个降级哲学的两次落地。
 
 **🛡️ 追问防御链**：

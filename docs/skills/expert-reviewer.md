@@ -4,7 +4,7 @@
 > **技能标识**: `expert-reviewer`
 > **输入**: `status: reviewing` 的 change.md + 实现代码 + 单元测试
 > **产出**: `.harness/changes/<id>/review.md`
-> **出口门禁**: 完整报告已落盘，且 0 个 🔴 严重问题。宿主有 subagent 时必须真实派发双轴子任务。
+> **出口门禁**: 完整报告已落盘，且 0 个 🔴 严重问题。宿主有 subagent 时必须真实派发双轴子任务。风格和命名偏好不升成 🔴。0 个 🔴 之后还要跑 `human-review-guide`，人确认放行才进入 `ci`。
 
 ## 它做什么？
 

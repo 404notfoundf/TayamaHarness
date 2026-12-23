@@ -233,7 +233,7 @@ Owner Agent 是 6 阶段流水线的调度者。用户一句话需求进来，�
   <text x="712" y="118" text-anchor="middle" fill="#64748b" font-size="8">冒烟+回滚</text>
   <text x="400" y="240" text-anchor="middle" fill="#475569" font-size="12">六步六产出，步步有留档，不可跳步</text>
   <rect x="150" y="258" width="500" height="40" rx="8" fill="#1e293b" opacity="0.9" stroke="#64748b" stroke-width="1.5" filter="url(#sh_o4)"/>
-  <text x="400" y="283" text-anchor="middle" fill="#94a3b8" font-size="10">状态机：drafting → reviewing → approved → coding → testing → reviewing → ci → verifying → done</text>
+  <text x="400" y="283" text-anchor="middle" fill="#94a3b8" font-size="10">状态机：draft → analyzing → coding → testing → reviewing → ci → verifying → done</text>
 </svg>
 ```
 

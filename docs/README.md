@@ -18,7 +18,7 @@
 - [吸收清单](absorb-list.md) — 《AI 驱动研发体系的实践和思考》→ 脚手架的吸收规划与实施清单
 - [吸收落地使用指南](absorb-usage-guide.md) — 新资产怎么用、如何与 6 阶段流水线联动
 - [平台 vs Skill 边界](platform-vs-skill-boundary.md) — 能力归 Harness Flow 还是技能包
-- [技能缺口清单](skill-development-roadmap.md) — 对照后仍缺什么；本轮不落地新技能
+- [技能缺口清单](skill-development-roadmap.md) — 已落地的 6 个技能与仍留在平台侧的缺口
 
 ## 专栏文章
 
@@ -85,6 +85,12 @@ Harness 方法论与技术实践的深度拆解系列（共 51 篇，图文并�
 | `harness-standard` | 规范库管理 | [文档](skills/harness-standard.md) |
 | `legacy-bootstrap` | 老系统冷启动（submodule/清洗/采访稿） | [文档](skills/legacy-bootstrap.md) |
 | `knowledge-health` | 知识健康检查（重复/冲突/失效链接） | [文档](skills/knowledge-health.md) |
+| `knowledge-aging` | 知识老化扫描（TTL、置信度、与代码不符） | [文档](skills/knowledge-aging.md) |
+| `impact-analysis` | 开工前影响面 | [文档](skills/impact-analysis.md) |
+| `tech-design` | 技术方案施工图 | [文档](skills/tech-design.md) |
+| `human-review-guide` | 意图级人工审查 | [文档](skills/human-review-guide.md) |
+| `repo-discovery` | 仓库匹配 | [文档](skills/repo-discovery.md) |
+| `onboard-newbie` | 新人上手 | [文档](skills/onboard-newbie.md) |
 
 ## 初始化技能
 

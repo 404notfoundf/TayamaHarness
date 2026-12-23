@@ -53,7 +53,7 @@ disable-model-invocation: true
 
     ## 当前状态
     - change: <id / 无>
-    - status: <drafting / analyzing / reviewing / approved / coding / testing / reviewing(代码) / ci / verifying / done>
+    - status: <draft / analyzing / coding / testing / reviewing / ci / verifying / done>
     - 断点: <文件:符号 或 AC-n，做到哪一句>
     - 下一步技能: </coding-skill 等>
 

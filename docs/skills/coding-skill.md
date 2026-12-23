@@ -7,7 +7,7 @@
 
 ## 它做什么？
 
-按已确认的需求卡与编码规范，采用 TDD 方式小步实现可编译的代码。
+按已确认的需求卡与编码规范，采用 TDD 方式小步实现可编译的代码。实现后自问能不能更少；范围外发现写入「发现但不碰」，不直接改。
 
 ### 核心流程
 
@@ -83,8 +83,8 @@ Refactor：在测试保护下重构
 
 1. 按 `变更定位规则.md` 定位 `status: coding` 的 change；多候选时列出清单请用户选择
 2. 已加载 `.harness/rules/工程结构.md` + `编码规范.md` + 相关 wiki/tech
-3. 若走 iterations：`solution.md` 与 `test/design.md` 未确认前禁止编码
-4. 缺前置 → 退回 ① harnessing
+3. `impact.md` 必须已存在；`solution.md` 必须 `status: confirmed`。走 iterations 时，`test/design.md` 未确认同样禁止编码
+4. 缺前置 → 退回 `impact-analysis` / `tech-design`
 
 ## 为什么重要？
 

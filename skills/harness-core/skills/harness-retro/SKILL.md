@@ -77,7 +77,8 @@ description: 迭代复盘——读取 .harness/changes/ 历史与状态留档，
 ### Step 4: 转化
 - 把可执行的改进项**当场登记**：写入 `TECH-DEBT.md`（按优先级）或建议新建 change。
 - 系统性问题（如"每个 change 都在 reviewing 被打回"）→ 建议检查需求阶段是否充分（`harnessing`）或补充设计阶段。
-- 知识漂移信号（wiki/tech 出现重复主题、冲突 status、失效链接、无来源结论）→ 建议运行 `/knowledge-health` 做知识健康检查。
+- 知识漂移信号（wiki/tech 出现重复主题、冲突 status、失效链接、无来源结论）→ 建议运行 `knowledge-health` 做静态检查。
+- 发现注入知识与代码或架构不符 → 追加一条到 `.harness/retro/knowledge-feedback.md`（路径、证据、建议），并建议运行 `knowledge-aging`。不在复盘里直接改知识正文。
 
 ## 4. 纪律
 
@@ -91,7 +92,8 @@ description: 迭代复盘——读取 .harness/changes/ 历史与状态留档，
 |------|------|
 | 当前状态总览 | `/harness-status` |
 | 历史趋势复盘 | **本技能**（`/harness-retro`） |
-| 知识健康检查 | `/knowledge-health` |
+| 知识健康检查 | `knowledge-health` |
+| 知识老化扫描 | `knowledge-aging` |
 | 改进项落实 | 新建 change（`/harnessing`）或技术债登记 |
 
 ## 完成标志

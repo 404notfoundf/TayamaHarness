@@ -17,8 +17,8 @@
   <text x="220" y="104" text-anchor="middle" fill="#94a3b8" font-size="11">coding → testing → reviewing 自动推进</text>
   <text x="220" y="126" text-anchor="middle" fill="#64748b" font-size="10">从当前状态出发，直到评审通过或被 blocked</text>
   <rect x="420" y="55" width="320" height="95" rx="10" fill="#ef4444" opacity="0.12" stroke="#ef4444" stroke-width="1.5" filter="url(#sh_l0)"/>
-  <text x="580" y="80" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="700">⛔ 终态即 ci</text>
-  <text x="580" y="104" text-anchor="middle" fill="#94a3b8" font-size="11">到 ci 即成功停机，交人工</text>
+  <text x="580" y="80" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="700">⛔ 停在人工审查前</text>
+  <text x="580" y="104" text-anchor="middle" fill="#94a3b8" font-size="11">AI 评审通过即停机，交人确认</text>
   <text x="580" y="126" text-anchor="middle" fill="#64748b" font-size="10">绝不自动进入 CI / 部署 / 发布</text>
   <text x="400" y="185" text-anchor="middle" fill="#475569" font-size="13">循环三要素：映射表 · 派发纪律 · 停机信号</text>
   <rect x="60" y="205" width="220" height="45" rx="8" fill="#3b82f6" opacity="0.10" stroke="#3b82f6" stroke-width="1.5" filter="url(#sh_l0)"/>
@@ -69,7 +69,7 @@ coding（编码实现）→ testing（单测编写）→ reviewing（专家评�
   <text x="590" y="74" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700">自主循环（引擎代跑）</text>
   <text x="590" y="102" text-anchor="middle" fill="#94a3b8" font-size="10">说一句\"跑到底\"</text>
   <text x="590" y="122" text-anchor="middle" fill="#94a3b8" font-size="10">引擎按映射表自动推进</text>
-  <text x="590" y="142" text-anchor="middle" fill="#94a3b8" font-size="10">到 ci 停机 or blocked 交还</text>
+  <text x="590" y="142" text-anchor="middle" fill="#94a3b8" font-size="10">评审通过停机 or blocked 交还</text>
   <text x="590" y="162" text-anchor="middle" fill="#94a3b8" font-size="10">人只处理停机信号</text>
   <text x="590" y="186" text-anchor="middle" fill="#64748b" font-size="9">人从执行者变成决策者</text>
   <text x="400" y="228" text-anchor="middle" fill="#475569" font-size="11">收敛段 = 机械劳动；loop-run = 把机械劳动自动化，人只处理例外</text>
@@ -91,7 +91,7 @@ coding（编码实现）→ testing（单测编写）→ reviewing（专家评�
 
 **不自动（需求/设计层）**：PRD/设计的关键取舍不在本引擎范围内，归属 `harnessing` 和人工。因为"这个需求到底怎么做"是智力劳动，不是机械劳动。
 
-用一句话概括：**机器跑机械收敛，人做判断决策。** 引擎的终态就是 `ci`——到达 `ci` 即成功停机，把 change 交还人类，由人决定是否继续 `/unit-test-ci` → `/deploy-verify`。这个"到 ci 就停"的设计是本技能的灵魂：**它能自动，但它知道自己的边界在哪。**
+用一句话概括：**机器跑机械收敛，人做判断决策。** 引擎在 `review.md` 落盘且 🔴 为 0 后成功停机，把 change 交还人类跑 `human-review-guide`。人确认放行后才进入 `ci`，再决定是否继续 `unit-test-ci` → `deploy-verify`。这个"评审通过就停"的设计是本技能的灵魂：**它能自动，但它知道自己的边界在哪。**
 
 ## 二、循环算法：从当前状态出发
 
@@ -144,7 +144,7 @@ coding（编码实现）→ testing（单测编写）→ reviewing（专家评�
 当前 status = change.md frontmatter 的 status 字段
 steps = 0
 loop:
-  if status == ci:           → 成功停机 <<<HARNESS done stage=ci>>>
+  if status == reviewing 且 review.md 已有 0 个 🔴: → 成功停机 <<<HARNESS done stage=reviewing>>>
   if status not in 收敛段:    → blocked 停机（见 §5）
   next_skill = 映射表[status]
   steps += 1
@@ -162,7 +162,7 @@ loop:
 |-------------|---------|----------------|
 | `coding` | `/coding-skill <id>` | `testing` |
 | `testing` | `/unit-test-write <id>` | `reviewing` |
-| `reviewing` | `/expert-reviewer <id>` | `ci`（0 严重问题） |
+| `reviewing` | `/expert-reviewer <id>` | 仍为 `reviewing`（0 严重问题后停机，等人确认） |
 
 这张表是引擎的"宪法"——把三态与三技能一一锁定，执行时没有模糊地带。它同时定义了"什么算前进"：技能执行完，status 变成表里的"成功后新 status"才算前进。
 
@@ -241,7 +241,7 @@ loop:
 
 ```
 <<<HARNESS next=<coding|testing|reviewing> step=<n>/<max_steps> status=<当前status>>>>
-<<<HARNESS done stage=ci>>>                          # 成功停机：评审通过，交人工 /unit-test-ci
+<<<HARNESS done stage=reviewing>>>                   # 成功停机：AI 评审通过，交人跑 human-review-guide
 <<<HARNESS blocked reason="<原因>">>>                # 被阻塞：需要人类决策
 <<<HARNESS stuck  stage=<status> attempt=<n>>>       # 同阶段无进展，stuck-stop
 <<<HARNESS budget-exhausted steps=<n> max=<max_steps>>>  # 预算耗尽
@@ -391,7 +391,7 @@ loop:
 
 `/harness-loop-run` 的完成标志分成功与停机两类：
 
-1. **成功停机**：`reviewing` 通过，`status: ci`，已输出 `<<<HARNESS done stage=ci>>>` 并提示交人工。
+1. **成功停机**：`review.md` 的 🔴 为 0，`status` 仍为 `reviewing`，已输出 `<<<HARNESS done stage=reviewing>>>` 并提示交人跑 `human-review-guide`。
 2. **受阻停机**：被 blocked / stuck / 预算耗尽停机，已输出对应机器可读信号与人类可读原因。
 3. **全程未触碰** `ci → verifying → done` 及发布链路——这是本技能最重要的"负向完成标志"：跑完了，但没越界。
 
@@ -405,7 +405,7 @@ loop:
   <text x="400" y="26" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700">完成标志：成功停机 or 受阻停机，都不越界</text>
   <rect x="40" y="50" width="230" height="110" rx="10" fill="#22c55e" opacity="0.10" stroke="#22c55e" stroke-width="1.5" filter="url(#sh_l6)"/>
   <text x="155" y="76" text-anchor="middle" fill="#86efac" font-size="12" font-weight="700">① 成功停机</text>
-  <text x="155" y="102" text-anchor="middle" fill="#94a3b8" font-size="10">status: ci + done 信号</text>
+  <text x="155" y="102" text-anchor="middle" fill="#94a3b8" font-size="10">status: reviewing + done 信号</text>
   <text x="155" y="124" text-anchor="middle" fill="#64748b" font-size="9">交人决定/unit-test-ci</text>
   <rect x="290" y="50" width="230" height="110" rx="10" fill="#f59e0b" opacity="0.10" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh_l6)"/>
   <text x="405" y="76" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">② 受阻停机</text>

@@ -421,7 +421,7 @@ Step 3: 输入（AC + 边界）→ 动作（TDD 小循环）→ 输出：代码 
 |------|--------|---------|-----------|
 | `coding-skill` | 代码 + 测试 | 失败测试先行 + 编译通过 | `coding → testing` |
 | `unit-test-write` | 测试代码 | 覆盖率 ≥80% + 竞态检测通过 | `testing → reviewing` |
-| `expert-reviewer` | `.harness/changes/<id>/review.md` | 0 个 🔴 严重问题 | `reviewing → ci` |
+| `expert-reviewer` | `.harness/changes/<id>/review.md` | 0 个 🔴 严重问题 | 仍为 `reviewing`，等人跑 `human-review-guide` |
 | `deploy-verify` | `.harness/changes/<id>/verify.md` | 冒烟 + 健康检查 + 回滚预案 | `verifying → done` |
 | `harnessing` | 需求总结卡片 | AC 列出 + 边界覆盖 | `analyzing → coding` |
 
@@ -773,7 +773,7 @@ disable-model-invocation: true  ← 可选：审计会读遍代码库，应手�
 - [ ] 规则缺口已记录，未静默跳过
 ```
 
-对照真实代码 `expert-reviewer`——它的输出物是 `.harness/changes/<id>/review.md`，完成标志是"0 个 🔴 → 状态流转 reviewing → ci""有 🔴 → 退回 coding 修复"。`log-audit` 作为独立审计技能，没有状态流转（不是流水线技能），但同样要求报告落地到文件。
+对照真实代码 `expert-reviewer`——它的输出物是 `.harness/changes/<id>/review.md`，完成标志是"0 个 🔴 后跑 `human-review-guide`，人确认放行才进入 `ci`""有 🔴 → 退回 coding 修复"。`log-audit` 作为独立审计技能，没有状态流转（不是流水线技能），但同样要求报告落地到文件。
 
 ### 5.5 联动设计
 
