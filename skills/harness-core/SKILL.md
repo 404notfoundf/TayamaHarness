@@ -43,6 +43,7 @@ description: Harness 核心骨架模板 — 参数化模板化技能（被 apply
     - `scheduler-toolkit` — 分布式调度工具封装（分布式锁/幂等/重试/补偿/手动触发）
     - `oss-toolkit` — 对象存储工具封装（统一接口/分片上传/预签名/图片处理/CDN）
     - `excel-toolkit` — Excel 工具封装（模板导出/大数据量分批/导入校验/动态列）
+    - `db-encrypt-toolkit` — 数据库敏感字段加密方案生成器（分诊视图路线 / 协议代理）
     - `eventbus-toolkit` — 事件总线工具封装（同步/异步/事务事件/事件追踪）
 
 被 `apply-harness` 技能在初始化项目时调用。

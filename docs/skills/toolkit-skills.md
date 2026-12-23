@@ -8,6 +8,7 @@
 |--------|------|
 | `database-migration-toolkit` | 数据库迁移——迁移模板、回滚脚本、数据回填辅助、兼容性检查模板 |
 | `eventbus-toolkit` | 事件总线——同步/异步事件、事务事件、事件追踪、事件总线配置 |
+| `db-encrypt-toolkit` | 数据库敏感字段加密——能力分诊、方言验证脚本、实施/回滚清单 |
 | `excel-toolkit` | Excel 工具——模板导出（填充+样式）、大数据量分批导出（SXSSF）、导入校验、动态列/合并单元格 |
 | `http-client-toolkit` | HTTP 客户端——连接池管理、超时三件套、重试（指数退避）、熔断降级、负载均衡、traceId 透传 |
 | `k8s-release-toolkit` | K8s 发布——Deployment 模板、HPA 配置、探针模板、灰度发布策略、回滚检查脚本 |

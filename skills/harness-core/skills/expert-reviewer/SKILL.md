@@ -9,7 +9,7 @@ description: 双轴并行代码审查（Spec 需求匹配 + Standards 规范合�
 > **流水线阶段**: ④ 第四步
 > **输入**: `status: reviewing` 的 change.md + 实现代码 + 单元测试
 > **产出**: `.harness/changes/<id>/review.md`
-> **出口门禁**: 完整报告已落盘，且 0 个 🔴 严重问题
+> **出口门禁**: 完整报告已落盘，且 0 个 🔴 严重问题。宿主有 subagent 时必须真实派发双轴子任务。
 
 ### 核心规则（一句话摘要）
 
@@ -29,9 +29,13 @@ description: 双轴并行代码审查（Spec 需求匹配 + Standards 规范合�
    - 工作区：`git diff HEAD`（含未暂存/已暂存相对 HEAD）
    - 已提交：相对默认基线（`main` / `master` / `develop` 或用户指定）的 `git merge-base ... HEAD` 再 diff；基线不明则问用户，不得假装没提交
    - **两段都为空** → 报错「无变更可审查」，停下让用户确认范围；**不要默认退回 ③**（也可能是已合入错分支或状态切错）
+   - `git rev-parse --verify HEAD` 失败同样报错退回
    - 报告开头写明范围：基线、分支、文件数、增减行、是否含未提交
-3. `review.md`：不存在则新建；已存在则先复制为 `review.prev.md` 再覆盖，保留上一轮 🔴
-4. 缺前置（无 reviewing 卡）→ 退回 ③ unit-test-write
+3. **捕获两轴共同输入**（一次生成，派发时原样传给两个子任务）：工作区 `git diff HEAD` + 相对基线的已提交 diff + `git log --oneline -5` + `change.md` 全文 + `.harness/rules/` 规范清单（含 `数据库命名规范.md`）
+4. `review.md`：不存在则新建；已存在则先复制为 `review.prev.md` 再覆盖，保留上一轮 🔴
+5. 缺前置（无 reviewing 卡）→ 退回 ③ unit-test-write
+
+> **机器门禁边界**：④ **不跑** `harness-gate.sh`，也**不落盘** `gate-*.md`。`review.md` 的双轴节头 / 审查范围 / 🔴 引用结构由 ⑤ 跑 `harness-gate.sh review-check <id>` 校验。
 
 ---
 
@@ -48,6 +52,7 @@ description: 双轴并行代码审查（Spec 需求匹配 + Standards 规范合�
 | K8s/Helm 清单（`k8s/`、`charts/`、`kind: Deployment` 等），**不是**任意 `*.yaml` | `k8s-release-toolkit` | 4~6 |
 | diff 中出现 dump / 火焰图 / GC 日志，或用户明确要求看性能 | `performance-toolkit` | 5 |
 | 密钥、注入、鉴权、未校验外部输入 | `security-toolkit` | 6 |
+| 敏感字段加密、密文列、`AES_ENCRYPT` / 视图触发器加密 | `db-encrypt-toolkit` | 4~6 |
 | 出站 HTTP 客户端 | `http-client-toolkit` | 4~6 |
 | 日志配置或日志调用 | `logging-toolkit` | 5~6 |
 | 定时任务 / cron | `scheduler-toolkit` | 4~6 |
@@ -69,7 +74,24 @@ description: 双轴并行代码审查（Spec 需求匹配 + Standards 规范合�
 - **Standards 轴**（维度 3~6）：对照 `.harness/rules/` 与代码质量基线，是否合规
 - **公共维度**（维度 7~10）：测试 / TDD / 流程 / 领域语言；其中测试质量 🔴 **单独计入总览**，并决定是否退回 ③
 
-能开独立子任务则两轴并行；不能则**同一会话内先写完 Spec 再写 Standards**，禁止先出一句总评再倒填。任一轮有 🔴，另一轴仍要跑完再落盘。
+## 双轴并行子智能体（必须真实派发）
+
+流程：**fail-fast → 并行派发两个独立子智能体 → 原样聚合**。两轴互不可见对方推理。
+
+### Step A. 捕获评审输入
+使用前置检查第 3 步的共同输入。
+
+### Step B. 并行派发（同一时刻一次发出，前台等待）
+宿主提供 subagent 原语时**必须使用**。**一次调用派两个只读子任务，禁止串行两次、禁止只派一个拿两份结果。**
+
+- **Spec 轴**：输入 diff/commit + change.md。检查缺失/做错的 AC、越界行为。每条发现引用 change.md 行号。禁止再调用技能或再派生 agent。
+- **Standards 轴**：输入 diff/commit + `.harness/rules/` 全部规范（含数据库命名）+ 维度 3~6 检查单。每处违规引用规范文件与条款。仓库规范优先于味道基线。禁止再调用技能或再派生 agent。
+
+### Step C. 聚合
+报告分 `## Spec 轴报告` / `## Standards 轴报告` 原样呈现；测试与流程（维度 7~10）由主会话补写，不并入两轴。禁止跨轴选 winner。
+宿主无 subagent：**同一会话顺序两遍**，且必须在 review.md 标注「降级模式」，不得伪装成双轴独立。
+
+任一轮有 🔴，另一轴仍要跑完再落盘。
 
 ---
 
@@ -210,7 +232,8 @@ description: 双轴并行代码审查（Spec 需求匹配 + Standards 规范合�
 
 无论审查结果如何，**必须先**写入 `review.md`（含 🟢），然后：
 
-1. **0 个 🔴** → `change.md` 状态 `reviewing → ci`，进入 ⑤ CI 门禁
-2. **仅维度 7（及纯测试缺口的维度 8）有 🔴** → 状态 `reviewing → testing`，退回 ③；review.md 作补测依据
-3. **Spec / Standards（维度 1~6）或流程交付（维度 9）有 🔴** → 状态 `reviewing → coding`，退回 ②；若测试也有 🔴，在报告里写明 ② 修完后须再经 ③
-4. 未写 review.md → 停留 `reviewing`，不算本阶段完成
+1. 宿主有 subagent 却未真实派发双轴 → 停留 `reviewing`，不算完成
+2. **0 个 🔴** → `change.md` 状态 `reviewing → ci`，进入 ⑤ CI 门禁
+3. **仅维度 7（及纯测试缺口的维度 8）有 🔴** → 状态 `reviewing → testing`，退回 ③；review.md 作补测依据
+4. **Spec / Standards（维度 1~6）或流程交付（维度 9）有 🔴** → 状态 `reviewing → coding`，退回 ②；若测试也有 🔴，在报告里写明 ② 修完后须再经 ③
+5. 未写 review.md → 停留 `reviewing`，不算本阶段完成

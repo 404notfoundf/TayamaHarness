@@ -45,6 +45,10 @@
 
 创建 `.harness/changes/` 目录结构，用于后续变更管理。
 
+### Step 7.3: 初始化确定性门禁层
+
+生成 `.harness/scripts/` 与 `.harness/hooks/`，写入 `gate-config.json`（覆盖率阈值默认 80）。hooks 默认只提示；`GATE_STRICT=1` 才硬拦截。
+
 ## 约束
 
 - ❌ 禁止修改已存在的 `.harness/` 内容（除非用户明确要求覆盖）

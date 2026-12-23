@@ -119,6 +119,7 @@ AI 自动检测项目语言与框架（Java / Python / Go / Rust / Frontend，�
 | `/scheduler-toolkit` | 分布式调度 | 分布式锁调度、任务幂等、补偿机制、控制台 API |
 | `/oss-toolkit` | 对象存储 | 统一接口、分片上传/断点续传、图片处理、CDN 刷新 |
 | `/excel-toolkit` | Excel | 模板导出、大数据量分批、导入校验、动态列/合并单元格 |
+| `/db-encrypt-toolkit` | 数据库加密 | 敏感字段加密方案分诊、方言验证脚本、实施清单 |
 | `/eventbus-toolkit` | 事件总线 | 同步/异步事件、事务事件、事件追踪持久化 |
 | `/java-code-review` | Java 并发 | 线程池工厂、锁模板、重试模板、限流模板、异步模板 |
 | `/spring-api-convention` | Spring API | 统一响应体、全局异常处理、幂等注解、分页工具、traceId 链路 |
@@ -192,6 +193,7 @@ tayama-harness-skills/
 │   │       ├── scheduler-toolkit/         # 分布式调度工具
 │   │       ├── oss-toolkit/               # 对象存储工具
 │   │       ├── excel-toolkit/             # Excel 工具
+│   │       ├── db-encrypt-toolkit/        # 数据库敏感字段加密方案
 │   │       └── eventbus-toolkit/          # 事件总线工具
 │   ├── harness-java/              # Java 语言规范包（流水线技能由 core 渲染，仅保留专属技能）
 │   │   ├── rules/                 # 通用 + 语言规则（含数据库命名规范）

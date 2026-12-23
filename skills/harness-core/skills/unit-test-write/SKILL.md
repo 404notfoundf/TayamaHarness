@@ -8,7 +8,7 @@ description: 核验 ② 的核心测试并补齐 {{LANGUAGE}} 边界/降级/回�
 
 > **流水线阶段**: ③ 第三步
 > **输入**: `status: testing` 的 change.md + ② 交付的实现与核心失败测试
-> **出口门禁**: 全部 AC/边界/降级有测试 · `{{TEST_CMD}}` 通过 · `{{LINT_CMD}}` 零新增告警 · 核心覆盖率 ≥80%
+> **出口门禁**: 全部 AC/边界/降级有测试 · `{{TEST_CMD}}` 通过 · lint 零新增告警 · 核心覆盖率 ≥80%
 > **测试框架**: {{TEST_FRAMEWORK}}
 
 ### 核心规则（一句话摘要）
@@ -63,15 +63,16 @@ description: 核验 ② 的核心测试并补齐 {{LANGUAGE}} 边界/降级/回�
 - 用 {{MOCK_LIB}} 提供可控的故障场景（超时、异常、空返回）
 
 ### Step 5: 覆盖率核验
-- 跑 `{{COV_CMD}}`，核心逻辑 ≥80%（看报告阈值，不是把覆盖率命令本身当成「全绿」）
+- 跑 `{{COV_CMD}}`，核心逻辑 ≥80%（看报告阈值，不是把覆盖率命令本身当成「全绿」）。阈值可被 `.harness/gate-config.json` 的 `coverage_threshold` 覆盖，缺省仍是 80
 - 覆盖率不足 → 补测试，而非降低标准
 - 纯 getter/setter/配置类可豁免
+- **本步是 ③ 出口门禁**，不是「只给 ⑤ 看的预检」。⑤ 仍会再跑覆盖率并落盘 `gate-coverage.md`；③ **不跑** `harness-gate.sh`，也**不落盘** `gate-*.md`
 
 ### Step 5.5: 阶段出口全量门禁复核
 
 对**当前完整工作区**重跑（含本阶段新增测试文件；禁止只拿 ② 的 V6 结论）：
 
-- `{{LINT_CMD}}`（本 change 涉及范围）相对进入本 change 前**零新增**告警；为空则跳过并在 change.md 注明。测试文件里的死代码/自赋值等由本次 lint 兜住。⑤ `unit-test-ci` 仍会再跑全量静态检查，此处不是流水线最后一道
+- lint：若存在 `.harness/scripts/check-style.sh` 则 `bash .harness/scripts/check-style.sh all`（不要传 change-id），否则 `{{LINT_CMD}}`（本 change 涉及范围）相对进入本 change 前**零新增**告警；为空则跳过并在 change.md 注明。测试文件里的死代码/自赋值等由本次 lint 兜住。⑤ `unit-test-ci` 仍会再跑全量静态检查，此处不是流水线最后一道
 - `{{TEST_CMD}}` 全绿；`{{RACE_DETECT_ARG}}` 非空则带上做竞态检测，为空则跳过并在 change.md 注明「本地未跑竞态」
 - `{{FORMAT_CHECK_CMD}}` 通过；为空则跳过
 - `{{COV_CMD}}` 报告核心逻辑 ≥80%
@@ -101,5 +102,5 @@ description: 核验 ② 的核心测试并补齐 {{LANGUAGE}} 边界/降级/回�
 
 1. ✅ 每条 AC、每条边界、每条降级路径均有对应测试（迭代协议则 `test/cases.md` 已对账）
 2. ✅ `{{TEST_CMD}}`（及非空的 `{{RACE_DETECT_ARG}}`）通过
-3. ✅ `{{LINT_CMD}}`（涉及范围，含新增测试文件）零新增告警；`{{FORMAT_CHECK_CMD}}` 通过（空命令跳过）
+3. ✅ lint（有 `check-style.sh` 则跑它，否则 `{{LINT_CMD}}`；涉及范围，含新增测试文件）零新增告警；`{{FORMAT_CHECK_CMD}}` 通过（空命令跳过）
 4. ✅ `{{COV_CMD}}` 显示核心逻辑覆盖率 ≥80%

@@ -230,6 +230,7 @@ disable-model-invocation: true
     - `scheduler-toolkit` — 分布式调度工具封装
     - `oss-toolkit` — 对象存储工具封装
     - `excel-toolkit` — Excel 工具封装
+    - `db-encrypt-toolkit` — 数据库敏感字段加密方案生成器
     - `eventbus-toolkit` — 事件总线工具封装
     - `harness-status` — 变更状态总览（聚合 changes 进度/待办）
     - `harness-loop-run` — 自主收敛循环引擎（编码→测试→评审到 ci）
@@ -297,6 +298,9 @@ disable-model-invocation: true
 | `{{HEALTH_CHECK_CMD}}` | 健康检查命令                                                                                |
 | `{{METRICS_ENDPOINT}}` | 指标端点                                                                                  |
 | `{{DEP_CMD}}` | 依赖管理/编译前置命令，如 `mvn dependency:tree`                                                  |
+| `{{DEP_RUNNERS}}` | 门禁依赖·运行器清单（空格分隔命令名），如 `mvn`、`npm` |
+| `{{DEP_TOOLS}}` | 门禁依赖·可自动安装的独立工具（多行：`gates\|name\|install_cmd`） |
+| `{{DEP_PROJECT}}` | 门禁依赖·项目内声明组件（多行：`gates\|name\|file\|probe\|指引`；脚本只探测不改构建文件） |
 
 ```
 .harness/skills/
@@ -327,6 +331,7 @@ disable-model-invocation: true
     ├── scheduler-toolkit/         # 分布式调度工具封装（分布式锁/幂等/补偿）
     ├── oss-toolkit/               # 对象存储工具封装（统一接口/分片上传/预签名）
     ├── excel-toolkit/             # Excel 工具封装（模板导出/大数据量/导入校验）
+    ├── db-encrypt-toolkit/        # 数据库敏感字段加密方案生成器
     └── eventbus-toolkit/          # 事件总线工具封装（同步/异步/事务事件）
     ├── harness-status/            # 变更状态总览（聚合 changes 进度/待办）
     ├── harness-loop-run/          # 自主收敛循环引擎（编码→测试→评审到 ci）
@@ -506,6 +511,22 @@ mkdir -p .claude/skills/
 > **动态事实来源**：稳定上下文进 Git，动态事实从权威系统实时查询，两者在 Agent 执行时汇合。
 > **skill-dependencies.json**：公共能力声明依赖而非复制进项目，便于统一升级（三层结构见 `rules/开发流程规范.md §1.1`）。
 
+### Step 7.3: 初始化确定性门禁层（`.harness/scripts/` + `.harness/hooks/`）
+
+> 把「靠技能自觉跑命令」补成项目内可执行脚本。**不改变** ② 收尾 V6、③ 覆盖率 ≥80% 的出口；⑤ 优先走这些脚本并落盘 `gate-*.md`。
+> hooks 默认只提示、不阻断；`GATE_STRICT=1` 才硬拦截。Cursor 等无动作级 hooks 的工具只装 scripts。
+
+0. 开始前 `touch .harness/.applying`，结束后删除。生成期间 hooks 对配置区写入放行。
+1. 从 `harness-core/templates/scripts/` 复制到 `.harness/scripts/`，替换 `{{LINT_CMD}}` / `{{VET_CMD}}` / `{{COV_CMD}}` / `{{ARCH_TEST_CMD}}` / `{{SECURITY_CMD}}` / `{{LINT_TOOL}}` / `{{COV_TOOL}}` / `{{ARCH_TEST_TOOL}}` / `{{FILE_LIMIT}}` / `{{DEP_RUNNERS}}` / `{{DEP_TOOLS}}` / `{{DEP_PROJECT}}`。命令为空则保留为空，脚本运行时 `[DEGRADED]`（退出码 2），禁止静默跳过。参数表里的 `<br>` 必须展开成真实换行；值为「（空）」时写成空，不要把这四个字写进脚本。
+2. 从 `harness-core/templates/hooks/` 复制到 `.harness/hooks/`。
+3. 按宿主生成 hooks（可多宿主并存）：Claude Code → 合并 `.claude/settings.json` 的 hooks **对象**；Gemini → `.gemini/settings.json`；Codex → `.codex/hooks.json`；Cline / OpenCode → 对应 plugin。已有配置按事件名合并，禁止把 `hooks` 写成数组。
+4. 写 `.harness/gate-config.json`：`{"coverage_threshold": 80}`（已存在则不覆盖）。
+5. 把本次渲染用到的参数（含 `DEP_*`、命令、语言标签）写入 `.harness/.apply-params.json`，供日后 `upgrade-harness.py` 收割。
+6. 有 node 时校验：`node .harness/hooks/validate-settings.mjs` 对已生成的 settings/hooks.json；失败即停。
+7. Windows 跑 shell hooks 需要 Git Bash。缺 bash/node 时保留 scripts，Step 8 注明 hooks 未启用。
+
+`DEP_*` 按语言基础参数表取值（Java Gradle 用 Gradle 差异块）。`bootstrap-tools.sh` **不得**自动改写 `pom.xml` / `build.gradle` / `package.json`。
+
 ### Step 8: 输出项目摘要卡片
 
 ```
@@ -576,6 +597,9 @@ mkdir -p .claude/skills/
 | `{{TYPE_CHECK_CMD}}` | 类型检查命令：`{{BUILD_CMD}}`                      |
 | `{{ASSERT_LIB}}` | 断言库：AssertJ                                 |
 | `{{RACE_DETECT_ARG}}` | 竞态检测参数：空                                    |
+| `{{DEP_RUNNERS}}` | `mvn` |
+| `{{DEP_TOOLS}}` | （空） |
+| `{{DEP_PROJECT}}` | `lint\|maven-checkstyle-plugin\|pom.xml\|maven-checkstyle-plugin\|在 pom 添加 maven-checkstyle-plugin`<br>`vet\|spotbugs-maven-plugin\|pom.xml\|spotbugs-maven-plugin\|添加 spotbugs-maven-plugin`<br>`cov\|jacoco-maven-plugin\|pom.xml\|jacoco-maven-plugin\|添加 jacoco-maven-plugin`<br>`cov\|assertj-core\|pom.xml\|assertj-core\|test scope 添加 assertj-core` |
 
 ### Java — Spring Boot + Gradle
 
@@ -591,6 +615,9 @@ mkdir -p .claude/skills/
 | `{{FORMAT_CHECK_CMD}}` | `./gradlew spotlessCheck` |
 | `{{DEV_CMD}}` | `./gradlew bootRun` |
 | `{{COV_CMD}}` | `./gradlew jacocoTestReport` |
+| `{{DEP_RUNNERS}}` | `./gradlew` |
+| `{{DEP_TOOLS}}` | （空） |
+| `{{DEP_PROJECT}}` | `lint\|checkstyle\|build.gradle\|checkstyle\|应用 checkstyle 插件`<br>`cov\|jacoco\|build.gradle\|jacoco\|应用 jacoco 插件`<br>`cov\|assertj-core\|build.gradle\|assertj\|testImplementation assertj` |
 
 ### Java — Quarkus + Maven
 
@@ -1078,6 +1105,9 @@ mkdir -p .claude/skills/
 | `{{RUN_CMD}}` | 启动服务命令                                                         |
 | `{{SECURITY_CMD}}` | 安全扫描命令                                                         |
 | `{{VET_CMD}}` | 静态分析命令：`eslint` / `vue-tsc`                                     |
+| `{{DEP_RUNNERS}}` | `npm` |
+| `{{DEP_TOOLS}}` | `lint\|eslint\|npm install -D eslint`<br>`lint\|prettier\|npm install -D prettier`<br>`cov\|c8\|npm install -D c8`<br>`all\|vitest\|npm install -D vitest` |
+| `{{DEP_PROJECT}}` | `all\|eslint\|package.json\|eslint\|在 package.json 声明 eslint` |
 
 ### Frontend — Vue 3 + Vite
 
@@ -1425,6 +1455,9 @@ mkdir -p .claude/skills/
 | `{{ASSERT_LIB}}` | 断言库：AssertJ                  |
 | `{{RACE_DETECT_ARG}}` | 竞态检测参数：空                     |
 | `{{ARCH_LAYER}}` | 模块间仅通过接口通信，依赖方向 `common ← service ← server` |
+| `{{DEP_RUNNERS}}` | `mvn` |
+| `{{DEP_TOOLS}}` | （空） |
+| `{{DEP_PROJECT}}` | `lint\|maven-checkstyle-plugin\|pom.xml\|maven-checkstyle-plugin\|在 pom 添加 maven-checkstyle-plugin`<br>`vet\|spotbugs-maven-plugin\|pom.xml\|spotbugs-maven-plugin\|添加 spotbugs-maven-plugin`<br>`cov\|jacoco-maven-plugin\|pom.xml\|jacoco-maven-plugin\|添加 jacoco-maven-plugin`<br>`cov\|assertj-core\|pom.xml\|assertj-core\|test scope 添加 assertj-core` |
 
 ### Java — Dubbo（微服务 RPC）
 
@@ -1549,6 +1582,9 @@ mkdir -p .claude/skills/
 | `{{TEST_FRAMEWORK}}` | pytest + pytest-mock                      |
 | `{{MOCK_LIB}}` | `pytest-mock`                             |
 | `{{ARCH_LAYER}}` | 依赖方向 `router → service → model`（框架块可覆盖） |
+| `{{DEP_RUNNERS}}` | `python pip` |
+| `{{DEP_TOOLS}}` | `lint\|flake8\|pip install flake8`<br>`lint\|black\|pip install black`<br>`vet\|mypy\|pip install mypy`<br>`cov\|pytest-cov\|pip install pytest-cov` |
+| `{{DEP_PROJECT}}` | （空） |
 
 ### Python — Tornado（异步 Web）
 
@@ -1763,6 +1799,9 @@ mkdir -p .claude/skills/
 | `{{TEST_FRAMEWORK}}` | go test + testify                       |
 | `{{MOCK_LIB}}` | `gomock` / `testify`                    |
 | `{{ARCH_LAYER}}` | 分层 `handler → service → repository`，依赖单向 |
+| `{{DEP_RUNNERS}}` | `go` |
+| `{{DEP_TOOLS}}` | `lint\|golangci-lint\|go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest`<br>`vet\|staticcheck\|go install honnef.co/go/tools/cmd/staticcheck@latest` |
+| `{{DEP_PROJECT}}` | （空） |
 
 ### Go — Beego
 
@@ -1966,6 +2005,9 @@ mkdir -p .claude/skills/
 | `{{HTTP_MOCK_UTIL}}` | HTTP Mock 工具：`httpmock` / `wiremock` |
 | `{{FRAMEWORK_NAME}}` | 框架名称（从 {{LANGUAGE_DESC}} 提取）        |
 | `{{ARCH_LAYER}}` | Router → Handler → Service，依赖单向 |
+| `{{DEP_RUNNERS}}` | `cargo` |
+| `{{DEP_TOOLS}}` | `lint\|clippy\|rustup component add clippy`<br>`cov\|cargo-llvm-cov\|cargo install cargo-llvm-cov` |
+| `{{DEP_PROJECT}}` | （空） |
 
 ### Rust — Axum（Web 服务）
 
@@ -2172,7 +2214,7 @@ python .agents/skills/apply-harness/scripts/upgrade-harness.py --yes
 # Claude Code 项目级：.claude/skills/apply-harness/scripts/upgrade-harness.py
 ```
 
-脚本随本技能一起被 npx 拷进项目。**默认只更新 `.harness/skills/`**，不改你已确认的 rules。需要连规则一起升时加 `--with-rules`，见 [docs/upgrade-harness.md](../../docs/upgrade-harness.md)。
+脚本随本技能一起被 npx 拷进项目。**默认更新 `.harness/skills/`、`.harness/scripts/`、`.harness/hooks/`**，不改你已确认的 rules。需要连规则一起升时加 `--with-rules`，见 [docs/upgrade-harness.md](../../docs/upgrade-harness.md)。
 
 ## 约束
 

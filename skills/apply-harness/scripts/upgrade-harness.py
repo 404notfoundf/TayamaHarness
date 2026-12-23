@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """把技能包新版本同步进已有项目的 .harness/，再注册到当前 AI 工具目录。
 
-默认只更新 .harness/skills/，不覆盖已确认的 rules / wiki / change。
+默认更新 .harness/skills/、.harness/scripts/、.harness/hooks/，不覆盖已确认的 rules / wiki / change。
 
 用法（业务项目根目录，Cursor 项目级示例）::
 
@@ -49,6 +49,7 @@ COMMON_SKILLS = [
     "scheduler-toolkit",
     "oss-toolkit",
     "excel-toolkit",
+    "db-encrypt-toolkit",
     "eventbus-toolkit",
     "harness-status",
     "harness-loop-run",
@@ -97,7 +98,7 @@ TOOL_TARGETS = [
 ]
 
 PLACEHOLDER_RE = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
-TEXT_FILE_RE = re.compile(r"\.(md|json|ya?ml|txt)$", re.I)
+TEXT_FILE_RE = re.compile(r"\.(md|json|ya?ml|txt|sh|mjs|ts|tpl)$", re.I)
 
 
 class Ctx:
@@ -110,7 +111,7 @@ class Ctx:
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     p = argparse.ArgumentParser(
-        description="Harness 技能升级（默认只覆盖 .harness/skills）",
+        description="Harness 技能升级（默认覆盖 skills / scripts / hooks，不改 rules）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="已确认过的 rules、wiki、CONTEXT、changes/<id>、owner 一律不覆盖。",
     )
@@ -229,10 +230,22 @@ def placeholder_keys(text: str) -> list[str]:
     return sorted(set(PLACEHOLDER_RE.findall(text)))
 
 
+def normalize_dep(value: str) -> str:
+    text = (value or "").replace("<br/>", "\n").replace("<br>", "\n").strip()
+    if text in ("（空）", "(空)", "空"):
+        return ""
+    return text
+
+
 def apply_params(text: str, params: dict[str, str]) -> str:
     def repl(m: re.Match[str]) -> str:
         key = m.group(1)
-        return str(params[key]) if key in params else m.group(0)
+        if key not in params:
+            return m.group(0)
+        val = str(params[key])
+        if key in ("DEP_TOOLS", "DEP_PROJECT", "DEP_RUNNERS"):
+            val = normalize_dep(val)
+        return val
 
     return PLACEHOLDER_RE.sub(repl, text)
 
@@ -257,6 +270,9 @@ def harvest_by_line_align(template: str, rendered: str, params: dict[str, str]) 
             continue
         parts = re.split(r"\{\{([A-Z][A-Z0-9_]*)\}\}", line)
         if len(parts) < 3:
+            continue
+        literal = PLACEHOLDER_RE.sub("", line).strip()
+        if not literal:
             continue
         rx = "^"
         names: list[str] = []
@@ -298,6 +314,95 @@ def harvest_name_field(skill_md: str, params: dict[str, str], mapping: dict[str,
                 params["LANG_TAG"] = rest
 
 
+def harvest_from_bootstrap(script_text: str, params: dict[str, str]) -> None:
+    m = re.search(r"RUNNERS=\((.*?)\)", script_text)
+    if m and "DEP_RUNNERS" not in params and "{{" not in m.group(1):
+        params["DEP_RUNNERS"] = m.group(1).strip()
+    for key, marker in (
+        ("DEP_TOOLS", "HARNESS_DEP_TOOLS"),
+        ("DEP_PROJECT", "HARNESS_DEP_PROJECT"),
+    ):
+        block = re.search(
+            rf"{marker}\n(.*?)\n{marker}",
+            script_text,
+            re.S,
+        )
+        if block and key not in params and "{{" not in block.group(1):
+            params[key] = block.group(1).strip("\n")
+    if "DEP_TOOLS" not in params:
+        old = re.search(r"TOOLS=\(\n(.*?)\n\)", script_text, re.S)
+        if old and "{{" not in old.group(1):
+            params["DEP_TOOLS"] = old.group(1).strip("\n")
+    if "DEP_PROJECT" not in params:
+        old = re.search(r"PROJECT=\(\n(.*?)\n\)", script_text, re.S)
+        if old and "{{" not in old.group(1):
+            params["DEP_PROJECT"] = old.group(1).strip("\n")
+
+
+def harvest_quoted_assign(script_text: str, params: dict[str, str], mapping: dict[str, str]) -> None:
+    for var, key in mapping.items():
+        if key in params:
+            continue
+        m = re.search(rf'^{re.escape(var)}="(.*)"\s*$', script_text, re.M)
+        if m and "{{" not in m.group(1):
+            params[key] = m.group(1)
+
+
+def harvest_from_old_ci(skill_text: str, params: dict[str, str]) -> None:
+    cmds: list[str] = []
+    in_fence = False
+    for line in skill_text.splitlines():
+        if line.strip() == "```":
+            in_fence = not in_fence
+            continue
+        if not in_fence:
+            continue
+        s = line.strip()
+        if (
+            not s
+            or s.startswith("#")
+            or s.startswith("stage-")
+            or s.startswith("bash ")
+            or s.startswith("grep ")
+            or s.startswith("扫描")
+        ):
+            continue
+        s = s.split("#")[0].strip()
+        if s:
+            cmds.append(s)
+    if len(cmds) < 8:
+        return
+    ordered = [
+        "DEP_CMD",
+        "BUILD_CMD",
+        "VET_CMD",
+        "LINT_CMD",
+        None,
+        "ARCH_TEST_CMD",
+        None,
+        "COV_CMD",
+        "SECURITY_CMD",
+        "INTEGRATION_CMD",
+    ]
+    for idx, key in enumerate(ordered):
+        if key and key not in params and idx < len(cmds):
+            params[key] = cmds[idx]
+    if "TEST_CMD" not in params and len(cmds) >= 7:
+        params["TEST_CMD"] = cmds[6]
+    if "RACE_DETECT_ARG" not in params and len(cmds) >= 5 and params.get("TEST_CMD"):
+        race_line = cmds[4]
+        test_cmd = params["TEST_CMD"]
+        if race_line.startswith(test_cmd):
+            params["RACE_DETECT_ARG"] = race_line[len(test_cmd) :].strip()
+        elif race_line.endswith(" -race"):
+            params["RACE_DETECT_ARG"] = "-race"
+            if "TEST_CMD" not in params:
+                params["TEST_CMD"] = race_line[: -len(" -race")].strip()
+    m = re.search(r"文件≤(\d+)行", skill_text)
+    if m and "FILE_LIMIT" not in params:
+        params["FILE_LIMIT"] = m.group(1)
+
+
 def collect_params(harness_dir: Path, lang: str, pack_root: Path) -> dict[str, str]:
     params_path = harness_dir / ".apply-params.json"
     params: dict[str, str] = {}
@@ -318,6 +423,8 @@ def collect_params(harness_dir: Path, lang: str, pack_root: Path) -> dict[str, s
             continue
         r = rendered.read_text(encoding="utf-8")
         t = template.read_text(encoding="utf-8")
+        if skill == "unit-test-ci":
+            harvest_from_old_ci(r, params)
         harvest_by_line_align(t, r, params)
         if skill == "coding-skill":
             tag = re.search(r'^name:\s*"?coding-skill([^"\n]*)"?', r, re.M)
@@ -330,36 +437,111 @@ def collect_params(harness_dir: Path, lang: str, pack_root: Path) -> dict[str, s
         if skill == "arch-review":
             harvest_name_field(r, params, {"arch-review": "ARCH_REVIEW_CMD"})
 
+    bootstrap = harness_dir / "scripts" / "bootstrap-tools.sh"
+    if bootstrap.is_file():
+        harvest_from_bootstrap(bootstrap.read_text(encoding="utf-8"), params)
+    check_style = harness_dir / "scripts" / "check-style.sh"
+    if check_style.is_file():
+        harvest_quoted_assign(
+            check_style.read_text(encoding="utf-8"),
+            params,
+            {"LINT_CMD": "LINT_CMD", "LINT_TOOL": "LINT_TOOL", "FILE_LIMIT": "FILE_LIMIT"},
+        )
+    static_analysis = harness_dir / "scripts" / "static-analysis.sh"
+    if static_analysis.is_file():
+        harvest_quoted_assign(
+            static_analysis.read_text(encoding="utf-8"),
+            params,
+            {"VET_CMD": "VET_CMD", "LINT_CMD": "LINT_CMD", "LINT_TOOL": "LINT_TOOL"},
+        )
+    coverage = harness_dir / "scripts" / "coverage.sh"
+    if coverage.is_file():
+        harvest_quoted_assign(
+            coverage.read_text(encoding="utf-8"),
+            params,
+            {"COV_CMD": "COV_CMD", "COV_TOOL": "COV_TOOL"},
+        )
+    arch_check = harness_dir / "scripts" / "arch-check.sh"
+    if arch_check.is_file():
+        harvest_quoted_assign(
+            arch_check.read_text(encoding="utf-8"),
+            params,
+            {"ARCH_TEST_CMD": "ARCH_TEST_CMD", "ARCH_TEST_TOOL": "ARCH_TEST_TOOL"},
+        )
+    security = harness_dir / "scripts" / "security-scan.sh"
+    if security.is_file():
+        harvest_quoted_assign(
+            security.read_text(encoding="utf-8"),
+            params,
+            {"SECURITY_CMD": "SECURITY_CMD"},
+        )
+
     lang_defaults = {
         "java": {
             "LANGUAGE": "Java",
             "LANG_TAG": "-java",
             "SRC_EXT": "java",
             "FORMAT_CHECK_CMD": "mvn spotless:check",
+            "DEP_RUNNERS": "mvn",
+            "DEP_TOOLS": "",
+            "DEP_PROJECT": (
+                "lint|maven-checkstyle-plugin|pom.xml|maven-checkstyle-plugin|在 pom 添加 maven-checkstyle-plugin\n"
+                "vet|spotbugs-maven-plugin|pom.xml|spotbugs-maven-plugin|添加 spotbugs-maven-plugin\n"
+                "cov|jacoco-maven-plugin|pom.xml|jacoco-maven-plugin|添加 jacoco-maven-plugin\n"
+                "cov|assertj-core|pom.xml|assertj-core|test scope 添加 assertj-core"
+            ),
         },
         "python": {
             "LANGUAGE": "Python",
             "LANG_TAG": "-python",
             "SRC_EXT": "py",
             "FORMAT_CHECK_CMD": "black --check .",
+            "DEP_RUNNERS": "python pip",
+            "DEP_TOOLS": (
+                "lint|flake8|pip install flake8\n"
+                "lint|black|pip install black\n"
+                "vet|mypy|pip install mypy\n"
+                "cov|pytest-cov|pip install pytest-cov"
+            ),
+            "DEP_PROJECT": "",
         },
         "golang": {
             "LANGUAGE": "Go",
             "LANG_TAG": "-golang",
             "SRC_EXT": "go",
             "FORMAT_CHECK_CMD": "gofmt -l .",
+            "DEP_RUNNERS": "go",
+            "DEP_TOOLS": (
+                "lint|golangci-lint|go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest\n"
+                "vet|staticcheck|go install honnef.co/go/tools/cmd/staticcheck@latest"
+            ),
+            "DEP_PROJECT": "",
         },
         "rust": {
             "LANGUAGE": "Rust",
             "LANG_TAG": "-rust",
             "SRC_EXT": "rs",
             "FORMAT_CHECK_CMD": "cargo fmt -- --check",
+            "DEP_RUNNERS": "cargo",
+            "DEP_TOOLS": (
+                "lint|clippy|rustup component add clippy\n"
+                "cov|cargo-llvm-cov|cargo install cargo-llvm-cov"
+            ),
+            "DEP_PROJECT": "",
         },
         "front": {
             "LANGUAGE": "Frontend",
             "LANG_TAG": "-front",
             "SRC_EXT": "ts",
             "FORMAT_CHECK_CMD": "npx prettier --check .",
+            "DEP_RUNNERS": "npm",
+            "DEP_TOOLS": (
+                "lint|eslint|npm install -D eslint\n"
+                "lint|prettier|npm install -D prettier\n"
+                "cov|c8|npm install -D c8\n"
+                "all|vitest|npm install -D vitest"
+            ),
+            "DEP_PROJECT": "all|eslint|package.json|eslint|在 package.json 声明 eslint",
         },
     }
     for k, v in lang_defaults.get(lang, {}).items():
@@ -369,6 +551,21 @@ def collect_params(harness_dir: Path, lang: str, pack_root: Path) -> dict[str, s
     params.setdefault("ARCH_REVIEW_CMD", f"arch-review{params.get('LANG_TAG', '')}")
     params.setdefault("FORMAT_CHECK_CMD", "")
     params.setdefault("SRC_EXT", "")
+    params.setdefault("FILE_LIMIT", "500")
+    params.setdefault("DEP_RUNNERS", "")
+    params.setdefault("DEP_TOOLS", "")
+    params.setdefault("DEP_PROJECT", "")
+    build_tool = params.get("BUILD_TOOL", "")
+    if lang == "java" and "gradle" in build_tool.lower() and params.get("DEP_RUNNERS") in ("", "mvn"):
+        params["DEP_RUNNERS"] = "./gradlew"
+        params["DEP_TOOLS"] = ""
+        params["DEP_PROJECT"] = (
+            "lint|checkstyle|build.gradle|checkstyle|应用 checkstyle 插件\n"
+            "cov|jacoco|build.gradle|jacoco|应用 jacoco 插件\n"
+            "cov|assertj-core|build.gradle|assertj|testImplementation assertj"
+        )
+    for key in ("DEP_RUNNERS", "DEP_TOOLS", "DEP_PROJECT"):
+        params[key] = normalize_dep(params.get(key, ""))
     return params
 
 
@@ -439,7 +636,7 @@ def confirm(args: argparse.Namespace, summary: str) -> bool:
     if args.dry_run or args.yes:
         return True
     try:
-        ans = input("确认升级技能？（默认不改 rules / wiki / change）[y/N] ").strip().lower()
+        ans = input("确认升级技能与门禁脚本？（默认不改 rules / wiki / change）[y/N] ").strip().lower()
     except EOFError:
         return False
     return ans in ("y", "yes")
@@ -468,6 +665,7 @@ def main(argv: list[str] | None = None) -> None:
             f"语言目录: {lang} ({pack})",
             f"占位符: {len(params)} 个（将写入 .harness/.apply-params.json）",
             f"工具注册: {', '.join(t['name'] for t in tools) if tools else '跳过'}",
+            "更新 scripts/hooks: True",
             f"覆盖规则: {args.with_rules}  覆盖模板: {args.with_templates}  prune: {args.prune}",
             f"refresh-owner: {args.refresh_owner}  dry-run: {args.dry_run}",
         ]
@@ -481,7 +679,7 @@ def main(argv: list[str] | None = None) -> None:
     ctx.log(f"BACKUP {harness / 'rules'} / skills -> {backup}")
     if not args.dry_run:
         backup.mkdir(parents=True, exist_ok=True)
-        for name in ("rules", "skills", "agents"):
+        for name in ("rules", "skills", "agents", "scripts", "hooks"):
             src = harness / name
             if src.exists():
                 dest = backup / name
@@ -527,6 +725,16 @@ def main(argv: list[str] | None = None) -> None:
         ctx_fmt = core / "templates" / "CONTEXT-FORMAT.md"
         if ctx_fmt.is_file():
             write_file(harness / "CONTEXT-FORMAT.md", ctx_fmt.read_text(encoding="utf-8"), ctx)
+
+    scripts_src = core / "templates" / "scripts"
+    if scripts_src.exists():
+        render_tree(scripts_src, harness / "scripts", params, ctx)
+    hooks_src = core / "templates" / "hooks"
+    if hooks_src.exists():
+        render_tree(hooks_src, harness / "hooks", params, ctx)
+    gate_cfg = harness / "gate-config.json"
+    if not gate_cfg.is_file():
+        write_file(gate_cfg, json.dumps({"coverage_threshold": 80}, ensure_ascii=False, indent=2) + "\n", ctx)
 
     if args.refresh_owner:
         owner_tpl = core / "templates" / "agents" / "owner.md"

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **从 huazai-harness-skills 合并流水线与门禁层**（保留本仓库既有出口）：
+  - 新增 `db-encrypt-toolkit`；落地命名须遵守 `数据库命名规范.md`
+  - `apply-harness` Step 7.3 生成 `.harness/scripts/` 与 `.harness/hooks/`；参数表补 `DEP_RUNNERS` / `DEP_TOOLS` / `DEP_PROJECT`（无 PHP）
+  - ② 保留收尾 V6，并增加独立复核；lint 优先走 `check-style.sh`（不传 change-id）
+  - ③ 保留核心覆盖率 ≥80% 与 Step 5.5 出口复核
+  - ④ 有 subagent 时必须真实派发双轴；审查范围仍含未提交 + 已提交；动库仍对照数据库命名规范
+  - ⑤ 有脚本时经 `harness-gate.sh` 跑 6 项 gate 并落盘 `gate-*.md`，同时保留编译 / 竞态 / 全量测试 / 覆盖率 ≥80%
+  - `upgrade-harness.py` 默认更新 skills + scripts + hooks，仍不覆盖 rules
+  - hooks 默认 `GATE_STRICT=0`；去掉模板中的 PHP / composer 探测
+
 - **移除 PHP 语言支持**：删除 `skills/harness-php/` 语言包、PHP 检测规则与框架参数块，以及 `docs/languages/php.md`；当前支持 Java / Python / Go / Rust / Frontend
 
 - **吸收《AI 驱动研发体系的实践和思考》（淘天集团-营销&交易技术团队）**:

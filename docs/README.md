@@ -96,6 +96,7 @@ Harness 方法论与技术实践的深度拆解系列（共 51 篇，图文并�
 |------|------|
 | `database-migration-toolkit` | 数据库迁移模板与回滚 |
 | `eventbus-toolkit` | 事件总线封装 |
+| `db-encrypt-toolkit` | 数据库敏感字段加密方案（[文档](skills/db-encrypt-toolkit.md)） |
 | `excel-toolkit` | Excel 导入导出 |
 | `http-client-toolkit` | HTTP 客户端连接池与重试 |
 | `k8s-release-toolkit` | K8s 发布与灰度 |

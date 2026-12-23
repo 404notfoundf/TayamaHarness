@@ -96,7 +96,7 @@ python $UP --yes
 
 ## 3. 脚本会改什么、不会改什么
 
-**默认只升级技能**，因为 `.harness/rules/` 往往是你已经确认、甚至改过的项目规范。全量盖掉规则，等于把「已经定下来的约束」悄悄换回上游默认值——这正是 `/apply-harness` 禁止静默覆盖的原因。
+**默认升级技能和门禁脚本/hooks**，因为 `.harness/rules/` 往往是你已经确认、甚至改过的项目规范。全量盖掉规则，等于把「已经定下来的约束」悄悄换回上游默认值——这正是 `/apply-harness` 禁止静默覆盖的原因。
 
 | 路径 | 默认 `upgrade-harness` | 加 `--with-rules` / `--with-templates` / `--full` |
 |------|------------------------|-----------------------------------------------------|
@@ -105,6 +105,8 @@ python $UP --yes
 | `.harness/skills/common/` | ✅ | 同左 |
 | 拷到 `.cursor/skills/` 等（注册斜杠命令） | ✅ | 同左 |
 | `.harness/.apply-params.json` | ✅ 写出，给下次升级用 | 同左 |
+| `.harness/scripts/`、`.harness/hooks/` | ✅ 按已有参数重新渲染 | 同左 |
+| `.harness/gate-config.json` | ✅ 仅当文件不存在时写入默认阈值 80 | 同左 |
 | `.harness/rules/` | ❌ **保留你的规范** | `--with-rules` 或 `--full` 才覆盖 |
 | `changes/_TEMPLATE`、wiki/tech `_TEMPLATE`、`*-FORMAT.md` | ❌ | `--with-templates` 或 `--full` |
 | wiki 业务文档、`CONTEXT.md`、`changes/<id>/`、`owner.md` | ❌ | `owner.md` 仅 `--refresh-owner` |
@@ -115,7 +117,7 @@ python $UP --yes
 - 你直接改过 `.harness/skills/**/SKILL.md`：默认升级**会**用新模板重渲染盖掉。定制应留在 rules / wiki，或升完从 `.upgrade-backups` 把改过的技能拣回来。
 - 上游改了规则你想跟进：显式 `--with-rules`，升完自己 `git diff .harness/rules`。
 
-写盘前会把当时的 `rules/`、`skills/`、`agents/` 备份到：
+写盘前会把当时的 `rules/`、`skills/`、`agents/`、`scripts/`、`hooks/` 备份到：
 
 ```text
 .harness/.upgrade-backups/<时间戳>/
@@ -208,7 +210,7 @@ python <脚本路径> --source .claude/skills --yes    # Claude Code 项目级
 |-------------|--------|
 | `npx skills add` / `npx skills update` | 拉/更新技能包源 |
 | `/apply-harness` | **第一次**生成 `.harness/` |
-| `upgrade-harness.py` | **以后**升级 `.harness/skills/`（默认不改 rules） |
+| `upgrade-harness.py` | **以后**升级 `.harness/skills/`、`scripts/`、`hooks/`（默认不改 rules） |
 | `/install-skill` | 斜杠命令没弹出来时，单独再注册一次 |
 
 相关：[apply-harness](skills/apply-harness.md) · [install-skill](skills/install-skill.md)

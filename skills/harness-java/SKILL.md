@@ -54,6 +54,7 @@ description: Java 语言规范包 — 编码规范、工程结构（SDD-TDD/开�
 | `scheduler-toolkit` | 分布式调度工具封装（分布式锁/幂等/重试/补偿/手动触发） |
 | `oss-toolkit` | 对象存储工具封装（统一接口/分片上传/预签名/图片处理/CDN） |
 | `excel-toolkit` | Excel 工具封装（模板导出/大数据量分批/导入校验/动态列） |
+| `db-encrypt-toolkit` | 数据库敏感字段加密方案生成器（分诊 / 验证脚本 / 实施清单） |
 | `eventbus-toolkit` | 事件总线工具封装（同步/异步/事务事件/事件追踪） |
 
 > **辅助技能**: `/harness-me`（需求打磨）、`domain-modeling`（领域语言维护）、`research`（外部事实查证）、`resolving-merge-conflicts`（合并冲突解决）
